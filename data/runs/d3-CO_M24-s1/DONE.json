@@ -1,0 +1,16 @@
+{
+ "name": "d3-CO_M24-s1",
+ "dataset": "cifar10",
+ "arch": "resnet18",
+ "seed": 1,
+ "args": [
+  "--cutout",
+  "--cutout-size",
+  "24"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 0.4465319459305869,
+ "final_test_acc": 0.9578,
+ "wall_this_session_h": 0.4704138344526291
+}

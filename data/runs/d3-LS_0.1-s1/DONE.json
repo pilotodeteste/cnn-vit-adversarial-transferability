@@ -1,0 +1,16 @@
+{
+ "name": "d3-LS_0.1-s1",
+ "dataset": "cifar10",
+ "arch": "resnet18",
+ "seed": 1,
+ "args": [
+  "--label-smoothing",
+  "--smoothing",
+  "0.1"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 0.44292594366603427,
+ "final_test_acc": 0.948,
+ "wall_this_session_h": 0.4653704297542572
+}

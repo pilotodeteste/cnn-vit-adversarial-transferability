@@ -1,0 +1,20 @@
+{
+ "name": "target-vit_s4_cnn-s40",
+ "dataset": "cifar10",
+ "arch": "vit_s4_cnn",
+ "seed": 40,
+ "args": [
+  "--tf32",
+  "--optim",
+  "adamw",
+  "--lr",
+  "5e-4",
+  "--weight-decay",
+  "0.05"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 0.9346700544489754,
+ "final_test_acc": 0.8586,
+ "wall_this_session_h": 0.9927022002802954
+}

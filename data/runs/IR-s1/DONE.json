@@ -1,0 +1,18 @@
+{
+ "name": "IR-s1",
+ "dataset": "cifar10",
+ "arch": "resnet18",
+ "seed": 1,
+ "args": [
+  "--reg",
+  "--reg-type",
+  "ig",
+  "--ig-beta",
+  "0.5"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "gpu_hours": 1.7748030051257875,
+ "final_test_acc": 0.9327,
+ "wall_this_session_h": 1.7942474180459975
+}

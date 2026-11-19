@@ -1,0 +1,12 @@
+{
+ "name": "ST-s0",
+ "dataset": "cifar10",
+ "arch": "resnet18",
+ "seed": 0,
+ "args": [],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 0.42924416800340015,
+ "final_test_acc": 0.9498,
+ "wall_this_session_h": 0.4497051819165548
+}

@@ -1,0 +1,24 @@
+{
+ "name": "target-vit_s4_tf-s40",
+ "dataset": "cifar10",
+ "arch": "vit_s4_tf",
+ "seed": 40,
+ "args": [
+  "--tf32",
+  "--optim",
+  "adamw",
+  "--lr",
+  "5e-4",
+  "--weight-decay",
+  "0.05",
+  "--randaug",
+  "--mixup",
+  "--mixup-prob",
+  "0.5"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 1.0594838010602528,
+ "final_test_acc": 0.922,
+ "wall_this_session_h": 1.1184426060650083
+}

@@ -1,0 +1,24 @@
+{
+ "name": "AT_l2_0.03-s1",
+ "dataset": "cifar10",
+ "arch": "resnet18",
+ "seed": 1,
+ "args": [
+  "--robust",
+  "--pgd-norm-type",
+  "l2",
+  "--pgd-radius",
+  "0.03",
+  "--pgd-steps",
+  "10",
+  "--pgd-step-size",
+  "0.0075",
+  "--pgd-random-start",
+  "--no-robust-eval"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 2.2312784098916585,
+ "final_test_acc": 0.9463,
+ "wall_this_session_h": 2.2501577350828383
+}

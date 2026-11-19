@@ -1,0 +1,1 @@
+{"modelos": ["ResNet-18 ST", "ResNet-18 SAM&IR", "ResNet-18 MixUp", "ViT-S/4 ST (subst.)", "ResNet-50", "VGG16", "ViT+tf", "Swin+tf"], "perturbacoes": ["ST", "SAM&IR", "MixUp", "ViT ST"], "alvos": ["ResNet-50", "ViT+tf", "Swin+tf"], "eps": 8}

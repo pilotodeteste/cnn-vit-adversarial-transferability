@@ -1,0 +1,16 @@
+{
+ "name": "SAM-s1",
+ "dataset": "cifar10",
+ "arch": "resnet18",
+ "seed": 1,
+ "args": [
+  "--sam",
+  "--rho",
+  "0.1"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 0.7385900563663906,
+ "final_test_acc": 0.9556,
+ "wall_this_session_h": 0.7543570572800107
+}

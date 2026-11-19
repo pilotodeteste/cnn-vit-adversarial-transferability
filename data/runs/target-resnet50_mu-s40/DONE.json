@@ -1,0 +1,23 @@
+{
+ "name": "target-resnet50_mu-s40",
+ "dataset": "cifar10",
+ "arch": "resnet50_mu",
+ "seed": 40,
+ "args": [
+  "--tf32",
+  "--optim",
+  "adamw",
+  "--lr",
+  "5e-4",
+  "--weight-decay",
+  "0.05",
+  "--mixup",
+  "--mixup-prob",
+  "0.5"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 1.1477428101168738,
+ "final_test_acc": 0.964,
+ "wall_this_session_h": 1.2082940768533283
+}

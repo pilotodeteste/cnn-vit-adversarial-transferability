@@ -1,0 +1,5 @@
+surrogate,target,gs_mean
+abl-AT_l2_0.03_norand-s0,resnet50,0.1303025484085083
+abl-AT_l2_0.03_norand-s0,vgg16,0.1353474110364914
+abl-AT_l2_0.03_norand-s0,inceptionv3,0.10405779629945755
+abl-AT_l2_0.03_norand-s0,densenet121,0.10612457245588303

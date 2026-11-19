@@ -1,0 +1,12 @@
+{
+ "name": "target-inceptionv3-s40",
+ "dataset": "cifar10",
+ "arch": "inceptionv3",
+ "seed": 40,
+ "args": [],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 2.4695138181580436,
+ "final_test_acc": 0.9531,
+ "wall_this_session_h": 2.506452042857806
+}

@@ -1,0 +1,16 @@
+{
+ "name": "d3-CM_p0.9-s1",
+ "dataset": "cifar10",
+ "arch": "resnet18",
+ "seed": 1,
+ "args": [
+  "--cutmix",
+  "--cutmix-prob",
+  "0.9"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 0.5692711473835839,
+ "final_test_acc": 0.9618,
+ "wall_this_session_h": 0.5893925164805518
+}

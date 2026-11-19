@@ -1,0 +1,21 @@
+{
+ "name": "SAM_JR-s0",
+ "dataset": "cifar10",
+ "arch": "resnet18",
+ "seed": 0,
+ "args": [
+  "--sam",
+  "--rho",
+  "0.1",
+  "--reg",
+  "--reg-type",
+  "jr",
+  "--jr-beta",
+  "1e-4"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 2.6564464965793824,
+ "final_test_acc": 0.9561,
+ "wall_this_session_h": 2.667776843243175
+}

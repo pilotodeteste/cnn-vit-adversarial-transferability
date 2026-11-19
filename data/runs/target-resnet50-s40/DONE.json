@@ -1,0 +1,12 @@
+{
+ "name": "target-resnet50-s40",
+ "dataset": "cifar10",
+ "arch": "resnet50",
+ "seed": 40,
+ "args": [],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 1.204521495434973,
+ "final_test_acc": 0.9529,
+ "wall_this_session_h": 1.1243424609634611
+}

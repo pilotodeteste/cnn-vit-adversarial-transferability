@@ -1,0 +1,24 @@
+{
+ "name": "target-swin_t2_tf-s40",
+ "dataset": "cifar10",
+ "arch": "swin_t2_tf",
+ "seed": 40,
+ "args": [
+  "--tf32",
+  "--optim",
+  "adamw",
+  "--lr",
+  "5e-4",
+  "--weight-decay",
+  "0.05",
+  "--randaug",
+  "--mixup",
+  "--mixup-prob",
+  "0.5"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 1.2047029944260914,
+ "final_test_acc": 0.9198,
+ "wall_this_session_h": 1.2773662459188038
+}

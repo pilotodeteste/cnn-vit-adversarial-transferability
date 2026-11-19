@@ -1,0 +1,18 @@
+{
+ "name": "JR-s1",
+ "dataset": "cifar10",
+ "arch": "resnet18",
+ "seed": 1,
+ "args": [
+  "--reg",
+  "--reg-type",
+  "jr",
+  "--jr-beta",
+  "1e-4"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "gpu_hours": 1.7850105537308587,
+ "final_test_acc": 0.9442,
+ "wall_this_session_h": 1.804738573630651
+}

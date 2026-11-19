@@ -1,0 +1,12 @@
+{
+ "name": "target-vgg16-s40",
+ "dataset": "cifar10",
+ "arch": "vgg16",
+ "seed": 40,
+ "args": [],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 0.39179688731829326,
+ "final_test_acc": 0.9326,
+ "wall_this_session_h": 0.32758143146832785
+}

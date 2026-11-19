@@ -1,0 +1,19 @@
+{
+ "name": "f2-r18adamw-ST-s0",
+ "dataset": "cifar10",
+ "arch": "resnet18",
+ "seed": 0,
+ "args": [
+  "--optim",
+  "adamw",
+  "--lr",
+  "5e-4",
+  "--weight-decay",
+  "0.05"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 0.4412707070509593,
+ "final_test_acc": 0.9438,
+ "wall_this_session_h": 0.4737308196226756
+}

@@ -1,0 +1,16 @@
+{
+ "name": "MU_p0.9-s2",
+ "dataset": "cifar10",
+ "arch": "resnet18",
+ "seed": 2,
+ "args": [
+  "--mixup",
+  "--mixup-prob",
+  "0.9"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 0.5434337889485888,
+ "final_test_acc": 0.9602,
+ "wall_this_session_h": 0.5668642434146669
+}

@@ -1,0 +1,23 @@
+{
+ "name": "f2-vit-SAM-s1",
+ "dataset": "cifar10",
+ "arch": "vit_s4",
+ "seed": 1,
+ "args": [
+  "--tf32",
+  "--optim",
+  "adamw",
+  "--lr",
+  "5e-4",
+  "--weight-decay",
+  "0.05",
+  "--sam",
+  "--rho",
+  "0.1"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 1.831544605228636,
+ "final_test_acc": 0.8559,
+ "wall_this_session_h": 1.857096058262719
+}

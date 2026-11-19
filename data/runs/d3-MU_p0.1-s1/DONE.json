@@ -1,0 +1,16 @@
+{
+ "name": "d3-MU_p0.1-s1",
+ "dataset": "cifar10",
+ "arch": "resnet18",
+ "seed": 1,
+ "args": [
+  "--mixup",
+  "--mixup-prob",
+  "0.1"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 0.44528573440180885,
+ "final_test_acc": 0.9558,
+ "wall_this_session_h": 0.4672390658325619
+}

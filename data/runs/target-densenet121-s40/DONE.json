@@ -1,0 +1,12 @@
+{
+ "name": "target-densenet121-s40",
+ "dataset": "cifar10",
+ "arch": "densenet121",
+ "seed": 40,
+ "args": [],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 1.8865463970104854,
+ "final_test_acc": 0.9559,
+ "wall_this_session_h": 1.900743859079149
+}

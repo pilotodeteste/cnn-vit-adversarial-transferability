@@ -1,0 +1,23 @@
+{
+ "name": "f2-vit-MU_p0.9-s0",
+ "dataset": "cifar10",
+ "arch": "vit_s4",
+ "seed": 0,
+ "args": [
+  "--tf32",
+  "--optim",
+  "adamw",
+  "--lr",
+  "5e-4",
+  "--weight-decay",
+  "0.05",
+  "--mixup",
+  "--mixup-prob",
+  "0.9"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 1.058308760854933,
+ "final_test_acc": 0.8983,
+ "wall_this_session_h": 0.42129254433843827
+}

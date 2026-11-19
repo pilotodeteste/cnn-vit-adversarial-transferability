@@ -1,0 +1,414 @@
+{
+ "abl-AT_l2_0.03_norand-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "AT_l2_0.03-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "AT_l2_0.03-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "AT_l2_0.03-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "d3-CM_p0.9-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "d3-CM_p0.9-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "d3-CM_p0.9-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "d3-CO_M24-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "d3-CO_M24-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "d3-CO_M24-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "d3-LS_0.1-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "d3-LS_0.1-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "d3-LS_0.1-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "d3-MU_p0.1-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "d3-MU_p0.1-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "d3-MU_p0.1-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "f2-r18adamw-ST-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "f2-vit-MU_p0.9-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "f2-vit-MU_p0.9-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "f2-vit-MU_p0.9-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "f2-vit-SAM-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "f2-vit-SAM-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "f2-vit-SAM-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "f2-vit-ST-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "f2-vit-ST-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "f2-vit-ST-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "IR-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "IR-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "IR-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "JR-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "JR-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "JR-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "MU_p0.9-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "MU_p0.9-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "MU_p0.9-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "SAM-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "SAM-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "SAM-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "SAM_IR-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "SAM_IR-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "SAM_IR-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "SAM_JR-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "SAM_JR-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "SAM_JR-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "ST-s0": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "ST-s1": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "ST-s2": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "target-convnext_n2_tf-s40": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "target-densenet121-s40": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "target-inceptionv3-s40": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "target-resnet50-s40": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "target-resnet50_adamw-s40": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "target-resnet50_mu-s40": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "target-resnet50_ra-s40": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "target-resnet50_tf-s40": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "target-swin_t2_tf-s40": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "target-vgg16-s40": [
+  "DONE.json",
+  "LOCK.json",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "target-vit_s4_cnn-s40": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ],
+ "target-vit_s4_tf-s40": [
+  "DONE.json",
+  "LOCK.json",
+  "metrics.csv",
+  "model-fin-model.pkl",
+  "times.json"
+ ]
+}

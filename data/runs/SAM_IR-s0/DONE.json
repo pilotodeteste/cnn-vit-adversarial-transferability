@@ -1,0 +1,21 @@
+{
+ "name": "SAM_IR-s0",
+ "dataset": "cifar10",
+ "arch": "resnet18",
+ "seed": 0,
+ "args": [
+  "--sam",
+  "--rho",
+  "0.1",
+  "--reg",
+  "--reg-type",
+  "ig",
+  "--ig-beta",
+  "0.5"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 2.655990685754352,
+ "final_test_acc": 0.9344,
+ "wall_this_session_h": 2.666982917851872
+}

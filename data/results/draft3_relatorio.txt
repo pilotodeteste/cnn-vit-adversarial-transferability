@@ -1,0 +1,21 @@
+R1 (anomalia da GS): MIXUP causa
+
+          alvo                     receita  MixUp_1o_em_GS  GS_MixUp  GS_ST  r(GS,ASR)_eps8  anomalia  ASR_cond_eps4
+resnet50_adamw                AdamW (nada)           False     0.026  0.086           0.677     False         63.434
+   resnet50_mu               AdamW + MixUp            True     0.207  0.029          -0.437      True         52.313
+   resnet50_ra         AdamW + RandAugment           False     0.028  0.072           0.683     False         49.523
+   resnet50_tf AdamW + MixUp + RandAugment            True     0.146  0.024          -0.586      True         37.717
+
+R2 (LFR fora da amostra, 12 substitutos novos): REFUTADA | mediana R2_oos -1.702, Spearman 1.00 | com -log MS: R2_oos -0.384, Spearman 0.40
+
+      alvo  eps  n_novos  R2oos_lfr4  MAE_lfr4  spearman_lfr4  R2oos_suav  MAE_suav  spearman_suav
+ vit_s4_tf    4       12      -4.447     4.206            1.0      -0.557     1.873            0.4
+ vit_s4_tf    8       12      -1.454     6.687            1.0      -1.439     6.185            0.4
+ vit_s4_tf   16       12      -0.851    10.627            1.0      -0.551     7.418            0.4
+swin_t2_tf    4       12      -3.877     8.285            1.0      -0.154     3.143            0.4
+swin_t2_tf    8       12      -1.949    12.685            1.0      -0.166     5.664            0.4
+swin_t2_tf   16       12      -1.272    15.105            1.0      -0.218     8.820            0.4
+
+Replicacao (receitas novas x artigo, 4 alvos CNN): erro medio 4.87 p.p. | por receita: CM_p0.9 1.91, CO_M24 4.13, LS_0.1 7.27, MU_p0.1 6.17
+
+acuracias: d3-CM_p0.9-s0 95.82, d3-CM_p0.9-s1 96.18, d3-CM_p0.9-s2 96.21, d3-CO_M24-s0 95.61, d3-CO_M24-s1 95.78, d3-CO_M24-s2 95.54, d3-LS_0.1-s0 94.93, d3-LS_0.1-s1 94.80, d3-LS_0.1-s2 94.98, d3-MU_p0.1-s0 95.65, d3-MU_p0.1-s1 95.58, d3-MU_p0.1-s2 95.42, target-resnet50_adamw-s40 95.02, target-resnet50_mu-s40 96.40, target-resnet50_ra-s40 95.81

@@ -1,0 +1,23 @@
+{
+ "name": "abl-AT_l2_0.03_norand-s0",
+ "dataset": "cifar10",
+ "arch": "resnet18",
+ "seed": 0,
+ "args": [
+  "--robust",
+  "--pgd-norm-type",
+  "l2",
+  "--pgd-radius",
+  "0.03",
+  "--pgd-steps",
+  "10",
+  "--pgd-step-size",
+  "0.0075",
+  "--no-robust-eval"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "gpu_hours": 2.2124480420351027,
+ "final_test_acc": 0.9477,
+ "wall_this_session_h": 0.8431271178854837
+}
