@@ -1453,8 +1453,7 @@ print(f"MANIFEST.sha256: {len(lines)} entries, {len(done)} trained models -> com
 """),
     code("""
 if UPLOAD:
-    !pip -q install -U huggingface_hub hf_transfer
-    os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "1"
+    !pip -q install -U huggingface_hub
     from huggingface_hub import HfApi
     try:
         from google.colab import userdata
@@ -1473,7 +1472,8 @@ if UPLOAD:
     stage = "/content/hf_stage"                # local copy: upload_large_folder keeps its resume cache inside the folder
     for f in files + ["MANIFEST.sha256"]:
         dst = os.path.join(stage, f)
-        if not (os.path.exists(dst) and os.path.getsize(dst) == os.path.getsize(f)):
+        st = os.stat(f)                         # copy2 keeps mtime: same size and mtime = already staged
+        if not (os.path.exists(dst) and os.path.getsize(dst) == st.st_size and int(os.path.getmtime(dst)) == int(st.st_mtime)):
             os.makedirs(os.path.dirname(dst) or stage, exist_ok=True)
             shutil.copy2(f, dst)
     card = f'''---
