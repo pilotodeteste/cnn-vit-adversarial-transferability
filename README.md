@@ -70,7 +70,7 @@ outputs (`runs/`, `results/`, `figuras/`, `advs/`).
 | What | Where | Size |
 |---|---|---|
 | Results (ASR, smoothness, similarity, spectra) and per-model training metadata | `data/` in this repository | 4.8 MB |
-| Trained weights of the 59 models, figures, everything above | private Hugging Face dataset `cnn-vit-adversarial-transferability` (owner's account) | a few GB |
+| Trained weights of the 59 models, figures, everything above | private Hugging Face dataset [`biboy1/cnn-vit-adversarial-transferability`](https://huggingface.co/datasets/biboy1/cnn-vit-adversarial-transferability) | a few GB |
 | SHA-256 of every artifact | `MANIFEST.sha256` (Hugging Face; copy in `data/` once notebook 17 has run) | |
 
 The weights and the manifest are produced by notebook 17, which reads the Drive folder used during the experiments.
