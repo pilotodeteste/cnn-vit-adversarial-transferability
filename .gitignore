@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Large artifacts: versioned on the Hugging Face Hub (see README), never in git
+*.pkl
+*.pt
+*.pth
+*.ckpt
+*.tar.gz
+advs/
+cache/
+
+# LaTeX build outputs (the report PDFs are committed on purpose)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Secrets
+.env
+*.token
