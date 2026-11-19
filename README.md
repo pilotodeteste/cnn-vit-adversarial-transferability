@@ -1,0 +1,194 @@
+# CNN-to-ViT Adversarial Transferability
+
+Reproduction of Zhang et al., *Why Does Little Robustness Help? A Further Step Towards Understanding Adversarial
+Transferability* (IEEE S&P 2024) on CIFAR-10, extended to transfer between convolutional networks (CNNs) and vision
+transformers (ViTs).
+
+The paper explains transfer-based attacks with two surrogate properties: **model smoothness** (top eigenvalue of the
+input Hessian) and **gradient similarity** (cosine between surrogate and target input gradients). We retrain its 24
+ResNet-18 surrogates, check how well the published numbers reproduce, and test whether the two-factor model still
+explains transfer when the surrogate and the target belong to different architecture families.
+
+> Course project for *Deep Learning* (CIn/UFPE, 2026). The progress reports are written in Portuguese;
+> an English paper version is in preparation.
+
+## Contents
+
+- [Key results](#key-results)
+- [Repository layout](#repository-layout)
+- [Data and artifacts](#data-and-artifacts)
+- [Reproducing the experiments](#reproducing-the-experiments)
+- [Auditing](#auditing)
+- [Base code and patches](#base-code-and-patches)
+- [Citation](#citation)
+- [License](#license)
+
+## Key results
+
+All attacks are untargeted PGD L∞ (20 steps of 2/255, ε ∈ {4, 8, 16}/255) on the CIFAR-10 test set. Every hypothesis was
+tested with a decision rule fixed in the code **before** the corresponding run (see `docs/problems_and_decisions.md`).
+
+| Question | Result | Verdict |
+|---|---|---|
+| Does the paper reproduce? (24 surrogates × 4 CNN targets) | mean absolute error 4.39 p.p. against the published ASR (3.26 p.p. without ResNet-50); clean accuracy within 0.72 p.p. | reproduced |
+| H1, CNN → transformer: do smoothness and similarity still explain transfer? | median R² 0.871 (minimum 0.717) over 9 target × ε cells | supported |
+| H1, ViT → CNN: same question with 9 ViT-S/4 surrogates added (33 in total) | median R² 0.897 (minimum 0.773); adding the model family gains +0.071 | supported |
+| H2: does the recipe of a ViT surrogate (SAM, MixUp) change transfer as in CNNs? | MixUp lowers similarity and transfer; SAM smooths but does not transfer more | partial |
+| Target control: architecture or training recipe? | conditional ASR at ε = 4: ResNet-50 66.8%, ResNet-50 with the transformer recipe 37.7%, ViT 13.3% | mixed (recipe ≈ 54% of the gap) |
+| R1: which component of the transformer recipe breaks gradient similarity? (MixUp × RandAugment factorial) | similarity of MixUp surrogates jumps to 0.207 only on targets trained with MixUp | MixUp |
+| R2: does the low-frequency energy ratio (LFR) predict transfer out of sample? (12 new surrogates) | median out-of-sample R² −1.70, but Spearman 1.0 within the new recipes | refuted (level), holds (ranking) |
+
+Compute: 59 trained models, 79.3 A100 GPU-hours of training. Attacks, smoothness and similarity add a few GPU-hours.
+
+## Repository layout
+
+```
+.
+├── colab/                   Google Colab pipeline (everything runs there; see below)
+│   ├── src/                 single source of truth for the code embedded in the notebooks
+│   │   ├── tas_colab.py         training queue, attacks, ASR, smoothness, similarity, regressions
+│   │   ├── patch_oficial.py     bug fixes and extensions applied to the base repository
+│   │   ├── tas_transformers.py  ViT-S/4, Swin, ConvNeXt and ResNet-50 variants adapted to 32 px
+│   │   ├── draft2_analises.py   extra attacks (MI/DI-FGSM), frequency analysis, saliency, H1/H2/control reports
+│   │   ├── draft3_analises.py   R1 (factorial) and R2 (LFR out of sample) reports
+│   │   ├── figuras_draft*.py    figures and numbers cited in each report
+│   │   ├── relatorio_word.py    Word version of Draft 1
+│   │   └── paper_cifar10_asr.csv  ASR published in the paper (reference for the reproduction)
+│   ├── build_notebooks.py   regenerates every notebook from src/
+│   └── *.ipynb              notebooks 00–17 and the all-in-one reproduction notebook
+├── data/                    mirror of the small results (CSV/JSON, 4.8 MB); see below
+├── report/                  LaTeX sources and PDFs of the progress reports, figures and tables
+├── audit/                   audit script and its last report
+└── docs/                    design log, extension plan and the original one-page proposal (Portuguese)
+```
+
+Code identifiers and comments are in Portuguese. They also name the folders on Drive where the pipeline stores its
+outputs (`runs/`, `results/`, `figuras/`, `advs/`).
+
+## Data and artifacts
+
+| What | Where | Size |
+|---|---|---|
+| Results (ASR, smoothness, similarity, spectra) and per-model training metadata | `data/` in this repository | 4.8 MB |
+| Trained weights of the 59 models, figures, everything above | private Hugging Face dataset `pilotodeteste/cnn-vit-adversarial-transferability` | a few GB |
+| SHA-256 of every artifact | `MANIFEST.sha256` (Hugging Face; copy in `data/` once notebook 17 has run) | |
+
+The weights and the manifest are produced by notebook 17, which reads the Drive folder used during the experiments.
+Adversarial examples are not versioned by default; notebook 04 regenerates them from the weights.
+
+### `data/results/`
+
+ASR files: one row per (surrogate, ε, mode, target), plus a `WHITE-BOX` row for the attack on the surrogate itself.
+
+| Column | Meaning |
+|---|---|
+| `asr_paper` | ASR as computed by the base code (over the whole test set) |
+| `asr_cond` | ASR over the images the target classifies correctly when clean |
+| `asr_def3` | the paper's Definition 3 (both surrogate and target correct when clean, both fooled) |
+| `clean_acc`, `gen_s` | target clean accuracy (%) and attack generation time (s) |
+
+| File | Content |
+|---|---|
+| `asr_cifar10_test_passo2.csv` | main reproduction: 24 surrogates × 4 CNN targets (VGG16, ResNet-50, DenseNet121, InceptionV3) |
+| `asr_cifar10_test_passo2_tf.csv` | 24 surrogates × transformer targets (ViT-S/4 with transformer and CNN recipes, Swin, ConvNeXt) and the ResNet-50 control |
+| `asr_cifar10_test_passo2_f2.csv` | 10 Phase 2 surrogates (9 ViT-S/4, 1 ResNet-18 with AdamW) × 9 targets |
+| `asr_cifar10_test_passo2_d3alvos.csv` | 24 surrogates × the 3 factorial ResNet-50 targets (AdamW, +MixUp, +RandAugment) |
+| `asr_cifar10_test_passo2_d3.csv` | 12 Draft 3 surrogates (MixUp 0.1, CutMix 0.9, label smoothing 0.1, Cutout 24; 3 seeds each) × 12 targets |
+| `asr_cifar10_test_{mifgsm,difgsm}.csv` | MI-FGSM and DI-FGSM, 34 surrogates × 9 targets |
+| `asr_cifar10_test.csv` | first full run with step ε/4, superseded by the 2/255 step of the paper's scripts (decision D4) |
+| `asr_cifar10_test_passo2_abl.csv` | ablation: adversarial training without random start (notebook 09) |
+| `ms_cifar10_*.csv` | smoothness: top input-Hessian eigenvalue per surrogate (`ms_mean`, `ms_median`, convergence) |
+| `gs_cifar10_*.csv` | gradient similarity per surrogate–target pair |
+| `gs_bandas_cifar10_test.csv` | gradient similarity restricted to 5 frequency bands |
+| `espectros_pert.csv` | radial power spectrum of the perturbations and LFR (energy at radius ≤ 4 and ≤ 8) |
+| `qualitativo.{npz,json}` | saliency maps and example perturbations (Draft 2, qualitative analysis) |
+| `bench_fase0.json` | per-epoch cost of each architecture and recipe (Phase 0) |
+| `*_relatorio.txt` | text output of notebooks 10, 13 and 15 (verdicts and tables) |
+
+### `data/runs/<model>/`
+
+`DONE.json` (architecture, recipe flags, seed, final accuracy, GPU-hours), `metrics.csv` (per-epoch accuracy, loss and
+learning rate), `times.json` (per-epoch timing). Model names: `<recipe>-s<seed>` for the 24 surrogates, `f2-*` for
+Phase 2, `d3-*` for Draft 3, `abl-*` for ablations and `target-<arch>-s40` for targets.
+`runs_file_listing.json` lists the files of each run folder on Drive.
+
+## Reproducing the experiments
+
+Everything runs on Google Colab (A100 for training, CPU for analyses and figures), with outputs on Google Drive.
+
+1. Copy `colab/*.ipynb` to Colab. In the configuration cell, set `TAS_ROOT` to a Drive folder.
+2. Run the notebooks in order. Each one clones the base repository at the pinned commit, applies `patch_oficial.py`
+   and fails loudly if any patch does not match. Training is resumable and guarded by lock files, so several
+   accounts can share the queue.
+3. To change code, edit `colab/src/` and run `python colab/build_notebooks.py`. Never edit the notebooks directly.
+
+| Notebook | Purpose | Runtime |
+|---|---|---|
+| `00_setup_smoke_test_e_orcamento` | smoke test of every recipe, cost benchmark | GPU |
+| `01_reproducao_minima_baseline` | minimal end-to-end reproduction | GPU |
+| `02_treino_alvos`, `03_treino_substitutos` | train the 4 CNN targets and the 24 ResNet-18 surrogates | GPU |
+| `04_ataques_e_asr` | PGD attacks and ASR | GPU |
+| `05_suavidade_similaridade_regressao` | smoothness, similarity and the paper's regressions | GPU |
+| `06_extensao_pathmnist` | PathMNIST extension (H3, not run) | GPU |
+| `07_painel_acompanhamento`, `08_resumo_final_texto` | queue dashboard and text summary | CPU |
+| `09_teste_at_sem_inicio_aleatorio` | ablation of adversarial training | GPU |
+| `10_extensao_fase0_fase1` | transformer targets, H1 CNN → transformer | GPU |
+| `11_figuras_draft1`, `12_draft1_notebook_completo` | Draft 1 figures and tables; read-only walkthrough of Draft 1 | CPU |
+| `13_draft2_fase2_e_analises`, `14_draft2_figuras_e_numeros` | ViT surrogates, control target, extra attacks, frequency analysis; figures | GPU / CPU |
+| `15_draft3_fatorial_e_lfr`, `16_draft3_figuras` | factorial targets, new recipes, R1 and R2; figures | GPU / CPU |
+| `17_artifacts_manifest_and_hf_upload` | SHA-256 manifest and upload to Hugging Face | CPU |
+| `REPRODUCAO_TUDO_EM_UM` | the core reproduction (00–05) in one notebook | GPU |
+
+The reports are built with any LaTeX engine from `report/` (for example `tectonic report/draft3.tex`).
+
+## Auditing
+
+`audit/audit.py` checks the repository end to end, on CPU, in a few seconds:
+
+- no credentials are committed;
+- the code embedded in the notebooks matches `colab/src/`;
+- the patch applies to the base repository at the pinned commit and compiles;
+- every results file has the expected rows, unique keys and ASR in [0, 100];
+- every model finished, with a final checkpoint and a complete per-epoch log;
+- `data/` is byte-identical to Drive (once `data/MANIFEST.sha256` exists);
+- the key numbers of the three reports are recomputed from `data/` and found in the LaTeX sources.
+
+```bash
+pip install numpy pandas scipy matplotlib
+python audit/audit.py              # writes audit/AUDIT_REPORT.md; --skip-clone skips the patch check (needs git and network)
+```
+
+The last report is in [`audit/AUDIT_REPORT.md`](audit/AUDIT_REPORT.md).
+
+## Base code and patches
+
+The training and attack code is the authors' repository,
+[CGCL-codes/TransferAttackSurrogates](https://github.com/CGCL-codes/TransferAttackSurrogates) (MIT), pinned at
+commit `6fed370`. It is not vendored here. `colab/src/patch_oficial.py` applies, by exact string replacement (each
+snippet must match exactly once, and the result must compile):
+
+- **B1–B8, B14**: the nine fixes needed to run the original training code (a syntax error, a missing module, the
+  learning-rate scheduler step removed in a later commit, exceptions silently swallowed, `np.int` removed from NumPy…);
+- **engineering additions**: resumable training, per-epoch `metrics.csv`, epoch timing, configurable DataLoader workers;
+- **X1–X3**: 32-px transformer models (ViT-S/4, Swin, ConvNeXt), RandAugment and TF32 for the extension;
+- **E1–E6**: PathMNIST support (prepared for H3, not used in the reports).
+
+B9–B13 are bugs in scripts the pipeline does not use (it calls the official PGD attacker directly). Every item is
+described in `docs/problems_and_decisions.md`, together with each ambiguity of the paper and how it was resolved
+(D1–D17).
+
+## Citation
+
+```bibtex
+@inproceedings{zhang2024little,
+  title     = {Why Does Little Robustness Help? A Further Step Towards Understanding Adversarial Transferability},
+  author    = {Zhang, Yechao and Hu, Shengshan and Zhang, Leo Yu and Shi, Junyu and Li, Minghui and Liu, Xiaogeng and
+               Wan, Wei and Jin, Hai},
+  booktitle = {IEEE Symposium on Security and Privacy (S\&P)},
+  year      = {2024}
+}
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE). Code adapted from the base repository keeps its original MIT copyright notice.
