@@ -1406,7 +1406,7 @@ Versions the artifacts that do not fit in git. The small results are mirrored in
    and writes `TAS_ROOT/MANIFEST.sha256` (`sha256sum -c` format). Commit this file to GitHub as `data/MANIFEST.sha256`;
    `audit/audit.py` then checks that the files in `data/` are byte-identical to the ones on Drive.
 2. **Upload.** Stages the same files on the Colab disk and uploads them to a **private** Hugging Face dataset repository
-   with `upload_large_folder` (resumable: if the session drops, run the notebook again and it continues).
+   (if the session drops, run the notebook again: files already on the Hub are not sent again).
 
 Token: create a token of type **Write** (not read-only) at https://huggingface.co/settings/tokens and either add it as the Colab secret `HF_TOKEN`
 (key icon in the left bar) or paste it when asked. The token is never written to disk or to the notebook.
@@ -1498,7 +1498,11 @@ Model names: `<recipe>-s<seed>` (ResNet-18 surrogates), `f2-*` (Phase 2: ViT-S/4
 `d3-*` (Draft 3 recipes), `target-<arch>-s40` (targets). Loading: `load_model` in `colab/src/tas_colab.py`.
 '''
     open(os.path.join(stage, "README.md"), "w").write(card)
-    api.upload_large_folder(repo_id=HF_REPO, repo_type="dataset", folder_path=stage)
+    if hasattr(api, "upload_large_folder"):   # resumable (huggingface_hub 0.25+); missing in some releases
+        api.upload_large_folder(repo_id=HF_REPO, repo_type="dataset", folder_path=stage)
+    else:                                     # one commit; files already on the Hub are not sent again
+        api.upload_folder(repo_id=HF_REPO, repo_type="dataset", folder_path=stage, ignore_patterns=[".cache/**"],
+                          commit_message="Upload models, results, figures and manifest")
     remote = set(api.list_repo_files(HF_REPO, repo_type="dataset"))
     missing = [f for f in files if f not in remote]
     print("remote files:", len(remote), "| missing:", missing[:10] if missing else "none")
