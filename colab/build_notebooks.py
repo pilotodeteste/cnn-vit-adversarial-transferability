@@ -1510,6 +1510,86 @@ Model names: `<recipe>-s<seed>` (ResNet-18 surrogates), `f2-*` (Phase 2: ViT-S/4
 """),
 ]
 
+# =====================================================================================================
+# 18: ImageNet-scale validation with pre-trained 224 px models (Draft 4). Nothing is trained.
+NOTEBOOKS["18_imagenet_pretrained_validation.ipynb"] = [
+    md("""
+# 18 · ImageNet-scale validation with pre-trained models (Draft 4)
+Do the CIFAR-10 findings hold for real models at 224 px? **Nothing is trained**: 17 surrogates and 12 targets come
+pre-trained from `timm` and from the Madry lab (adversarially trained ResNet-50s), chosen so that the training recipe
+varies with the architecture fixed (ResNet-50 with and without MixUp/CutMix, with and without adversarial training;
+ViT with SAM or with strong augmentation). Models, recipes and the four decision rules (I1–I4) are fixed in
+`imagenet_scale.py` and in section 15 of `docs/problems_and_decisions.md` **before** running.
+
+**Before running (once):**
+1. With the Hugging Face account of the `HF_TOKEN` secret, open https://huggingface.co/datasets/ILSVRC/imagenet-1k
+   and accept the terms (access is granted immediately). The notebook downloads the 14 validation shards (6.7 GB) once
+   and keeps only 5,000 images (5 per class, 0.75 GB) in the Drive cache.
+2. The `HF_TOKEN` secret must be visible to this notebook (key icon, *Notebook access*).
+
+*Runtime → A100* (an L4 also works, about 2–3× slower; set `BS = 50`), *Run all*. Expected cost on an A100: ~4–6 h,
+mostly attacks and smoothness. Every stage is resumable: if the session drops, run everything again and it continues
+where it stopped. Adversarial images are not stored (0.75 GB per surrogate and eps); every target is evaluated on the fly."""),
+    code("""
+TAS_ROOT = "/content/drive/MyDrive/CIn-DL/adv-transfer"
+STAGES = {
+    "images": True,     # 5,000 validation images (download once, then from the Drive cache)
+    "clean": True,      # top-1 of the 29 models vs the published values (stops if a model loads wrong) ~10 min
+    "attacks": True,    # PGD from 17 surrogates x 3 eps, evaluated on 12 targets ~2-3 h
+    "ms": True,         # smoothness of the 17 surrogates on 500 images ~1 h
+    "gs": True,         # gradient similarity of the 17 x 12 pairs on 500 images ~20 min
+    "report": True,     # rules I1-I4 -> results/in_relatorio.txt
+}
+BS = 100                # PGD batch (transformer surrogates use BS // 2); 50 on an L4
+"""),
+    code("""
+from google.colab import drive
+drive.mount("/content/drive")
+import os, sys
+os.environ["TAS_ROOT"] = TAS_ROOT
+os.makedirs("/content/tas_src", exist_ok=True)
+"""),
+    writefile("tas_colab.py"),
+    writefile("draft2_analises.py"),
+    writefile("imagenet_scale.py"),
+    code("""
+!pip -q install -U timm huggingface_hub
+try:
+    from google.colab import userdata
+    os.environ["HF_TOKEN"] = userdata.get("HF_TOKEN")
+except Exception:
+    from getpass import getpass
+    os.environ["HF_TOKEN"] = getpass("Hugging Face token: ")
+sys.path.insert(0, "/content/tas_src")
+import importlib, torch, tas_colab as T, imagenet_scale as IN
+for m in (T, IN): importlib.reload(m)
+torch.backends.cuda.matmul.allow_tf32 = True      # TF32 matmuls, as the convolutions already use by default
+print("GPU:", T.gpu_name(), "| results in", T.ROOT)
+"""),
+    code("""
+if STAGES["images"] or any(STAGES[k] for k in ("clean", "attacks", "ms", "gs")):
+    X, Y = IN.imagenet_val(5, token=os.environ["HF_TOKEN"])
+if STAGES["clean"]:
+    display(IN.clean_check(X, Y).round(2))
+"""),
+    code("""
+if STAGES["attacks"]:
+    IN.run_attacks(X, Y, bs=BS)
+"""),
+    code("""
+if STAGES["ms"]:
+    display(IN.run_ms(X, Y).round(4))
+if STAGES["gs"]:
+    IN.run_gs(X, Y)
+"""),
+    code("""
+if STAGES["report"]:
+    txt, d = IN.report()
+    print(txt)
+print("Done. Runtime -> Disconnect and delete runtime.")
+"""),
+]
+
 if __name__ == "__main__":
     for fname, cells in NOTEBOOKS.items():
         with open(os.path.join(HERE, fname), "w", encoding="utf-8") as f:

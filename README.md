@@ -51,11 +51,12 @@ Compute: 59 trained models, 79.3 A100 GPU-hours of training. Attacks, smoothness
 │   │   ├── tas_transformers.py  ViT-S/4, Swin, ConvNeXt and ResNet-50 variants adapted to 32 px
 │   │   ├── draft2_analises.py   extra attacks (MI/DI-FGSM), frequency analysis, saliency, H1/H2/control reports
 │   │   ├── draft3_analises.py   R1 (factorial) and R2 (LFR out of sample) reports
+│   │   ├── imagenet_scale.py    Draft 4: pre-trained 224 px models, attacks, smoothness, similarity, rules I1–I4
 │   │   ├── figuras_draft*.py    figures and numbers cited in each report
 │   │   ├── relatorio_word.py    Word version of Draft 1
 │   │   └── paper_cifar10_asr.csv  ASR published in the paper (reference for the reproduction)
 │   ├── build_notebooks.py   regenerates every notebook from src/
-│   └── *.ipynb              notebooks 00–17 and the all-in-one reproduction notebook
+│   └── *.ipynb              notebooks 00–18 and the all-in-one reproduction notebook
 ├── data/                    mirror of the small results (CSV/JSON, 4.8 MB); see below
 ├── report/                  LaTeX sources and PDFs of the progress reports, figures and tables
 ├── audit/                   audit script and its last report
@@ -137,6 +138,7 @@ Everything runs on Google Colab (A100 for training, CPU for analyses and figures
 | `13_draft2_fase2_e_analises`, `14_draft2_figuras_e_numeros` | ViT surrogates, control target, extra attacks, frequency analysis; figures | GPU / CPU |
 | `15_draft3_fatorial_e_lfr`, `16_draft3_figuras` | factorial targets, new recipes, R1 and R2; figures | GPU / CPU |
 | `17_artifacts_manifest_and_hf_upload` | SHA-256 manifest and upload to Hugging Face | CPU |
+| `18_imagenet_pretrained_validation` | ImageNet-scale validation: 17 pre-trained surrogates × 12 targets at 224 px (rules I1–I4) | GPU |
 | `REPRODUCAO_TUDO_EM_UM` | the core reproduction (00–05) in one notebook | GPU |
 
 The reports are built with any LaTeX engine from `report/` (for example `tectonic report/draft3.tex`).
