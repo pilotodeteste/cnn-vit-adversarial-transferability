@@ -505,3 +505,47 @@ Treino: 11,7 GPU-h (A100). Alvos: ResNet-50 AdamW 95,02%, +MixUp 96,40%, +RandAu
 
 Texto: `report/draft3.tex` (9 p., conteúdo novo em vermelho com `\novo{}`), figuras em `report/figures/draft3/`
 (geradas por `figuras_draft3.py`; notebook 16 regenera no Drive).
+
+## 15. Draft 4: validação em ImageNet com modelos pré-treinados (regras fixadas em 23/11/2026, ANTES de rodar)
+Pergunta: os achados do CIFAR-10 (32 px, modelos treinados do zero) valem para modelos reais em 224 px? Nada é treinado.
+Notebook `18_imagenet_pretrained_validation.ipynb`, código em `src/imagenet_scale.py` (comentários em inglês).
+
+**Protocolo.** 5.000 imagens da validação do ImageNet (as 5 primeiras de cada classe na ordem oficial; lado menor
+redimensionado para 256 e recorte central de 224), baixadas uma vez do Hugging Face (`ILSVRC/imagenet-1k`, termos
+aceitos pela conta do token) e guardadas em `cache/` no Drive. PGD L∞ igual ao do artigo (20 passos de 2/255, sem início
+aleatório, CE, sem alvo; mesma regra de atualização do `PGDAttacker` oficial), ε ∈ {4, 8, 16}. Os exemplos adversariais
+NÃO são salvos (0,75 GB por substituto e ε): cada alvo é avaliado na hora. MS (LM, iteração de potência; 50 passos nas
+CNN, 100 nos ViT, D6) e GS em 500 imagens sorteadas com semente 0; no MS a *fused attention* do timm é desligada (sem
+segunda derivada). LFR = fração da energia da perturbação com raio ≤ 28 no espectro 224×224 (= raio 4 em 32×32).
+Protocolo fixo de 224 px para todos (Inception-v3 recebe a imagem ampliada para 299 dentro do wrapper). Checagem de
+carregamento: a acurácia de cada modelo nas 5.000 imagens não pode ficar mais de 5 p.p. abaixo da publicada.
+
+**Modelos** (receitas pelos cartões do timm, Tabelas 2 e 10 do *ResNet Strikes Back* e receita v2 do torchvision):
+
+| Papel | Grupo | Modelos |
+|---|---|---|
+| Substituto ResNet-50 | sem MixUp/CutMix, sem AT | `resnet50.tv_in1k` (SGD, 90 épocas), `.am_in1k` (AugMix), `.ram_in1k` (AugMix+RandAugment), Madry L2 ε=0 |
+| Substituto ResNet-50 | AT L2 (Salman et al., 2020) | Madry L2 ε = 0,1; 0,5; 3 |
+| Substituto ResNet-50 | MixUp/CutMix | `.tv2_in1k`, `.a1_in1k`, `.a2_in1k`, `.a3_in1k`, `.c1_in1k` |
+| Substituto ViT | SAM / augmentation forte | `vit_base_patch16_224.sam_in1k`; `.augreg_in1k` (B e S); DeiT-B e DeiT-S |
+| Alvo CNN clássico | sem MixUp | VGG16, DenseNet-121, Inception-v3 (torchvision) |
+| Alvo do contraste MixUp | mesma arquitetura | ResNet-101 e ResNet-152: `tv` (sem) × `tv2` e `a1h` (com MixUp/CutMix) |
+| Alvo moderno | augmentation forte | Swin-T, DeiT-III-S, ConvNeXt-T |
+
+Limitações declaradas: um modelo por receita (sem seeds); as receitas diferem também em épocas, otimizador e perda.
+
+**Regras pré-registradas** (texto completo em `imagenet_scale.py`), ASR sem alvo, 17 substitutos:
+- **I1 (dois fatores em 224 px):** R²₁ = OLS(ASR ~ −log MS + GS) em VGG16, DenseNet-121, Inception-v3, Swin-T e
+  DeiT-III-S × ε (15 células). APOIADA se mediana ≥ 0,75 e nenhuma célula < 0,60; REFUTADA se mediana < 0,50;
+  INCONCLUSIVA nos demais. Relatados junto: R² com a família do substituto e Q² deixando um substituto de fora.
+- **I2 (MixUp quebra a GS, R1 do Draft 3):** ΔGS(alvo) = GS média dos ResNet-50 MixUp/CutMix − GS média dos ResNet-50
+  sem MixUp (tv, am, ram, Madry ε=0). Quatro comparações com a mesma arquitetura: ΔGS(R101-tv2) e ΔGS(R101-a1h) contra
+  ΔGS(R101-tv); idem para R152. CONFIRMADA se ΔGS for maior no alvo com MixUp nas 4; REFUTADA se em ≤ 1; PARCIAL nos demais.
+- **I3 (LFR ordena substitutos, R2 do Draft 3):** Spearman(LFR, ASR) nos 17 substitutos para Swin-T, DeiT-III-S e
+  ConvNeXt-T × ε (9 células). ORDENA se mediana ≥ 0,6; NÃO ORDENA se mediana < 0,3; PARCIAL nos demais. Relatado junto:
+  o mesmo com −log MS.
+- **I4 (um pouco de robustez ajuda, tese do artigo):** ASR média nos 12 alvos da escada Madry (L2 ε = 0; 0,1; 0,5; 3).
+  U INVERTIDO se max(ASR(0,1), ASR(0,5)) supera ASR(0) e ASR(3) em mais de 2 p.p. em ≥ 2 dos 3 ε de ataque; SEM GANHO
+  se ASR(0) ≥ max(ASR(0,1), ASR(0,5)) em ≥ 2 de 3; PARCIAL nos demais.
+
+Custo previsto (A100): ~4–6 h, sem treino. Saídas em `results/in_*.csv` e `results/in_relatorio.txt`.
