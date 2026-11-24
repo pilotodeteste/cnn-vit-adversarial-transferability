@@ -549,3 +549,30 @@ Limitações declaradas: um modelo por receita (sem seeds); as receitas diferem 
   se ASR(0) ≥ max(ASR(0,1), ASR(0,5)) em ≥ 2 de 3; PARCIAL nos demais.
 
 Custo previsto (A100): ~4–6 h, sem treino. Saídas em `results/in_*.csv` e `results/in_relatorio.txt`.
+
+## 16. Resultados do Draft 4 (notebook 18 rodado em 23/11/2026, A100)
+Checagem de carregamento: os 29 modelos ficaram de 1,07 p.p. abaixo (Inception-v3, ampliado de 224 para 299) a 1,1 p.p.
+acima do top-1 publicado; nenhum falhou. Saídas em `data/results/in_*.csv` e `in_relatorio.txt`; números do texto em
+`report/figures/draft4/numeros_draft4.txt`.
+
+- **I1: INCONCLUSIVA.** Mediana de R²₁ nas 15 células = 0,750 (exatamente no limiar), mínimo 0,330. Alvos CNN: 0,62–0,90
+  (suavidade sozinha 0,68; GS sozinha 0,43). DeiT-III-S: 0,90–0,93 (pela GS). Swin-T: 0,33–0,37, que sobe para 0,63–0,87
+  com a família do substituto. Ganho mediano da família +0,089 (Draft 2: +0,071); Q² mediano 0,59. Os ViTs com
+  augmentation forte são muito mais curvos (MS 1685–3806) que os ResNet-50 (37–389) e mesmo assim transferem mais para
+  transformers.
+- **I2: CONFIRMADA (4/4), com outra forma.** Nos alvos tv, GS dos ResNet-50 sem MixUp ≈ 2× a dos com MixUp (0,055 × 0,028
+  no R101; 0,053 × 0,030 no R152) e r(GS, ASR) = 0,97 e 0,95; nos alvos com MixUp a diferença some (+0,0001 a +0,002) e a
+  correlação cai para −0,02/0,06 (tv2) e 0,56/0,64 (A1h). No CIFAR-10 o MixUp do alvo INVERTIA a GS; em ImageNet ele a
+  IGUALA. Ressalva: R50-tv e R101-tv vêm do mesmo pipeline do torchvision (ASR condicional 73,2% em ε 8).
+- **I3: ORDENA.** Spearman mediano 0,846 (suavidade 0,208). Swin-T e DeiT-III-S 0,67–0,96; ConvNeXt-T 0,15–0,55 (aí a
+  suavidade ordena melhor, 0,46–0,77).
+- **I4: U INVERTIDO (3/3).** ASR média nos 12 alvos, ε 4/8/16: Madry ε=0 36,7/51,6/65,6; ε=0,1 60,3/81,2/92,7;
+  ε=0,5 54,1/84,5/97,4; ε=3 32,5/59,1/92,7. O MS cai de forma monótona (107; 3,6; 0,64; 0,072): a suavidade sozinha não
+  ordena a escada.
+- Descritivo: ResNet-50 com MixUp transferem menos que sem MixUp para alvos CNN (32,6 × 37,3 em ε 4; 56,0 × 66,9 em ε 16).
+  ViT-B SAM (MS 69, 24–55× mais suave que AugReg/DeiT) é o substituto ViT que mais transfere (71,8 × 54,6 em alvos
+  transformer, ε 8), mas SAM e ausência de augmentation forte estão confundidos nesse modelo. O ResNet-50 AT ε=0,5 supera
+  todos os substitutos sem AT em 11 dos 12 alvos (ε 8, ASR condicional); a exceção é o DeiT-III-S (ViT-SAM).
+
+Texto: `report/draft4.tex` (12 p., conteúdo novo em vermelho), figuras em `report/figures/draft4/` (`figuras_draft4.py`;
+notebook 19 regenera no Drive).
