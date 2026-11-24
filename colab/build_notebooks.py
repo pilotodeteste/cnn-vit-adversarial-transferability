@@ -1590,6 +1590,37 @@ print("Done. Runtime -> Disconnect and delete runtime.")
 """),
 ]
 
+# =====================================================================================================
+# 19: figuras e numeros do Draft 4 (so CPU).
+NOTEBOOKS["19_draft4_figuras.ipynb"] = [
+    md("""
+# 19 · Figuras e números do Draft 4 (só CPU)
+Lê os resultados do notebook 18 (`results/in_*.csv`) e gera em `figuras/draft4/`: `d4_fig1_escada_robustez` (I4),
+`d4_fig2_mixup_gs` (I2), `d4_fig3_dois_fatores_lfr` (I1 e I3) e `numeros_draft4.txt` (vereditos e todos os números do
+texto). *Ambiente de execução → CPU*, *Executar tudo* (~1 min) e desconecte."""),
+    code("""
+TAS_ROOT = "/content/drive/MyDrive/CIn-DL/adv-transfer"
+from google.colab import drive
+drive.mount("/content/drive")
+import os, sys
+os.environ["TAS_ROOT"] = TAS_ROOT
+os.makedirs("/content/tas_src", exist_ok=True)
+"""),
+    writefile("tas_colab.py"),
+    writefile("paper_cifar10_asr.csv"),
+    writefile("figuras_draft.py"),
+    writefile("draft2_analises.py"),
+    writefile("imagenet_scale.py"),
+    writefile("figuras_draft4.py"),
+    code("""
+sys.path.insert(0, "/content/tas_src")
+import importlib, tas_colab as T, figuras_draft as F, imagenet_scale as IN, figuras_draft4 as G
+for m in (T, F, IN, G): importlib.reload(m)
+d = G.gerar_tudo()
+print("Pronto. Ambiente de execucao -> Desconectar e excluir o ambiente de execucao.")
+"""),
+]
+
 if __name__ == "__main__":
     for fname, cells in NOTEBOOKS.items():
         with open(os.path.join(HERE, fname), "w", encoding="utf-8") as f:
