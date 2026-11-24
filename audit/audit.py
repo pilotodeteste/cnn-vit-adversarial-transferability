@@ -11,7 +11,7 @@ Checks
   4. data         expected row counts, unique keys and value ranges of every results file in data/results/
   5. models       every trained model has DONE.json, a final checkpoint and a complete per-epoch log; data/ mirror is
                  byte-identical to Drive (data/MANIFEST.sha256, written by notebook 17)
-  6. numbers      key numbers cited in the reports are recomputed from data/ and found in the LaTeX sources
+  6. numbers      key numbers cited in the reports (drafts 1-4) are recomputed from data/ and found in the LaTeX sources
 """
 import argparse
 import json
@@ -154,6 +154,22 @@ def audit_data():
     gb = _read("gs_bandas_cifar10_test.csv").drop_duplicates(["surrogate", "target", "banda"])
     check("data", "band-limited GS (Draft 2)", len(gb[gb.surrogate.isin(subs24 + f2)]) == (len(subs24) + len(f2)) * 9 * 5,
           f"{len(gb[gb.surrogate.isin(subs24 + f2)])} rows")
+    # Draft 4: ImageNet-scale validation (pre-trained models)
+    import imagenet_scale as IN
+    S, Tg = set(IN.SURROGATES), set(IN.TARGETS)
+    a = _read("in_asr.csv")
+    nan = a[a.target != "WHITE-BOX"][["asr_paper", "asr_cond"]].isna().sum().sum()
+    check("data", f"in_asr.csv: {len(S) * 3 * (len(Tg) + 1)} rows (17 surrogates x 3 eps x 12 targets + white-box), "
+          "unique keys, ASR in [0, 100], no NaN",
+          len(a.drop_duplicates(KEY)) == len(S) * 3 * (len(Tg) + 1) == len(a) and set(a.surrogate) == S and nan == 0
+          and a[["asr_paper", "asr_cond"]].stack().between(0, 100).all(), f"{len(a)} rows, {nan} NaN")
+    ms, gs, sp, cl = _read("in_ms.csv"), _read("in_gs.csv"), _read("in_spectra.csv"), _read("in_clean.csv")
+    check("data", "ImageNet smoothness, GS (17 x 12) and spectra (17 x 3) complete",
+          set(ms.surrogate) == S and (ms.ms_mean > 0).all() and len(gs.drop_duplicates(["surrogate", "target"])) == 204
+          and len(sp.drop_duplicates(["surrogate", "eps"])) == 51, f"{len(ms)}, {len(gs)}, {len(sp)} rows")
+    check("data", "29 pre-trained models load correctly (top-1 within 5 p.p. of the published value)",
+          set(cl.model) == S | Tg and (cl.top1 >= cl.top1_published - IN.CLEAN_TOL).all(),
+          f"largest shortfall {(cl.top1_published - cl.top1).max():.2f} p.p.")
 
 
 # ----------------------------------------------------------------------------- 5. models
@@ -214,7 +230,7 @@ def audit_numbers():
     import draft3_analises as D3
     import figuras_draft as F
     tex = {k: open(os.path.join(ROOT, "report", f"{k}.tex"), encoding="utf-8").read()
-           for k in ("draft1", "draft2", "draft3")}
+           for k in ("draft1", "draft2", "draft3", "draft4")}
     d = F.load()
     cmp = F._cmp(d)
     reg = F._regs(d)
@@ -257,6 +273,24 @@ def audit_numbers():
         ("draft3", "factorial: +RandAugment conditional ASR eps 4", _pt(r1.set_index("alvo").loc["resnet50_ra", "ASR_cond_eps4"], 1)),
         ("draft3", "R2: median out-of-sample R2 of LFR", _pt(r2.R2oos_lfr4.median(), 2)),
         ("draft3", "replication of the new recipes (p.p.)", _pt(cmp3.delta.abs().mean(), 1)),
+    ]
+    import imagenet_scale as IN
+    din = IN.load_results(os.path.join(DATA, "results"))
+    _, i1 = IN.i1_report(din)
+    _, i2 = IN.i2_report(din)
+    _, i3 = IN.i3_report(din)
+    _, i4 = IN.i4_report(din)
+    i2 = i2.set_index("target")
+    cases += [
+        ("draft4", "I1: median R2_1 over 15 cells", _pt(i1.R2_1.median(), 3)),
+        ("draft4", "I1: minimum R2_1", _pt(i1.R2_1.min(), 3)),
+        ("draft4", "I2: GS of plain ResNet-50 on R101-tv", _pt(i2.loc["r101-tv", "GS_plain"], 3)),
+        ("draft4", "I2: GS of MixUp ResNet-50 on R101-tv", _pt(i2.loc["r101-tv", "GS_mix"], 3)),
+        ("draft4", "I3: median Spearman of LFR", _pt(i3.spearman_lfr.median(), 2)),
+        ("draft4", "I3: median Spearman of smoothness", _pt(i3.spearman_smooth.median(), 2)),
+        ("draft4", "I4: standard ResNet-50 mean ASR eps 8", _pt(i4.loc[8, "r50-madry0"], 1)),
+        ("draft4", "I4: AT eps 0.5 mean ASR eps 8", _pt(i4.loc[8, "r50-at0.5"], 1)),
+        ("draft4", "I4: AT eps 3 mean ASR eps 8", _pt(i4.loc[8, "r50-at3"], 1)),
     ]
     tex = {k: v.replace("{,}", ",").replace("$", "").replace("−", "-") for k, v in tex.items()}
     for doc, label, val in cases:
