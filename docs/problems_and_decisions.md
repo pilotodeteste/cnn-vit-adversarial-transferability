@@ -592,3 +592,12 @@ Feitas depois de ver os resultados, para medir a incerteza e testar se os veredi
 - Implicação para o artigo: mensagem central = a GS falha quando o alvo foi treinado com MixUp (causal no CIFAR,
   replicado em ImageNet com p = 0,03) e a família do substituto é um terceiro fator; robustez leve como conclusão
   prática; LFR só como mecanismo.
+
+## 17. Relatório final (Draft 5, 28/11/2026)
+`report/draft5.tex` (7 p., PT-BR, novidades em relação ao Draft 4 em vermelho; `\marcarnovofalse` gera a versão limpa).
+Reorganizado em torno da mensagem que os dados sustentam: a GS falha quando o alvo é treinado com MixUp (causal no
+CIFAR-10, replicado em ImageNet com p = 0,032); a família do substituto é um terceiro fator; um pouco de robustez
+transfere mais nas duas escalas; a LFR só descreve o mecanismo. Novos: título, resumo, contribuições, figura do pipeline
+nas duas escalas, tabela com as 11 regras e vereditos, ameaças à validade e seção de código e dados. Saíram para caber em
+8 páginas: H2 em detalhe, GS por banda, intervalos por ataque e o espectro (o resultado da LFR fica no texto e na Fig. 6).
+A auditoria confere 21 números do Draft 5 contra os mesmos valores recalculados.
