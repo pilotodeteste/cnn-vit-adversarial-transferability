@@ -1621,6 +1621,56 @@ print("Pronto. Ambiente de execucao -> Desconectar e excluir o ambiente de execu
 """),
 ]
 
+# =====================================================================================================
+# 20: experimentos de fortalecimento para o artigo (pos-Draft 5): fatorial com alvo ViT (R3) e seeds do fatorial (R4).
+NOTEBOOKS["20_factorial_vit_and_seeds.ipynb"] = [
+    md("""
+# 20 · Strengthening the central claim: ViT factorial (R3) and seeds of the ResNet-50 factorial (R4)
+The paper's central claim is that gradient similarity stops explaining transfer when the target is trained with MixUp.
+Two weaknesses are attacked here, with rules fixed **before** training (`factorial_checks.py`; section 18 of
+`docs/problems_and_decisions.md`):
+- **R3:** the MixUp × RandAugment factorial was run only on a ResNet-50 target. Two ViT-S/4 targets complete the same
+  factorial on a transformer (MixUp only; RandAugment only). The other two corners already exist.
+- **R4:** the ResNet-50 factorial had one target per corner. Seeds 41 and 42 give three seeds per corner.
+
+| Stage | What | Cost (A100) |
+|---|---|---|
+| **A. Training** | 2 ViT-S/4 targets, then 8 ResNet-50 targets (4 corners × seeds 41, 42), 200 epochs each, in priority order | ~12–14 GPU-h (~150 units) |
+| **B. Evaluation** | ASR of the 24 surrogates' **saved** PGD sets on the new targets (no new attack) and gradient similarity | ~15 min |
+| **C. Report** | rules R3 and R4 → `results/d6_relatorio.txt` | CPU |
+
+The queue is in priority order: the two ViT targets answer R3; then seed 41; then seed 42. If units run out, stop after
+the ViT targets and seed 41 and report R4 as incomplete. **Runtime → A100**, *Run all*; if the session drops, *Run all*
+again (training resumes from the checkpoint). Disconnect at the end of each session."""),
+    *bootstrap(),
+    writefile("factorial_checks.py"),
+    code("""
+import importlib, pandas as pd, factorial_checks as FC
+importlib.reload(FC)
+pd.set_option("display.width", 250); pd.set_option("display.max_columns", 40)
+STAGES = {"training": True, "evaluation": True, "report": True}
+T.queue_status([(a, n) for a, n, _, _ in FC.QUEUE]);
+"""),
+    md("## A. Training"),
+    code("""
+if STAGES["training"]:
+    for arch, name, args, seed in FC.QUEUE:
+        T.train_run(arch, args, name, seed, who=QUEM, dataset="cifar10")
+    T.queue_status([(a, n) for a, n, _, _ in FC.QUEUE]);
+"""),
+    md("## B. Evaluation (saved PGD sets, no new attack)"),
+    code("""
+if STAGES["evaluation"]:
+    FC.evaluate()
+"""),
+    md("## C. Report (rules fixed before training)"),
+    code("""
+if STAGES["report"]:
+    print(FC.report())
+print("Done. Runtime -> Disconnect and delete runtime.")
+"""),
+]
+
 if __name__ == "__main__":
     for fname, cells in NOTEBOOKS.items():
         with open(os.path.join(HERE, fname), "w", encoding="utf-8") as f:

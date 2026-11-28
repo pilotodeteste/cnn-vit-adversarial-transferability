@@ -271,7 +271,7 @@ NEW_FILES = {
     "TransferAttack/CIFAR_Train/models/tas_transformers.py": "tas_transformers.py",   # X1
 }
 
-PATCH_VERSION = "v6-cutmix-npint"
+PATCH_VERSION = "v7-vit-factorial"   # v7: tas_transformers ganhou vit_s4_mu e vit_s4_ra
 
 
 def apply(repo_dir, verbose=True):

@@ -13,7 +13,7 @@ o custo extra e pequeno. Desligada sempre, no treino e na analise, para o modelo
 """
 
 __all__ = ["vit_s4", "vit_s4_tf", "vit_s4_cnn", "swin_t2_tf", "convnext_n2_tf", "resnet50_tf",
-           "resnet50_adamw", "resnet50_mu", "resnet50_ra"]
+           "resnet50_adamw", "resnet50_mu", "resnet50_ra", "vit_s4_mu", "vit_s4_ra"]
 
 
 def _no_fused_attn():
@@ -77,3 +77,13 @@ def resnet50_ra(num_classes=10):
     from .resnet import resnet50
     return resnet50(num_classes)
 
+
+
+# Pos-Draft 5 (artigo): os dois cantos que faltavam do fatorial MixUp x RandAugment num alvo ViT (os outros dois sao o
+# vit_s4_cnn, sem nada, e o vit_s4_tf, com os dois). Mesma arquitetura vit_s4; o nome so da diretorio proprio.
+def vit_s4_mu(num_classes=10):
+    return vit_s4(num_classes)
+
+
+def vit_s4_ra(num_classes=10):
+    return vit_s4(num_classes)

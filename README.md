@@ -58,11 +58,12 @@ the ImageNet validation trains nothing.
 │   │   ├── draft2_analises.py   extra attacks (MI/DI-FGSM), frequency analysis, saliency, H1/H2/control reports
 │   │   ├── draft3_analises.py   R1 (factorial) and R2 (LFR out of sample) reports
 │   │   ├── imagenet_scale.py    Draft 4: pre-trained 224 px models, attacks, smoothness, similarity, rules I1–I4
+│   │   ├── factorial_checks.py  after Draft 5: ViT factorial and extra seeds of the ResNet-50 factorial (rules R3, R4)
 │   │   ├── figuras_draft*.py    figures and numbers cited in each report (drafts 1–4)
 │   │   ├── relatorio_word.py    Word version of Draft 1
 │   │   └── paper_cifar10_asr.csv  ASR published in the paper (reference for the reproduction)
 │   ├── build_notebooks.py   regenerates every notebook from src/
-│   └── *.ipynb              notebooks 00–19 and the all-in-one reproduction notebook
+│   └── *.ipynb              notebooks 00–20 and the all-in-one reproduction notebook
 ├── data/                    mirror of the small results (CSV/JSON, 4.8 MB); see below
 ├── report/                  LaTeX sources and PDFs of the progress reports, figures and tables
 ├── audit/                   audit script and its last report
@@ -146,6 +147,7 @@ Everything runs on Google Colab (A100 for training, CPU for analyses and figures
 | `17_artifacts_manifest_and_hf_upload` | SHA-256 manifest and upload to Hugging Face | CPU |
 | `18_imagenet_pretrained_validation` | ImageNet-scale validation: 17 pre-trained surrogates × 12 targets at 224 px (rules I1–I4) | GPU |
 | `19_draft4_figuras` | Draft 4 figures and numbers | CPU |
+| `20_factorial_vit_and_seeds` | strengthening for the paper: MixUp × RandAugment factorial on a ViT target (R3) and seeds of the ResNet-50 factorial (R4) | GPU |
 | `REPRODUCAO_TUDO_EM_UM` | the core reproduction (00–05) in one notebook | GPU |
 
 The reports are built with any LaTeX engine from `report/` (for example `tectonic report/draft3.tex`).
