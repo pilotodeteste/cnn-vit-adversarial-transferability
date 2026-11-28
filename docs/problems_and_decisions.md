@@ -576,3 +576,19 @@ acima do top-1 publicado; nenhum falhou. Saídas em `data/results/in_*.csv` e `i
 
 Texto: `report/draft4.tex` (12 p., conteúdo novo em vermelho), figuras em `report/figures/draft4/` (`figuras_draft4.py`;
 notebook 19 regenera no Drive).
+
+**Análises post hoc do Draft 4 (28/11/2026; `src/posthoc_draft4.py`, saída em `report/figures/draft4/posthoc_draft4.txt`).**
+Feitas depois de ver os resultados, para medir a incerteza e testar se os vereditos se sustentam; não substituem I1–I4.
+- **LFR (I3):** centrando LFR e ASR na média de cada grupo (ResNet-50 sem/com MixUp, AT, ViT), o Spearman mediano cai de
+  0,85 para 0,06; só as médias dos grupos dão 1,00. Em ImageNet a LFR separa grupos de receita, mas NÃO ordena
+  substitutos dentro de um grupo. O texto do Draft 4 foi corrigido; para o artigo, a LFR deixa de ser contribuição
+  preditiva e vira descrição do mecanismo (AT e ViTs geram perturbações de baixa frequência).
+- **I1:** bootstrap dos 17 substitutos: IC 95% da mediana de R²₁ de 0,68 a 0,90 (81% das reamostragens ≥ 0,75); Swin-T
+  de 0,05 a 0,81. "Inconclusiva" se sustenta.
+- **I2:** permutação exata dos rótulos com/sem MixUp entre os 9 ResNet-50 (126 partições): p = 0,032 (4/126). O efeito
+  é pequeno na escala da GS (vantagem de 0,023–0,026 que some), mas não é acaso.
+- **I4:** U invertido em 12/12 alvos em ε 4 e 8 e em 9/12 em ε 16 (teto); ganho mediano do AT leve sobre o padrão de
+  23, 35 e 34 p.p.
+- Implicação para o artigo: mensagem central = a GS falha quando o alvo foi treinado com MixUp (causal no CIFAR,
+  replicado em ImageNet com p = 0,03) e a família do substituto é um terceiro fator; robustez leve como conclusão
+  prática; LFR só como mecanismo.
