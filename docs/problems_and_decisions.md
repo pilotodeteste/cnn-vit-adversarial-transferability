@@ -616,3 +616,26 @@ A auditoria confere 21 números do Draft 5 contra os mesmos valores recalculados
   base (Semantic Scholar) não achou estudo sistemático do efeito; as citações de Demontis et al. não foram varridas.
 - A faixa 0,77–0,92 de R² do artigo base vale só no CIFAR-10 (no ImageNette, 0,69–0,85). Título do TRS na NeurIPS usa
   "Promoting".
+
+## 18. Fortalecimento para o artigo: fatorial com alvo ViT (R3) e seeds do fatorial (R4) (regras fixadas em 28/11/2026, ANTES de treinar)
+Motivo: a revisão de novidade mostrou que o artigo base já registra o caso MixUp→GS num único par; a contribuição
+defensável é mostrar que o efeito é sistemático e causal. Duas fraquezas: o fatorial usou um só alvo (ResNet-50) e uma
+seed por canto. Notebook `20_factorial_vit_and_seeds.ipynb`, código em `src/factorial_checks.py`, modelos com prefixo
+`d6-` (fora das tabelas e da auditoria). Nada é atacado de novo: avaliam-se os 144 conjuntos PGD já salvos dos 24
+substitutos; a GS usa as mesmas 1.000 imagens de `run_ms_gs`.
+
+**Treino** (200 épocas, AdamW lr 5e-4, wd 0,05, `--tf32`, como os alvos do fatorial): ViT-S/4 só com MixUp (p 0,5) e só
+com RandAugment (seed 40); ResNet-50 nos 4 cantos (nada, MixUp, RandAugment, os dois) com seeds 41 e 42. Custo previsto
+~12–14 GPU-h. Patch v7 (`v7-vit-factorial`): `tas_transformers.py` ganhou `vit_s4_mu` e `vit_s4_ra` (aliases do vit_s4).
+
+**Regras** (critério de anomalia = R1 do Draft 3: os substitutos MixUp têm a maior GS entre as 8 receitas E r(GS, ASR)
+< 0,3 com os 24 substitutos, sem alvo, ε 8):
+- **R3 (ViT):** "MIXUP CAUSA" se há anomalia nos dois alvos ViT com MixUp (vit_s4_mu, vit_s4_tf) e em nenhum sem
+  (vit_s4_cnn, vit_s4_ra); "RANDAUGMENT CAUSA" no caso simétrico; "INTERAÇÃO" se só no vit_s4_tf; "INCONCLUSIVO" nos demais.
+- **R4 (seeds):** o veredito da R1 é calculado em cada seed (40, 41, 42) com os seus 4 cantos. ROBUSTO se "MIXUP CAUSA"
+  em 3 de 3; PARCIAL em 2; FRÁGIL em ≤ 1. Relatados junto: média e desvio entre seeds da GS do MixUp, da GS do ST, de
+  r(GS, ASR) e da ASR condicional em ε 4 por canto.
+- Checagem antes de rodar: com os dados existentes, o código reproduz a R1 da seed 40 (GS do MixUp 0,026/0,207/0,028/0,146;
+  r 0,68/−0,44/0,68/−0,59) e, nos cantos ViT já existentes, não há anomalia no vit_s4_cnn e há no vit_s4_tf.
+- Plano B, se der errado: R3 INCONCLUSIVO ou R4 FRÁGIL → o artigo afirma o efeito só para alvos ResNet-50 e passa a
+  enfatizar a família do substituto e a robustez leve; a decisão de venue é revista com o professor.
