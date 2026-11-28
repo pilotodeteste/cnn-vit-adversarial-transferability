@@ -230,7 +230,7 @@ def audit_numbers():
     import draft3_analises as D3
     import figuras_draft as F
     tex = {k: open(os.path.join(ROOT, "report", f"{k}.tex"), encoding="utf-8").read()
-           for k in ("draft1", "draft2", "draft3", "draft4")}
+           for k in ("draft1", "draft2", "draft3", "draft4", "draft5")}
     d = F.load()
     cmp = F._cmp(d)
     reg = F._regs(d)
@@ -299,6 +299,17 @@ def audit_numbers():
         ("draft4", "post hoc: LFR Spearman within groups (median)", _pt(lf["intra (centrado)"].median(), 2)),
         ("draft4", "post hoc: I2 permutation p-value", "p=" + _pt(p_perm, 3)),
     ]
+    # the final report (Draft 5) reuses the central numbers: they must match the same recomputed values
+    d5 = {"replication MAE (p.p.)", "replication MAE without ResNet-50", "H1 median R2_1",
+          "control: ResNet-50 conditional ASR eps 4", "control: ResNet-50+tf conditional ASR eps 4",
+          "control: ViT+tf conditional ASR eps 4", "joint H1 median R2_1 (33 surrogates)",
+          "factorial: MixUp GS on ResNet-50+MixUp", "factorial: AdamW-only conditional ASR eps 4",
+          "factorial: +MixUp conditional ASR eps 4", "factorial: +RandAugment conditional ASR eps 4",
+          "R2: median out-of-sample R2 of LFR", "I1: median R2_1 over 15 cells", "I2: GS of plain ResNet-50 on R101-tv",
+          "I2: GS of MixUp ResNet-50 on R101-tv", "I3: median Spearman of LFR", "I4: standard ResNet-50 mean ASR eps 8",
+          "I4: AT eps 0.5 mean ASR eps 8", "I4: AT eps 3 mean ASR eps 8",
+          "post hoc: LFR Spearman within groups (median)", "post hoc: I2 permutation p-value"}
+    cases += [("draft5", label, val) for doc, label, val in list(cases) if label in d5]
     tex = {k: v.replace("{,}", ",").replace("$", "").replace("−", "-") for k, v in tex.items()}
     for doc, label, val in cases:
         check("numbers", f"{doc}: {label} = {val}", val in tex[doc], "" if val in tex[doc] else f"not found in {doc}.tex")
