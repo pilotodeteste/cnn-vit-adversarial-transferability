@@ -601,3 +601,18 @@ transfere mais nas duas escalas; a LFR só descreve o mecanismo. Novos: título,
 nas duas escalas, tabela com as 11 regras e vereditos, ameaças à validade e seção de código e dados. Saíram para caber em
 8 páginas: H2 em detalhe, GS por banda, intervalos por ataque e o espectro (o resultado da LFR fica no texto e na Fig. 6).
 A auditoria confere 21 números do Draft 5 contra os mesmos valores recalculados.
+
+**Revisão do Draft 5 (28/11/2026): aulas do professor, artigo base e novidade.**
+- Aulas ("8. Storytelling Papers"): resumo de 200–300 palavras (agora 231), introdução em funil de 4–5 parágrafos,
+  discussão em 5 movimentos (acrescentado "Relação com a literatura"), limitações como escopo ("Escopo e limitações"),
+  título que revela o resultado com os termos buscáveis nas 8 primeiras palavras. Citado o trabalho do grupo do professor
+  (Santos e Zanchettin, ICCVW 2023) na análise qualitativa. Relatório final usa as 8 páginas: voltaram o controle
+  arquitetura × receita, os IC por bootstrap, MI/DI-FGSM e o espectro.
+- **Novidade:** o artigo base (Zhang et al., Tab. VII–VIII, v8 do arXiv) já registra, num único par ResNet-18→VGG16 no
+  CIFAR-10, que o substituto MixUp tem a maior GS com um alvo MixUp (+0,122 sobre o ST) e transfere menos (54,4% contra
+  69,3%, sem alvo); os autores o tratam como exceção. Não descobrimos o fenômeno: mostramos que é sistemático (24
+  substitutos, correlação GS–ASR invertida), isolamos a causa no fatorial, verificamos que independe da família e o
+  replicamos em ImageNet. O texto cita a Tab. VIII deles e evita linguagem de descoberta. Busca nas 47 citações do artigo
+  base (Semantic Scholar) não achou estudo sistemático do efeito; as citações de Demontis et al. não foram varridas.
+- A faixa 0,77–0,92 de R² do artigo base vale só no CIFAR-10 (no ImageNette, 0,69–0,85). Título do TRS na NeurIPS usa
+  "Promoting".
