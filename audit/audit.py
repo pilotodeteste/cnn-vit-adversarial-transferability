@@ -292,6 +292,13 @@ def audit_numbers():
         ("draft4", "I4: AT eps 0.5 mean ASR eps 8", _pt(i4.loc[8, "r50-at0.5"], 1)),
         ("draft4", "I4: AT eps 3 mean ASR eps 8", _pt(i4.loc[8, "r50-at3"], 1)),
     ]
+    import posthoc_draft4 as PH
+    lf = PH.lfr_dentro_dos_grupos(din)
+    _, p_perm, _, _ = PH.permutacao_i2(din)
+    cases += [
+        ("draft4", "post hoc: LFR Spearman within groups (median)", _pt(lf["intra (centrado)"].median(), 2)),
+        ("draft4", "post hoc: I2 permutation p-value", "p=" + _pt(p_perm, 3)),
+    ]
     tex = {k: v.replace("{,}", ",").replace("$", "").replace("−", "-") for k, v in tex.items()}
     for doc, label, val in cases:
         check("numbers", f"{doc}: {label} = {val}", val in tex[doc], "" if val in tex[doc] else f"not found in {doc}.tex")
