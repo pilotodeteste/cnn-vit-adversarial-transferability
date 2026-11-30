@@ -782,3 +782,5 @@ números do relatório, documentação e entregáveis. Os relatórios ficaram fo
   - o notebook 17 gera também `runs_file_listing.json` e deve rodar por último.
 - **Pendências do usuário:** rodar o nb17 (manifesto e listagem com os 69 modelos, envio ao HF) e dar acesso ao
   professor no GitHub e no HF.
+- **Notebook avulso removido (30/11):** o `REPRODUCAO_TUDO_EM_UM.ipynb` saiu do repositório, porque duplicava os notebooks
+  00–05 e o notebook 12. As células dele continuam no gerador e entram na Parte A do notebook 12.

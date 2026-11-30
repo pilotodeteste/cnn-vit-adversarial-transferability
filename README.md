@@ -69,7 +69,7 @@ the ImageNet validation trains nothing.
 │   │   ├── relatorio_word.py    Word version of Draft 1
 │   │   └── paper_cifar10_asr.csv  ASR published in the paper (reference for the reproduction)
 │   ├── build_notebooks.py   regenerates every notebook from src/
-│   └── *.ipynb              notebooks 00–21 and the all-in-one reproduction notebook
+│   └── *.ipynb              notebooks 00–21
 ├── data/                    mirror of the small results (CSV/JSON, 5.8 MB); see below
 ├── report/                  LaTeX sources and PDFs of the progress reports, figures and tables
 ├── audit/                   audit script and its last report
@@ -162,7 +162,6 @@ Everything runs on Google Colab (A100 for training, CPU for analyses and figures
 | `19_draft4_figuras` | Draft 4 figures and numbers | CPU |
 | `20_factorial_vit_and_seeds` | strengthening for the paper: MixUp × RandAugment factorial on a ViT target (R3) and seeds of the ResNet-50 factorial (R4) | GPU |
 | `21_final_figures` | final figures in the IEEE style, Portuguese (report) and English (IJCNN) | CPU |
-| `REPRODUCAO_TUDO_EM_UM` | the core reproduction (00–05) in one notebook | GPU |
 
 The reports are built with any LaTeX engine from `report/`: `tectonic report/draft5.tex` gives the review version with
 the new content in red, and `tectonic report/relatorio_final.tex` the clean final report (same source, no red).

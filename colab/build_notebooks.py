@@ -1074,14 +1074,17 @@ print("Pronto. Ambiente de execucao -> Desconectar e excluir o ambiente de execu
 # =====================================================================================================
 # 12: pacote do Draft 1 = todas as celulas que rodaram ate aqui, em ordem, em modo so-leitura, + figuras + relatorio Word.
 _NB = len(bootstrap()) + 1          # celulas de cabecalho + configuracao de cada notebook de origem
-_REP = NOTEBOOKS["REPRODUCAO_TUDO_EM_UM.ipynb"][_NB:-2]   # sem a secao 6 (PathMNIST, desligada)
-assert "PathMNIST" in "".join(NOTEBOOKS["REPRODUCAO_TUDO_EM_UM.ipynb"][-2]["source"])
+# As celulas do nucleo da reproducao (00-05) continuam definidas acima e entram no notebook 12; o notebook avulso
+# REPRODUCAO_TUDO_EM_UM nao e mais gerado (removido do repositorio em 30/11/2026: duplicava 00-05 e o notebook 12).
+_ALL_IN_ONE = NOTEBOOKS.pop("REPRODUCAO_TUDO_EM_UM.ipynb")
+_REP = _ALL_IN_ONE[_NB:-2]   # sem a secao 6 (PathMNIST, desligada)
+assert "PathMNIST" in "".join(_ALL_IN_ONE[-2]["source"])
 NOTEBOOKS["12_draft1_notebook_completo.ipynb"] = [
     md("""
 # 12 · Draft 1: notebook completo (tudo o que rodou até aqui) + relatório Word
 Reúne, em ordem e com as saídas, todas as etapas executadas até o Draft 1:
 
-- **Parte A.** Reprodução do artigo (notebook `REPRODUCAO_TUDO_EM_UM`): checagens do código corrigido, alvos CNN,
+- **Parte A.** Reprodução do artigo (núcleo dos notebooks 00–05): checagens do código corrigido, alvos CNN,
   24 substitutos, ataques, comparação com o artigo (C1–C3), ablação do passo do PGD, suavidade, similaridade e Tab. VI.
 - **Parte B.** Teste do desvio do AT, sem início aleatório (notebook 09).
 - **Parte C.** Extensão, Fases 0 e 1 (notebook 10): custo medido, alvos transformer, H1.
@@ -1108,7 +1111,7 @@ os.environ["TAS_SOMENTE_LEITURA"] = "1"   # modo so-leitura: nenhum treino novo 
 assert T.SOMENTE_LEITURA, "modo so-leitura deveria estar ligado"
 print("modo so-leitura ligado: nenhum treino sera iniciado")
 """),
-    md("---\n# Parte A · Reprodução do artigo (REPRODUCAO_TUDO_EM_UM)"),
+    md("---\n# Parte A · Reprodução do artigo (notebooks 00–05)"),
     *_REP,
     md("---\n# Parte B · Desvio do AT: teste sem início aleatório (notebook 09)"),
     *NOTEBOOKS["09_teste_at_sem_inicio_aleatorio.ipynb"][_NB:],
