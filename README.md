@@ -73,12 +73,16 @@ the ImageNet validation trains nothing.
 ├── data/                    mirror of the small results (CSV/JSON, 5.8 MB); see below
 ├── report/                  LaTeX sources and PDFs of the progress reports, figures and tables
 ├── audit/                   audit script and its last report
+├── tools/                   anonymized export for double-blind review
 ├── literature/              literature search with hyperresearch (queries, script, results) and the verified review
 └── docs/                    design log, extension plan, video script and the original one-page proposal (Portuguese)
 ```
 
-Code identifiers and comments are in Portuguese. They also name the folders on Drive where the pipeline stores its
-outputs (`runs/`, `results/`, `figuras/`, `advs/`).
+Language: the older modules, the notebooks 00–19 and the design log use Portuguese identifiers and comments (they also
+name the Drive folders `runs/`, `results/`, `figuras/`, `advs/`); the newer modules (`imagenet_scale.py`,
+`factorial_checks.py`, `audit/audit.py`) and notebooks 17, 18, 20 and 21 are in English. New code is written in English.
+Frequent Portuguese terms: *substituto* = surrogate, *alvo* = target, *receita* = training recipe, *suavidade* =
+smoothness, *semente* = seed, *figuras* = figures, *relatorio* = report, *numeros* = numbers, *rodar* = run.
 
 ## Data and artifacts
 
@@ -166,6 +170,17 @@ Everything runs on Google Colab (A100 for training, CPU for analyses and figures
 The reports are built with any LaTeX engine from `report/`: `tectonic report/draft5.tex` gives the review version with
 the new content in red, and `tectonic report/relatorio_final.tex` the clean final report (same source, no red).
 
+## Environment
+
+- **Training, attacks, smoothness and similarity** ran on Google Colab GPUs (A100, L4; one run partly on a T4) with
+  the default Colab image of October–November 2026 (its exact versions were not recorded then). The notebooks install `timm` and the Jacobian
+  regularizer without a version pin; since 30/11/2026 every GPU session appends the versions it used (Python, torch,
+  torchvision, timm, CUDA, GPU) to `results/ambiente.jsonl` on Drive. To load the ViT, Swin and ConvNeXt checkpoints
+  with a later `timm`, check that `timm.create_model` builds the same parameter names (`load_model` fails loudly if not).
+- **Analysis, figures and audit** run on CPU with the versions in `requirements-cpu.txt`
+  (`pip install -r requirements-cpu.txt`).
+- The CPU-only notebooks (07, 08, 11, 12, 14, 16, 17, 19, 21) open in a CPU runtime; the others request a GPU.
+
 ## Auditing
 
 `audit/audit.py` checks the repository end to end, on CPU, in a few seconds:
@@ -180,7 +195,7 @@ the new content in red, and `tectonic report/relatorio_final.tex` the clean fina
   found in the LaTeX sources.
 
 ```bash
-pip install numpy pandas scipy matplotlib
+pip install -r requirements-cpu.txt
 python audit/audit.py              # writes audit/AUDIT_REPORT.md; --skip-clone skips the patch check (needs git and network)
 ```
 
@@ -217,4 +232,12 @@ described in `docs/problems_and_decisions.md`, together with each ambiguity of t
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Code adapted from the base repository keeps its original MIT copyright notice.
+MIT, see [LICENSE](LICENSE). Code adapted from the base repository keeps its original MIT copyright notice; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for it and for the models and data used at run time.
+
+## Anonymized copy for double-blind review
+
+`python tools/export_anonymous.py <folder>` writes a copy of the code, notebooks, data mirror, audit and design log
+without git history and with every author and institution identifier replaced; it stops if any identifier is left.
+The course reports, the proposal and the literature search are not exported. Push the folder as a new single-commit
+repository and share it through an anonymizing proxy (e.g., anonymous.4open.science).

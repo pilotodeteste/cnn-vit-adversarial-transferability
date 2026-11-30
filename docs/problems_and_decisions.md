@@ -784,3 +784,53 @@ números do relatório, documentação e entregáveis. Os relatórios ficaram fo
   professor no GitHub e no HF.
 - **Notebook avulso removido (30/11):** o `REPRODUCAO_TUDO_EM_UM.ipynb` saiu do repositório, porque duplicava os notebooks
   00–05 e o notebook 12. As células dele continuam no gerador e entram na Parte A do notebook 12.
+
+## 24. Auditoria final para a IJCNN (30/11/2026)
+Quatro agentes auditaram, só lendo: código e padrões, metodologia e vazamento de dados, consistência e preparo para a
+IJCNN, privacidade e licenças. Não acharam bug funcional, segredo, dado pessoal fora do e-mail institucional nem imagem
+de ImageNet publicada. Conferimos nos dados os pontos que mudam o texto e aplicamos:
+- **Mecanismo da falha da GS (M1):**
+  - Sem os 3 substitutos MixUp, r(GS, ASR) no ViT com MixUp volta a 0,93; no ResNet-50, fica entre 0,2 e 0,5 em todos
+    os cantos.
+  - Com os 36 substitutos (os 12 extras incluem MixUp com p=0,1), as duas variantes de MixUp têm as duas maiores GS nos
+    alvos ResNet-50 com MixUp, e r é 0,80/0,82 sem MixUp no alvo contra 0,03/−0,18 com MixUp.
+  - O relatório agora diz o mecanismo: substitutos também treinados com MixUp ganham a maior GS sem ganhar ASR.
+- **Sensibilidade da suavidade (M2):** com a mediana do MS por imagem, no lugar da média do artigo base, o $R^2$ da
+  suavidade nos transformers "tf" cai de 0,95/0,84 para 0,22/0,25. Entrou no texto e nas limitações.
+- **Replicação (M3):** a tabela diz "sim nas ordens e no $R^2$; no nível, o ResNet-50 desvia", porque C2 falhou no
+  ResNet-50.
+- **Regras (M4, M5):**
+  - O texto passou de "pré-registro" para "regras fixadas antes de rodar".
+  - O git comprova a anterioridade só de I1–I4, R3 e R4, porque o repositório foi criado em 19/11.
+  - O critério de anomalia foi escrito com parte do fatorial já conhecida, e isso agora está declarado.
+- **Rótulos post hoc (M6):** o p = 0,032 e o "12 de 12 alvos" passaram a ser marcados como *post hoc*.
+- **ImageNet (M7):** a baixa variância nos alvos com MixUp está declarada.
+- **Consistência:**
+  - Métrica: a replicação também usa a ASR do código oficial.
+  - Siglas definidas (ST, AT, IR, JR, +tf, +CNN), fatorial com AdamW, "sementes" em todo o texto e $\epsilon_{\mathrm{AT}}$
+    para o raio do treino adversarial.
+  - A Tab. I usa os nomes das regras (C1–3, H1, H1b, H2, Ctrl, R1–R4, I1–I4) no lugar dos números dos drafts, e o texto
+    não cita mais "Draft".
+  - Tom mais neutro.
+- **Código:**
+  - Imports não usados removidos.
+  - `DONE.json` gravado de forma atômica.
+  - `registrar_ambiente()` grava as versões de cada sessão GPU em `results/ambiente.jsonl`.
+  - Os notebooks de CPU deixaram de pedir GPU.
+  - O notebook 19 roda o post hoc.
+  - A auditoria casa números por fronteira de dígito.
+  - `requirements-cpu.txt` com versões fixadas.
+- **Licenças e privacidade:**
+  - `LICENSE` só com o MIT do projeto; o aviso do código base foi para `THIRD_PARTY_NOTICES.md`, que também lista o que
+    é baixado em tempo de execução (timm, Madry, Jacobian) e os termos de CIFAR-10 e ImageNet.
+  - `.gitignore` ampliado.
+  - O cartão do HF descreve `d6-*`/`abl-*`, os agregados de ImageNet, as 6 imagens do CIFAR-10 e o cuidado com pickles.
+- **Revisão duplo-cega:** `tools/export_anonymous.py` gera uma cópia sem histórico e sem identificadores e falha se
+  sobrar algum. Testado: 283 arquivos, e os 238 arquivos de dados conferem com o manifesto.
+- **Para a versão IJCNN (ainda não feita):**
+  - 6 páginas com referências: cortar as figuras de pipeline, replicação, saliência, perturbação e espectro e juntar o
+    fatorial com o MixUp em ImageNet.
+  - Autor anônimo e sem links.
+  - Declaração de uso de IA nos agradecimentos.
+  - Referências no padrão IEEE em inglês.
+
