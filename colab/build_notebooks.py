@@ -1403,8 +1403,10 @@ NOTEBOOKS["17_artifacts_manifest_and_hf_upload.ipynb"] = [
 # 17 · Artifact manifest and Hugging Face upload (CPU only)
 Versions the artifacts that do not fit in git. The small results are mirrored in the GitHub repository under `data/`.
 1. **Manifest.** Computes the SHA-256 of every artifact in `TAS_ROOT` (trained models, per-epoch logs, results, figures)
-   and writes `TAS_ROOT/MANIFEST.sha256` (`sha256sum -c` format). Commit this file to GitHub as `data/MANIFEST.sha256`;
-   `audit/audit.py` then checks that the files in `data/` are byte-identical to the ones on Drive.
+   and writes `TAS_ROOT/MANIFEST.sha256` (`sha256sum -c` format) and `TAS_ROOT/runs_file_listing.json` (files of each run
+   folder). Commit both to GitHub under `data/`; `audit/audit.py` then checks that the files in `data/` are byte-identical
+   to the ones on Drive and that every finished run has its final checkpoint. **Run this notebook last** (after 20 and 21),
+   so that the manifest and the upload include every model, result and figure.
 2. **Upload.** Stages the same files on the Colab disk and uploads them to a **private** Hugging Face dataset repository
    (if the session drops, run the notebook again: files already on the Hub are not sent again).
 
@@ -1421,7 +1423,7 @@ UPLOAD = True          # False = manifest only
     code("""
 from google.colab import drive
 drive.mount("/content/drive")
-import hashlib, os, shutil, time
+import hashlib, json, os, shutil, time
 os.chdir(TAS_ROOT)
 SKIP = {"LOCK.json"}                       # runtime lock files (session owner), not artifacts
 SUBDIRS = ["runs", "results", "figuras"] + (["advs"] if INCLUDE_ADVS else [])
@@ -1450,6 +1452,11 @@ for k, f in enumerate(files, 1):
 open("MANIFEST.sha256", "w").write("\\n".join(lines) + "\\n")
 done = [f for f in files if f.endswith("DONE.json")]
 print(f"MANIFEST.sha256: {len(lines)} entries, {len(done)} trained models -> commit it to GitHub as data/MANIFEST.sha256")
+# file listing of every run folder (the audit uses it to check final checkpoints of models whose weights are not in git)
+listing = {n: sorted(os.listdir(os.path.join("runs", n))) for n in sorted(os.listdir("runs"))
+           if os.path.isdir(os.path.join("runs", n))}
+json.dump(listing, open("runs_file_listing.json", "w"), indent=1)
+print(f"runs_file_listing.json: {len(listing)} run folders -> commit it to GitHub as data/runs_file_listing.json")
 """),
     code("""
 if UPLOAD:
@@ -1470,7 +1477,7 @@ if UPLOAD:
     HF_REPO = f"{me['name']}/{HF_REPO_NAME}"
     api.create_repo(HF_REPO, repo_type="dataset", private=True, exist_ok=True)
     stage = "/content/hf_stage"                # local copy: upload_large_folder keeps its resume cache inside the folder
-    for f in files + ["MANIFEST.sha256"]:
+    for f in files + ["MANIFEST.sha256", "runs_file_listing.json"]:
         dst = os.path.join(stage, f)
         st = os.stat(f)                         # copy2 keeps mtime: same size and mtime = already staged
         if not (os.path.exists(dst) and os.path.getsize(dst) == st.st_size and int(os.path.getmtime(dst)) == int(st.st_mtime)):
@@ -1637,13 +1644,12 @@ Two weaknesses are attacked here, with rules fixed **before** training (`factori
 |---|---|---|
 | **A. Training** | 2 ViT-S/4 targets, then 8 ResNet-50 targets (4 corners × seeds 41, 42), 200 epochs each, in priority order | ~12–14 GPU-h (~150 units) |
 | **B. Evaluation** | ASR of the 24 surrogates' **saved** PGD sets on the new targets (no new attack) and gradient similarity | ~15 min |
-| **C. Report** | rules R3 and R4 → `results/d6_relatorio.txt`; figure → `figuras/draft5/` | CPU |
+| **C. Report** | rules R3 and R4 → `results/d6_relatorio.txt` (the figure is drawn by notebook 21) | CPU |
 
 The queue is in priority order: the two ViT targets answer R3; then seed 41; then seed 42. If units run out, stop after
 the ViT targets and seed 41 and report R4 as incomplete. **Runtime → A100**, *Run all*; if the session drops, *Run all*
 again (training resumes from the checkpoint). Disconnect at the end of each session."""),
     *bootstrap(),
-    writefile("figuras_draft.py"),
     writefile("factorial_checks.py"),
     code("""
 import importlib, pandas as pd, factorial_checks as FC
@@ -1668,7 +1674,6 @@ if STAGES["evaluation"]:
     code("""
 if STAGES["report"]:
     print(FC.report())
-    FC.figure()      # d6_fig1_fatorial_duas_familias (Draft 5, Fig. 7)
 print("Done. Runtime -> Disconnect and delete runtime.")
 """),
 ]

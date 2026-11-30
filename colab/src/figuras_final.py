@@ -102,7 +102,7 @@ def _save(fig, out, name):
         print(f"[aviso] {name}: largura {w:.2f} pol. diferente de 3,5/7,16")
     d = os.path.join(out, LANG)
     os.makedirs(d, exist_ok=True)
-    fig.savefig(os.path.join(d, f"{name}.pdf"))
+    fig.savefig(os.path.join(d, f"{name}.pdf"), metadata={"CreationDate": None})   # sem data: saida reprodutivel
     fig.savefig(os.path.join(d, f"{name}.png"), dpi=300)
     plt.close(fig)
     print("figura:", name)
@@ -491,7 +491,7 @@ def fig_espectro(D, out, eps=8):
     _legend_top(fig, hh, [F.REC_LABEL[k] for k in REC_ORDER], 4)
     axs[1].text(0.04, 0.97, f"r = {num(r)}", transform=axs[1].transAxes, ha="left", va="top", fontsize=7)
     axs[1].set(xlabel=tr("LFR (raio ≤ 4)", "LFR (radius ≤ 4)"),
-               ylabel=tr("ASR no ViT+tf (%), ε = 8", "ASR on ViT+tf (%), ε = 8"))
+               ylabel=tr("ASR cond. no ViT+tf (%), ε = 8", "cond. ASR on ViT+tf (%), ε = 8"))
     _panel(axs[1], "b")
     _save(fig, out, "final_espectro")
 
