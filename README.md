@@ -37,13 +37,16 @@ tested with a decision rule fixed in the code **before** the corresponding run (
 | Target control: architecture or training recipe? | conditional ASR at ε = 4: ResNet-50 66.8%, ResNet-50 with the transformer recipe 37.7%, ViT 13.3% | mixed (recipe ≈ 54% of the gap) |
 | R1: which component of the transformer recipe breaks gradient similarity? (MixUp × RandAugment factorial) | similarity of MixUp surrogates jumps to 0.207 only on targets trained with MixUp | MixUp |
 | R2: does the low-frequency energy ratio (LFR) predict transfer out of sample? (12 new surrogates) | median out-of-sample R² −1.70, but Spearman 1.0 within the new recipes | refuted (level), holds (ranking) |
+| R3: does the factorial give the same answer on a ViT-S/4 target? | without MixUp, r(GS, ASR) = 0.95 and 0.91; with MixUp, the MixUp surrogates have the top similarity and r drops to 0.06 and 0.13 | MixUp |
+| R4: does the ResNet-50 factorial replicate over seeds 40, 41, 42? | MixUp causes the anomaly in 3 of 3 seeds; MixUp surrogate similarity 0.204 ± 0.002, r from +0.68 to −0.41 ± 0.03 | robust |
 | **ImageNet, 29 pre-trained models at 224 px (Draft 4):** | | |
 | I1: does the two-factor model hold? (17 surrogates × 5 targets × 3 ε) | median R² 0.750 (minimum 0.330, Swin-T); adding the surrogate family raises Swin-T to 0.63–0.87 | inconclusive |
 | I2: does a MixUp target break gradient similarity? (ResNet-101/152 with and without MixUp) | the GS advantage of non-MixUp surrogates (0.055 vs 0.028) vanishes on MixUp targets; r(GS, ASR) drops from 0.97 to −0.02 | confirmed (4/4) |
 | I3: does the LFR rank surrogates? (Swin-T, DeiT-III-S, ConvNeXt-T) | median Spearman 0.85 (smoothness: 0.21) | confirmed |
 | I4: does a little robustness help? (Madry lab ResNet-50, L2 ε 0 / 0.1 / 0.5 / 3) | mean ASR at ε = 8: 51.6 / 81.2 / 84.5 / 59.1% | confirmed (inverted U) |
 
-Compute: 59 trained models, 79.3 A100 GPU-hours of training. Attacks, smoothness and similarity add a few GPU-hours;
+Compute: 69 trained models, 104.7 GPU-hours of training (79.3 on an A100 for the first 59; 25.4 on L4 and A100 GPUs for
+the 10 strengthening targets of notebook 20). Attacks, smoothness and similarity add a few GPU-hours;
 the ImageNet validation trains nothing.
 
 ## Repository layout
@@ -58,17 +61,18 @@ the ImageNet validation trains nothing.
 │   │   ├── draft2_analises.py   extra attacks (MI/DI-FGSM), frequency analysis, saliency, H1/H2/control reports
 │   │   ├── draft3_analises.py   R1 (factorial) and R2 (LFR out of sample) reports
 │   │   ├── imagenet_scale.py    Draft 4: pre-trained 224 px models, attacks, smoothness, similarity, rules I1–I4
-│   │   ├── factorial_checks.py  after Draft 5: ViT factorial and extra seeds of the ResNet-50 factorial (rules R3, R4)
+│   │   ├── factorial_checks.py  after Draft 5: ViT factorial and extra seeds of the ResNet-50 factorial (rules R3, R4, figure)
 │   │   ├── figuras_draft*.py    figures and numbers cited in each report (drafts 1–4)
+│   │   ├── figuras_final.py     final figures in the IEEE style (Portuguese report and English IJCNN version)
 │   │   ├── relatorio_word.py    Word version of Draft 1
 │   │   └── paper_cifar10_asr.csv  ASR published in the paper (reference for the reproduction)
 │   ├── build_notebooks.py   regenerates every notebook from src/
-│   └── *.ipynb              notebooks 00–20 and the all-in-one reproduction notebook
+│   └── *.ipynb              notebooks 00–21 and the all-in-one reproduction notebook
 ├── data/                    mirror of the small results (CSV/JSON, 4.8 MB); see below
 ├── report/                  LaTeX sources and PDFs of the progress reports, figures and tables
 ├── audit/                   audit script and its last report
 ├── literature/              literature search with hyperresearch (queries, script, results) and the verified review
-└── docs/                    design log, extension plan and the original one-page proposal (Portuguese)
+└── docs/                    design log, extension plan, video script and the original one-page proposal (Portuguese)
 ```
 
 Code identifiers and comments are in Portuguese. They also name the folders on Drive where the pipeline stores its
@@ -79,7 +83,7 @@ outputs (`runs/`, `results/`, `figuras/`, `advs/`).
 | What | Where | Size |
 |---|---|---|
 | Results (ASR, smoothness, similarity, spectra) and per-model training metadata | `data/` in this repository | 4.8 MB |
-| Trained weights of the 59 models, figures, everything above | private Hugging Face dataset [`biboy1/cnn-vit-adversarial-transferability`](https://huggingface.co/datasets/biboy1/cnn-vit-adversarial-transferability) | a few GB |
+| Trained weights of the 69 models, figures, everything above | private Hugging Face dataset [`biboy1/cnn-vit-adversarial-transferability`](https://huggingface.co/datasets/biboy1/cnn-vit-adversarial-transferability) | a few GB |
 | SHA-256 of every artifact | `MANIFEST.sha256` (Hugging Face; copy in `data/` once notebook 17 has run) | |
 
 The weights and the manifest are produced by notebook 17, which reads the Drive folder used during the experiments.
@@ -102,6 +106,7 @@ ASR files: one row per (surrogate, ε, mode, target), plus a `WHITE-BOX` row for
 | `asr_cifar10_test_passo2_tf.csv` | 24 surrogates × transformer targets (ViT-S/4 with transformer and CNN recipes, Swin, ConvNeXt) and the ResNet-50 control |
 | `asr_cifar10_test_passo2_f2.csv` | 10 Phase 2 surrogates (9 ViT-S/4, 1 ResNet-18 with AdamW) × 9 targets |
 | `asr_cifar10_test_passo2_d3alvos.csv` | 24 surrogates × the 3 factorial ResNet-50 targets (AdamW, +MixUp, +RandAugment) |
+| `asr_cifar10_test_passo2_d6.csv` | 24 surrogates × the 10 notebook 20 targets (ViT-S/4 MixUp only and RandAugment only; ResNet-50 factorial seeds 41 and 42) |
 | `asr_cifar10_test_passo2_d3.csv` | 12 Draft 3 surrogates (MixUp 0.1, CutMix 0.9, label smoothing 0.1, Cutout 24; 3 seeds each) × 12 targets |
 | `asr_cifar10_test_{mifgsm,difgsm}.csv` | MI-FGSM and DI-FGSM, 34 surrogates × 9 targets |
 | `asr_cifar10_test.csv` | first full run with step ε/4, superseded by the 2/255 step of the paper's scripts (decision D4) |
@@ -112,13 +117,14 @@ ASR files: one row per (surrogate, ε, mode, target), plus a `WHITE-BOX` row for
 | `espectros_pert.csv` | radial power spectrum of the perturbations and LFR (energy at radius ≤ 4 and ≤ 8) |
 | `qualitativo.{npz,json}` | saliency maps and example perturbations (Draft 2, qualitative analysis) |
 | `bench_fase0.json` | per-epoch cost of each architecture and recipe (Phase 0) |
-| `*_relatorio.txt` | text output of notebooks 10, 13 and 15 (verdicts and tables) |
+| `*_relatorio.txt` | text output of notebooks 10, 13, 15 and 20 (verdicts and tables) |
 
 ### `data/runs/<model>/`
 
 `DONE.json` (architecture, recipe flags, seed, final accuracy, GPU-hours), `metrics.csv` (per-epoch accuracy, loss and
 learning rate), `times.json` (per-epoch timing). Model names: `<recipe>-s<seed>` for the 24 surrogates, `f2-*` for
-Phase 2, `d3-*` for Draft 3, `abl-*` for ablations and `target-<arch>-s40` for targets.
+Phase 2, `d3-*` for Draft 3, `d6-*` for the notebook 20 targets, `abl-*` for ablations and `target-<arch>-s40` for
+targets.
 `runs_file_listing.json` lists the files of each run folder on Drive.
 
 ## Reproducing the experiments
@@ -149,6 +155,7 @@ Everything runs on Google Colab (A100 for training, CPU for analyses and figures
 | `18_imagenet_pretrained_validation` | ImageNet-scale validation: 17 pre-trained surrogates × 12 targets at 224 px (rules I1–I4) | GPU |
 | `19_draft4_figuras` | Draft 4 figures and numbers | CPU |
 | `20_factorial_vit_and_seeds` | strengthening for the paper: MixUp × RandAugment factorial on a ViT target (R3) and seeds of the ResNet-50 factorial (R4) | GPU |
+| `21_final_figures` | final figures in the IEEE style, Portuguese (report) and English (IJCNN) | CPU |
 | `REPRODUCAO_TUDO_EM_UM` | the core reproduction (00–05) in one notebook | GPU |
 
 The reports are built with any LaTeX engine from `report/` (for example `tectonic report/draft3.tex`).

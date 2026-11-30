@@ -639,3 +639,97 @@ com RandAugment (seed 40); ResNet-50 nos 4 cantos (nada, MixUp, RandAugment, os 
   r 0,68/−0,44/0,68/−0,59) e, nos cantos ViT já existentes, não há anomalia no vit_s4_cnn e há no vit_s4_tf.
 - Plano B, se der errado: R3 INCONCLUSIVO ou R4 FRÁGIL → o artigo afirma o efeito só para alvos ResNet-50 e passa a
   enfatizar a família do substituto e a robustez leve; a decisão de venue é revista com o professor.
+
+## 19. Resultados do fortalecimento (notebook 20 rodado de 27 a 30/11/2026)
+Relatório: `results/d6_relatorio.txt`; dados: `asr_cifar10_test_passo2_d6.csv`, `gs_cifar10_test_d6.csv`; figura:
+`report/figures/draft5/d6_fig1_fatorial_duas_familias` (`factorial_checks.figure()`, CPU).
+
+**Vereditos (regras da seção 18): R3 = MIXUP CAUSA; R4 = ROBUSTO (MIXUP CAUSA nas seeds 40, 41 e 42).** O plano B não é
+necessário.
+
+| Fatorial | Canto | GS do MixUp | GS do ST | r(GS, ASR), ε 8 | ASR cond. ε 4 |
+|---|---|---|---|---|---|
+| ViT-S/4 (seed 40) | nada | 0,011 | 0,021 | 0,950 | 10,6% |
+| | só MixUp | 0,062 | 0,013 | 0,062 | 14,8% |
+| | só RandAugment | 0,016 | 0,029 | 0,907 | 10,9% |
+| | os dois | 0,064 | 0,014 | 0,127 | 13,3% |
+| ResNet-50 (média ± desvio, 3 seeds) | nada | 0,026 ± 0,001 | 0,088 ± 0,003 | 0,681 ± 0,005 | 64,2 ± 0,6% |
+| | só MixUp | 0,204 ± 0,002 | 0,029 ± 0,001 | −0,409 ± 0,028 | 51,3 ± 0,9% |
+| | só RandAugment | 0,028 ± 0,001 | 0,071 ± 0,001 | 0,693 ± 0,012 | 50,3 ± 0,6% |
+| | os dois | 0,145 ± 0,001 | 0,025 ± 0,001 | −0,586 ± 0,004 | 38,2 ± 0,4% |
+
+Leitura e ressalvas (registradas antes de escrever o relatório):
+- No ViT o padrão da anomalia é o mesmo do ResNet-50: sem MixUp no alvo a GS explica a ASR (r 0,95 e 0,91); com MixUp, o
+  substituto MixUp passa a ter a maior GS e a correlação some (0,06 e 0,13). O efeito é da receita do alvo, não da família.
+- **Diferença**: no ViT, o MixUp no alvo *aumenta* a ASR condicional em ε 4 (+4,2 p.p. sem RandAugment), em vez de
+  reduzi-la como no ResNet-50. O texto não pode generalizar "MixUp no alvo reduz a transferência"; o que generaliza é a
+  GS deixar de explicá-la. O fatorial no ViT tem uma seed (R3 não previa réplicas).
+- Aditividade no ResNet-50 (ε 4): MixUp −12,8 p.p., RandAugment −13,9 p.p., soma −26,7 contra −26,0 observados.
+- Acurácia limpa das réplicas a ≤ 0,3 p.p. da seed 40 em cada canto; ViT só MixUp 90,00%, só RandAugment 90,73% (entre o
+  ViT sem augmentation, 85,86%, e com as duas, 92,20%).
+- Custo: 25,4 GPU-h somadas, em GPUs diferentes: os dois ViTs e o AdamW/MixUp da seed 41 numa L4; o RandAugment da seed
+  41 em L4, T4 (épocas 115–124) e A100; os outros cinco numa A100 (~1,3 GPU-h cada). O campo `gpu` do DONE.json guarda
+  só a última GPU. Os números de GPU-h de modelos em L4 não são comparáveis aos da A100.
+- Verificação independente: os números de 4 alvos foram recalculados a partir dos CSVs, fora do notebook, e batem.
+
+## 20. Revisão das referências do Draft 5 (30/11/2026)
+Um agente conferiu, só lendo, as 29 referências e as 40 citações do Draft 5 em fontes primárias (Crossref, arXiv,
+OpenReview, anais). O ponto sobre Springer et al. foi conferido de novo no resumo do arXiv. Correções aplicadas:
+- **Zhang et al.:** as tabelas do caso MixUp são as Tabs. 7 (GS) e 8 (ASR) da versão estendida (arXiv v8). A "Tab. VIII"
+  citada antes não existe em nenhuma versão. Os autores **não** trataram o caso como exceção; eles não comentam a
+  discrepância (isso corrige a seção 17). A introdução dizia que o modelo "foi testado só com substitutos e alvos da
+  mesma família", mas o artigo testa ViTs como substitutos (Q5, Tab. 9); o que ficou restrito a CNNs foi a regressão de
+  dois fatores.
+- **Springer et al.:** já mostraram o U invertido com a mesma escada de Salman et al., incluindo alvos transformer. O
+  texto passou de "estendemos" para "reproduzimos com PGD sem alvo e medindo a suavidade"; a contribuição 4 foi suavizada.
+- **Citações que não sustentavam a frase:**
+  - Fan et al. tratam da planura dos exemplos adversariais, não do substituto.
+  - TESSER ataca a partir de ViTs, não para ViTs.
+  - Yin et al. não tratam de transferência nem de transformers; saiu da frase sobre transformers.
+  - Sharma et al. valem sobretudo contra modelos defendidos.
+  - Santos e Zanchettin: a frase foi reescrita sem atribuir a eles uma afirmação sobre robustez.
+- **Bibitems corrigidos:**
+  - Gu et al. agora como TMLR 2024.
+  - Lista completa de autores em Fan et al.
+  - "M. A. Brubaker" em Sharma et al.
+  - Número do artigo em Chen et al.
+  - Páginas IEEE em Santos e Zanchettin.
+  - "Proc. ICLR Workshop Track" em Simonyan et al.
+  - Regra IEEE de "et al." para mais de 6 autores.
+- **12 referências acrescentadas** para conceitos usados sem citação: MixUp, CutMix, RandAugment, ViT, PGD, SAM, AdamW,
+  CIFAR-10, ImageNet, ResNet, AugReg (os ViTs `augreg` de ImageNet) e a receita tv2 do torchvision. Total: 41 referências.
+- **Sem cópia legal aberta:** o texto de Chen et al. (Information Sciences 2023) não tem cópia aberta (o Unpaywall não
+  encontrou nenhuma). A leitura vem do resumo e da introdução enviados pelo usuário e do código dos autores. O acesso
+  legal é pelo Periódicos CAPES (CAFe/UFPE).
+
+## 21. Figuras no padrão IEEE/IJCNN (30/11/2026)
+Um agente levantou, só lendo, as regras de figura da IJCNN e do IEEE e as figuras de 11 artigos aceitos (5 da IJCNN, o
+artigo base, Hwang, Springer, Naseer, Mahmood e Demontis). Conferimos dois problemas no nosso material:
+- **Fontes Type 3** em todas as figuras do matplotlib (confirmado com `pdffonts`). O IEEE PDF eXpress as rejeita.
+- **Texto que encolhia na impressão:** as figuras eram desenhadas num tamanho e reescaladas no LaTeX. A matriz saía com
+  números de 3,8 pt e a legenda do espectro com 3,3 pt.
+
+Decisões (`colab/src/figuras_final.py`, notebook 21; os `figuras_draft*.py` continuam gerando as figuras dos Drafts 1–4):
+- **Tamanho e fontes:**
+  - Desenhar na largura final (3,5 ou 7,16 pol.) e incluir sem reescala (`width=\columnwidth` ou `\textwidth`).
+  - Texto com 8 pt nos rótulos, 7 pt em ticks e legendas e no mínimo 6,5 pt.
+  - `pdf.fonttype 42`. Verificado: 20 PDFs sem Type 3, larguras de 252 e 515,52 pt.
+- **Cor e incerteza:**
+  - Okabe-Ito sem o amarelo claro e sempre com forma de marcador.
+  - Incerteza como ponto + intervalo, no lugar de barra + intervalo.
+  - Legenda acima dos eixos e rótulos de painel (a), (b).
+  - Correlações (r ou ρ) escritas no painel, como em Demontis et al.
+- **Idioma:** `FIG_LANG=pt` usa vírgula decimal (relatório) e `FIG_LANG=en` usa ponto (IJCNN). Antes as figuras do
+  relatório misturavam "0.97" e "0,3".
+- **Relatório final, de 13 para 11 figuras:**
+  - O painel dos três ataques virou o painel (c) da figura do $R^2$ de um fator.
+  - A figura do controle saiu; os números ficam no texto, e a anomalia de GS que ela mostrava já está no fatorial.
+  - O fatorial virou um gráfico de linhas com o substituto MixUp em destaque.
+  - A GS em ImageNet virou um gráfico de pares de pontos.
+  - A escada e o espectro passaram para uma coluna.
+  - A saliência mostra 3 das 6 imagens; as perturbações mostram as 6 em dois blocos.
+- **Versão IJCNN (6 páginas com referências, revisão duplo-cega):**
+  - Plano proposto de 4–5 figuras: matriz, $R^2$ de um fator, fatorial com MixUp em ImageNet, dois fatores em ImageNet e
+    escada.
+  - Replicação e vereditos em tabelas.
+  - Tirar autores e links do GitHub/HF na submissão.

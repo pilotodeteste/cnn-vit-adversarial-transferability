@@ -15,10 +15,13 @@ alvo é treinado com MixUp) já foi publicado e achar as referências que o arti
 
 ## Resultado sobre a novidade
 
-1. **Precedente mais próximo, no próprio artigo base** (conferido no texto, arXiv v8): Tab. VII–VIII de Zhang et al.
-   Num único par ResNet-18→VGG16 no CIFAR-10, o substituto MixUp tem a maior GS com o alvo MixUp (+0,122 sobre o ST)
-   e transfere menos (54,4% contra 69,3%, sem alvo). Os autores tratam o caso como exceção ("they are not good
-   surrogates since D_t is unknown"). **O artigo deve citar essa tabela.**
+1. **Precedente mais próximo, no próprio artigo base** (conferido no código LaTeX do arXiv, v1 a v8; valores iguais em
+   todas): na v3–v8, a GS é a Tabela 7 e a ASR é a Tabela 8 (na v1–v2, Tabelas VI e X). Num único par ResNet-18→VGG16 no
+   CIFAR-10, o substituto MixUp tem a maior GS com o alvo MixUp (+0,122 sobre o ST, GS absoluta 0,160) e é o que menos
+   transfere (54,43% contra 69,25% do ST, sem alvo). Os autores **não comentam** a discrepância entre GS e ASR: sobre a GS
+   dizem só que esses substitutos "are not good surrogates since D_t is unknown", e sobre a ASR, que o melhor continua
+   sendo SAM&IR ou SAM&JR. **O artigo cita as Tabs. 7–8 da versão estendida** (corrigido em 30/11/2026; antes citava uma
+   "Tab. VIII" inexistente e dizia que os autores trataram o caso como exceção).
 2. **Nenhum estudo sistemático do efeito foi encontrado.** Nas citações de Demontis et al., as buscas por "mixup" e
    "cutmix" voltam vazias; nas de Zhang et al., nada trata do lado do alvo. A contribuição defensável é mostrar que o
    efeito é sistemático, isolar a causa (fatorial) e replicá-lo entre famílias e em ImageNet, não "descobrir" o fenômeno.
@@ -33,6 +36,17 @@ alvo é treinado com MixUp) já foi publicado e achar as referências que o arti
    do alvo, de MixUp, da GS nem do modelo de dois fatores: **sem sobreposição com o achado central**. A preferência dos ViTs
    por baixa frequência é evidência independente a favor do nosso mecanismo (LFR alta transfere melhor para transformers);
    **citado no Draft 5** junto de Shao et al. e Yin et al. A seção de resultados não foi lida (acesso fechado).
+
+## Outros precedentes verificados em 30/11/2026 (auditoria das referências)
+
+- **Springer et al. (NeurIPS 2021)** já usaram a mesma escada de ResNet-50 robustos de Salman et al. em ImageNet, com alvos
+  CNN e transformer (ViT, LeViT, CCT, CLIP), e já observaram o U invertido (sobretudo com alvo; sem alvo no apêndice).
+  Nosso resultado de robustez leve em ImageNet **reproduz** o deles com PGD sem alvo; o que acrescentamos é o MS ao longo
+  da escada e o teste no CIFAR-10 entre famílias. Conferido no resumo e no texto do arXiv 2106.02105.
+- **Zhang et al., Q5 (Tab. 9 da v8)** já testa ViTs do timm como substitutos contra CNNs em ImageNet e atribui a pouca
+  transferência deles à receita (MixUp + RandAugment); só a regressão de dois fatores ficou restrita a CNNs.
+- Relatório completo da auditoria (29 referências, 40 citações, 12 referências que faltavam): mantido fora do repositório,
+  resumido em `docs/problems_and_decisions.md`, seção 20.
 
 ## Referências a incorporar
 
