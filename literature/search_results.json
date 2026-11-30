@@ -1,0 +1,2630 @@
+[
+ {
+  "query": "q01",
+  "title": "Adversarial Domain Adaptation with Domain Mixup",
+  "year": 2020,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "10.1609/aaai.v34i04.6123",
+  "url": "https://doi.org/10.1609/aaai.v34i04.6123",
+  "citations": 546
+ },
+ {
+  "query": "q01",
+  "title": "Dual Mixup Regularized Learning for Adversarial Domain Adaptation",
+  "year": 2020,
+  "venue": "Lecture notes in computer science",
+  "doi": "10.1007/978-3-030-58526-6_32",
+  "url": "https://doi.org/10.1007/978-3-030-58526-6_32",
+  "citations": 218
+ },
+ {
+  "query": "q01",
+  "title": "Context-Aware Mixup for Domain Adaptive Semantic Segmentation",
+  "year": 2022,
+  "venue": "IEEE Transactions on Circuits and Systems for Video Technology",
+  "doi": "10.1109/tcsvt.2022.3206476",
+  "url": "https://doi.org/10.1109/tcsvt.2022.3206476",
+  "citations": 177
+ },
+ {
+  "query": "q01",
+  "title": "MixSKD: Self-Knowledge Distillation from Mixup for Image Recognition",
+  "year": 2022,
+  "venue": "Lecture notes in computer science",
+  "doi": "10.1007/978-3-031-20053-3_31",
+  "url": "https://doi.org/10.1007/978-3-031-20053-3_31",
+  "citations": 127
+ },
+ {
+  "query": "q01",
+  "title": "A Survey on Mixup Augmentations and Beyond",
+  "year": 2024,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2409.05202",
+  "url": "http://arxiv.org/abs/2409.05202",
+  "citations": 71
+ },
+ {
+  "query": "q01",
+  "title": "Virtual Mixup Training for Unsupervised Domain Adaptation",
+  "year": 2019,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.1905.04215",
+  "url": "http://arxiv.org/abs/1905.04215",
+  "citations": 60
+ },
+ {
+  "query": "q01",
+  "title": "Introducing Competition to Boost the Transferability of Targeted Adversarial Examples Through Clean Feature Mixup",
+  "year": 2023,
+  "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+  "doi": "10.1109/cvpr52729.2023.02361",
+  "url": "https://doi.org/10.1109/cvpr52729.2023.02361",
+  "citations": 48
+ },
+ {
+  "query": "q01",
+  "title": "VoiceMixer: Adversarial Voice Style Mixup",
+  "year": 2021,
+  "venue": "neural information processing systems",
+  "doi": null,
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2021/hash/0266e33d3f546cb5436a10798e657d97-Abstract.html",
+  "citations": 40
+ },
+ {
+  "query": "q01",
+  "title": "Boosting Adversarial Transferability via Logits Mixup With Dominant Decomposed Feature",
+  "year": 2024,
+  "venue": "IEEE Transactions on Information Forensics and Security",
+  "doi": "10.1109/tifs.2024.3465212",
+  "url": "https://doi.org/10.1109/tifs.2024.3465212",
+  "citations": 17
+ },
+ {
+  "query": "q01",
+  "title": "Improving Adversarial Transferability via Model Alignment",
+  "year": 2024,
+  "venue": "Lecture notes in computer science",
+  "doi": "10.1007/978-3-031-73033-7_5",
+  "url": "https://doi.org/10.1007/978-3-031-73033-7_5",
+  "citations": 16
+ },
+ {
+  "query": "q01",
+  "title": "Improving the transferability of adversarial examples through semantic-mixup inputs",
+  "year": 2025,
+  "venue": "Knowledge-Based Systems",
+  "doi": "10.1016/j.knosys.2025.113325",
+  "url": "https://doi.org/10.1016/j.knosys.2025.113325",
+  "citations": 7
+ },
+ {
+  "query": "q01",
+  "title": "Boosting Adversarial Transferability with Spatial Adversarial Alignment",
+  "year": 2025,
+  "venue": "neural information processing systems",
+  "doi": "10.52202/085713-0893",
+  "url": "https://doi.org/10.52202/085713-0893",
+  "citations": 5
+ },
+ {
+  "query": "q01",
+  "title": "CAARMA: Class Augmentation with Adversarial Mixup Regularization",
+  "year": 2025,
+  "venue": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+  "doi": "10.18653/v1/2025.findings-emnlp.517",
+  "url": "https://doi.org/10.18653/v1/2025.findings-emnlp.517",
+  "citations": 2
+ },
+ {
+  "query": "q01",
+  "title": "Denoising Mixup for Regression",
+  "year": 2026,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "10.1609/aaai.v40i26.39332",
+  "url": "https://doi.org/10.1609/aaai.v40i26.39332",
+  "citations": 2
+ },
+ {
+  "query": "q01",
+  "title": "Boosting the Transferability of Adversarial Examples with Gradient-Aligned Ensemble Attack for Speaker Recognition",
+  "year": 2024,
+  "venue": "Interspeech 2024",
+  "doi": "10.21437/interspeech.2024-346",
+  "url": "https://doi.org/10.21437/interspeech.2024-346",
+  "citations": 1
+ },
+ {
+  "query": "q01",
+  "title": "Boosting the Transferability of Adversarial Examples with Dynamic Gradient",
+  "year": 2024,
+  "venue": "2024 International Conference on Image Processing, Computer Vision and Machine Learning (ICICML)",
+  "doi": "10.1109/icicml63543.2024.10958103",
+  "url": "https://doi.org/10.1109/icicml63543.2024.10958103",
+  "citations": 1
+ },
+ {
+  "query": "q01",
+  "title": "Boosting targeted adversarial transferability via fine-grained feature mixup perturbation and reference-based gradient refinement",
+  "year": 2026,
+  "venue": "Scientific Reports",
+  "doi": "10.1038/s41598-026-57336-1",
+  "url": "https://doi.org/10.1038/s41598-026-57336-1",
+  "citations": 0
+ },
+ {
+  "query": "q01",
+  "title": "Multi-domain feature mixup boosting adversarial examples transferability method",
+  "year": 2024,
+  "venue": "Journal of Image and Graphics",
+  "doi": "10.11834/jig.230895",
+  "url": "https://doi.org/10.11834/jig.230895",
+  "citations": 0
+ },
+ {
+  "query": "q01",
+  "title": "Adversarial Style Mixup and Improved Temporal Alignment for Cross-Domain Few-Shot Action Recognition",
+  "year": 2024,
+  "venue": null,
+  "doi": "10.2139/ssrn.4974419",
+  "url": "https://doi.org/10.2139/ssrn.4974419",
+  "citations": 0
+ },
+ {
+  "query": "q01",
+  "title": "Boosting adversarial transferability with gradient alignment",
+  "year": 2027,
+  "venue": "Information Sciences",
+  "doi": "10.1016/j.ins.2026.124333",
+  "url": "https://doi.org/10.1016/j.ins.2026.124333",
+  "citations": 0
+ },
+ {
+  "query": "q01",
+  "title": "Decreasing Adversarial Transferability Using Gradient Information of Attack Paths",
+  "year": 2024,
+  "venue": null,
+  "doi": "10.2139/ssrn.4864740",
+  "url": "https://doi.org/10.2139/ssrn.4864740",
+  "citations": 0
+ },
+ {
+  "query": "q01",
+  "title": "Enhancing Adversarial Transferability by Resolving Gradient Conflicts in Multi-Input Transformations",
+  "year": 2025,
+  "venue": null,
+  "doi": "10.2139/ssrn.5354084",
+  "url": "https://doi.org/10.2139/ssrn.5354084",
+  "citations": 0
+ },
+ {
+  "query": "q01",
+  "title": "Enhancing the Transferability of Generative Targeted Adversarial Attacks via Cosine-Based Logit Alignment",
+  "year": 2026,
+  "venue": "Mathematics",
+  "doi": "10.3390/math14081370",
+  "url": "https://doi.org/10.3390/math14081370",
+  "citations": 0
+ },
+ {
+  "query": "q01",
+  "title": "Improving Flat Maxima with Natural Gradient for Better Adversarial Transferability",
+  "year": 2026,
+  "venue": "Big Data and Cognitive Computing",
+  "doi": "10.3390/bdcc10010027",
+  "url": "https://doi.org/10.3390/bdcc10010027",
+  "citations": 0
+ },
+ {
+  "query": "q01",
+  "title": "Semisupervised Classification of Brain Tumor Images Using Gradient Adversarial Consistency on Mixup",
+  "year": 2026,
+  "venue": "Complexity",
+  "doi": "10.1155/cplx/3116792",
+  "url": "https://doi.org/10.1155/cplx/3116792",
+  "citations": 0
+ },
+ {
+  "query": "q01",
+  "title": "Enhancing the Transferability of Adversarial Attacks with Nesterov Accelerated Gradient and Input Transformation",
+  "year": 2023,
+  "venue": "2023 China Automation Congress (CAC)",
+  "doi": "10.1109/cac59555.2023.10452055",
+  "url": "https://doi.org/10.1109/cac59555.2023.10452055",
+  "citations": 0
+ },
+ {
+  "query": "q01",
+  "title": "Bidirectional gradient optimization for enhancing adversarial transferability",
+  "year": 2026,
+  "venue": "Neurocomputing",
+  "doi": "10.1016/j.neucom.2025.132503",
+  "url": "https://doi.org/10.1016/j.neucom.2025.132503",
+  "citations": 0
+ },
+ {
+  "query": "q02",
+  "title": "Data Augmentation Generative Adversarial Networks",
+  "year": 2017,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.1711.04340",
+  "url": "http://arxiv.org/abs/1711.04340",
+  "citations": 1308
+ },
+ {
+  "query": "q02",
+  "title": "Generalizing to Unseen Domains via Adversarial Data Augmentation",
+  "year": 2018,
+  "venue": "neural information processing systems",
+  "doi": "10.48550/arxiv.1805.12018",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2018/hash/1d94108e907bb8311d8802b48fd54b4a-Abstract.html",
+  "citations": 1027
+ },
+ {
+  "query": "q02",
+  "title": "Data augmentation using generative adversarial networks (CycleGAN) to improve generalizability in CT segmentation tasks",
+  "year": 2019,
+  "venue": "Scientific Reports",
+  "doi": "10.1038/s41598-019-52737-x",
+  "url": "https://doi.org/10.1038/s41598-019-52737-x",
+  "citations": 815
+ },
+ {
+  "query": "q02",
+  "title": "Frequency Domain Model Augmentation for Adversarial Attack",
+  "year": 2022,
+  "venue": "Lecture notes in computer science",
+  "doi": "10.1007/978-3-031-19772-7_32",
+  "url": "https://doi.org/10.1007/978-3-031-19772-7_32",
+  "citations": 370
+ },
+ {
+  "query": "q02",
+  "title": "Augmenting Image Classifiers Using Data Augmentation Generative Adversarial Networks",
+  "year": 2018,
+  "venue": "Lecture notes in computer science",
+  "doi": "10.1007/978-3-030-01424-7_58",
+  "url": "https://doi.org/10.1007/978-3-030-01424-7_58",
+  "citations": 306
+ },
+ {
+  "query": "q02",
+  "title": "Generative Adversarial Networks-Based Data Augmentation for Brain–Computer Interface",
+  "year": 2020,
+  "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+  "doi": "10.1109/tnnls.2020.3016666",
+  "url": "https://doi.org/10.1109/tnnls.2020.3016666",
+  "citations": 275
+ },
+ {
+  "query": "q02",
+  "title": "Improving the Transferability of Adversarial Samples by Path-Augmented Method",
+  "year": 2023,
+  "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+  "doi": "10.1109/cvpr52729.2023.00790",
+  "url": "https://doi.org/10.1109/cvpr52729.2023.00790",
+  "citations": 106
+ },
+ {
+  "query": "q02",
+  "title": "Generative Adversarial Networks for Data Augmentation",
+  "year": 2023,
+  "venue": "Springer eBooks",
+  "doi": "10.1007/978-3-031-47772-0_8",
+  "url": "https://doi.org/10.1007/978-3-031-47772-0_8",
+  "citations": 88
+ },
+ {
+  "query": "q02",
+  "title": "TumorGANet: A Transfer Learning and Generative Adversarial Network- Based Data Augmentation Model for Brain Tumor Classification",
+  "year": 2024,
+  "venue": "IEEE Access",
+  "doi": "10.1109/access.2024.3429633",
+  "url": "https://doi.org/10.1109/access.2024.3429633",
+  "citations": 71
+ },
+ {
+  "query": "q02",
+  "title": "Lightweight transfer nets and adversarial data augmentation for photovoltaic series arc fault detection with limited fault data",
+  "year": 2021,
+  "venue": "International Journal of Electrical Power & Energy Systems",
+  "doi": "10.1016/j.ijepes.2021.107035",
+  "url": "https://doi.org/10.1016/j.ijepes.2021.107035",
+  "citations": 49
+ },
+ {
+  "query": "q02",
+  "title": "MixCam-attack: Boosting the transferability of adversarial examples with targeted data augmentation",
+  "year": 2023,
+  "venue": "Information Sciences",
+  "doi": "10.1016/j.ins.2023.119918",
+  "url": "https://doi.org/10.1016/j.ins.2023.119918",
+  "citations": 22
+ },
+ {
+  "query": "q02",
+  "title": "SAR Target Recognition with Generative Adversarial Network (GAN)-based Data Augmentation",
+  "year": 2021,
+  "venue": "2021 13th International Conference on Advanced Infocomm Technology (ICAIT)",
+  "doi": "10.1109/icait52638.2021.9701974",
+  "url": "https://doi.org/10.1109/icait52638.2021.9701974",
+  "citations": 17
+ },
+ {
+  "query": "q02",
+  "title": "Improving transferability of adversarial examples by saliency distribution and data augmentation",
+  "year": 2022,
+  "venue": "Computers & Security",
+  "doi": "10.1016/j.cose.2022.102811",
+  "url": "https://doi.org/10.1016/j.cose.2022.102811",
+  "citations": 5
+ },
+ {
+  "query": "q02",
+  "title": "On the Mechanisms of Adversarial Data Augmentation for Robust and Adaptive Transfer Learning",
+  "year": 2025,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2505.12681",
+  "url": "http://arxiv.org/abs/2505.12681",
+  "citations": 3
+ },
+ {
+  "query": "q02",
+  "title": "Enhancing the Transferability of Adversarial Examples With Random Diversity Ensemble and Variance Reduction Augmentation",
+  "year": 2025,
+  "venue": "IEEE Transactions on Big Data",
+  "doi": "10.1109/tbdata.2025.3533892",
+  "url": "https://doi.org/10.1109/tbdata.2025.3533892",
+  "citations": 3
+ },
+ {
+  "query": "q02",
+  "title": "The Ultimate Combo: Boosting Adversarial Example Transferability by Composing Data Augmentations",
+  "year": 2024,
+  "venue": null,
+  "doi": "10.1145/3689932.3694769",
+  "url": "https://doi.org/10.1145/3689932.3694769",
+  "citations": 1
+ },
+ {
+  "query": "q02",
+  "title": "Boosting the Transferability of Adversarial Examples with More Efficient Data Augmentation",
+  "year": 2022,
+  "venue": "Journal of Physics: Conference Series",
+  "doi": "10.1088/1742-6596/2189/1/012025",
+  "url": "https://doi.org/10.1088/1742-6596/2189/1/012025",
+  "citations": 1
+ },
+ {
+  "query": "q02",
+  "title": "Data Augmentation using Conditional Generative Adversarial Network for Underwater Target Recognition",
+  "year": 2019,
+  "venue": "2019 IEEE International Conference on Signal, Information and Data Processing (ICSIDP)",
+  "doi": "10.1109/icsidp47821.2019.9173174",
+  "url": "https://doi.org/10.1109/icsidp47821.2019.9173174",
+  "citations": 1
+ },
+ {
+  "query": "q02",
+  "title": "Node-Advgan: Improving the Transferability and Perceptual Similarity of Adversarial Examples by Dynamic-System-Driven Adversarial Generative Model",
+  "year": 2025,
+  "venue": null,
+  "doi": "10.2139/ssrn.5097093",
+  "url": "https://doi.org/10.2139/ssrn.5097093",
+  "citations": 1
+ },
+ {
+  "query": "q02",
+  "title": "Data augmentation for supervised learning with generative adversarial networks",
+  "year": 2018,
+  "venue": null,
+  "doi": "10.31274/etd-180810-6069",
+  "url": "https://doi.org/10.31274/etd-180810-6069",
+  "citations": 1
+ },
+ {
+  "query": "q02",
+  "title": "Improvement in the Transferability of Target Adversarial Examples Based on Data Augmentation",
+  "year": 2024,
+  "venue": "Conference proceedings/Conference proceedings - IEEE International Conference on Systems, Man, and Cybernetics",
+  "doi": "10.1109/smc54092.2024.10832093",
+  "url": "https://doi.org/10.1109/smc54092.2024.10832093",
+  "citations": 0
+ },
+ {
+  "query": "q02",
+  "title": "Enhancing adversarial transferability via hybrid data and model augmentation",
+  "year": 2026,
+  "venue": "Neurocomputing",
+  "doi": "10.1016/j.neucom.2026.134144",
+  "url": "https://doi.org/10.1016/j.neucom.2026.134144",
+  "citations": 0
+ },
+ {
+  "query": "q02",
+  "title": "Improving Adversarial Transferability Through Hybrid Augmentation",
+  "year": 2023,
+  "venue": null,
+  "doi": "10.2139/ssrn.4574177",
+  "url": "https://doi.org/10.2139/ssrn.4574177",
+  "citations": 0
+ },
+ {
+  "query": "q02",
+  "title": "Evaluating the Transferability of Adversarial Robustness to Target Domains",
+  "year": 2024,
+  "venue": null,
+  "doi": "10.21203/rs.3.rs-5117436/v1",
+  "url": "https://doi.org/10.21203/rs.3.rs-5117436/v1",
+  "citations": 0
+ },
+ {
+  "query": "q02",
+  "title": "Table 10: Cross-model transferability results (%) for adversarial examples generated by KEM-Attack on the MR dataset.",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.7717/peerj-cs.3799/table-10",
+  "url": "https://doi.org/10.7717/peerj-cs.3799/table-10",
+  "citations": 0
+ },
+ {
+  "query": "q02",
+  "title": "Enhancing Multimodal Adversarial Transferability via Boundary-Context Augmentation",
+  "year": 2026,
+  "venue": "2026 IEEE 4th International Conference on Control, Electronics and Computer Technology (ICCECT)",
+  "doi": "10.1109/iccect68671.2026.11565344",
+  "url": "https://doi.org/10.1109/iccect68671.2026.11565344",
+  "citations": 0
+ },
+ {
+  "query": "q02",
+  "title": "JDA-attack: leveraging joint multimodal data augmentation to enhance adversarial transferability of vision-language pre-training models",
+  "year": 2025,
+  "venue": "Complex &amp; Intelligent Systems",
+  "doi": "10.1007/s40747-025-02036-y",
+  "url": "https://doi.org/10.1007/s40747-025-02036-y",
+  "citations": 0
+ },
+ {
+  "query": "q02",
+  "title": "Enhancing Transferability of Adversarial Examples Through Randomization in Generative Adversarial Training",
+  "year": 2024,
+  "venue": "2024 10th International Conference on Big Data Computing and Communications (BigCom)",
+  "doi": "10.1109/bigcom65357.2024.00038",
+  "url": "https://doi.org/10.1109/bigcom65357.2024.00038",
+  "citations": 0
+ },
+ {
+  "query": "q02",
+  "title": "Video for Numeric Data Augmentation using Structural Constraint Wasserstein Generative Adversarial Networks",
+  "year": 2020,
+  "venue": null,
+  "doi": "10.1109/iscas45731.2020.9181232/video",
+  "url": "https://doi.org/10.1109/iscas45731.2020.9181232/video",
+  "citations": 0
+ },
+ {
+  "query": "q03",
+  "title": "LESS: Selecting Influential Data for Targeted Instruction Tuning",
+  "year": 2024,
+  "venue": "International Conference on Machine Learning",
+  "doi": "10.48550/arxiv.2402.04333",
+  "url": "https://proceedings.mlr.press/v235/xia24c.html",
+  "citations": 779
+ },
+ {
+  "query": "q03",
+  "title": "Scalable Gaussian process-based transfer surrogates for hyperparameter optimization",
+  "year": 2017,
+  "venue": "Machine Learning",
+  "doi": "10.1007/s10994-017-5684-y",
+  "url": "https://doi.org/10.1007/s10994-017-5684-y",
+  "citations": 179
+ },
+ {
+  "query": "q03",
+  "title": "Multiple Physics Pretraining for Physical Surrogate Models",
+  "year": 2023,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2310.02994",
+  "url": "http://arxiv.org/abs/2310.02994",
+  "citations": 179
+ },
+ {
+  "query": "q03",
+  "title": "Multiple Physics Pretraining for Spatiotemporal Surrogate Models",
+  "year": 2024,
+  "venue": "neural information processing systems",
+  "doi": "10.52202/079017-3791",
+  "url": "https://doi.org/10.52202/079017-3791",
+  "citations": 139
+ },
+ {
+  "query": "q03",
+  "title": "Efficient Generation of Targeted and Transferable Adversarial Examples for Vision-Language Models via Diffusion Models",
+  "year": 2024,
+  "venue": "IEEE Transactions on Information Forensics and Security",
+  "doi": "10.1109/tifs.2024.3518072",
+  "url": "https://doi.org/10.1109/tifs.2024.3518072",
+  "citations": 106
+ },
+ {
+  "query": "q03",
+  "title": "Enhancing the Self-Universality for Transferable Targeted Attacks",
+  "year": 2023,
+  "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+  "doi": "10.1109/cvpr52729.2023.01182",
+  "url": "https://doi.org/10.1109/cvpr52729.2023.01182",
+  "citations": 85
+ },
+ {
+  "query": "q03",
+  "title": "Transferable Adversarial Attack based on Integrated Gradients",
+  "year": 2022,
+  "venue": "International Conference on Learning Representations",
+  "doi": "10.48550/arxiv.2205.13152",
+  "url": "https://openreview.net/forum?id=DesNW4-5ai9",
+  "citations": 72
+ },
+ {
+  "query": "q03",
+  "title": "Elucidating the Theoretical Underpinnings of Surrogate Gradient Learning in Spiking Neural Networks",
+  "year": 2025,
+  "venue": "Neural Computation",
+  "doi": "10.1162/neco_a_01752",
+  "url": "https://doi.org/10.1162/neco_a_01752",
+  "citations": 34
+ },
+ {
+  "query": "q03",
+  "title": "Interpretable Text Embeddings and Text Similarity Explanation: A Survey",
+  "year": 2025,
+  "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+  "doi": "10.18653/v1/2025.emnlp-main.1135",
+  "url": "https://doi.org/10.18653/v1/2025.emnlp-main.1135",
+  "citations": 32
+ },
+ {
+  "query": "q03",
+  "title": "LIMEtree:Interactively Customisable Explanations Based on Local Surrogate Multi-output Regression Trees",
+  "year": 2020,
+  "venue": "Bristol Research (University of Bristol)",
+  "doi": null,
+  "url": "https://research-information.bris.ac.uk/en/publications/494edccf-fa9c-47a6-aed4-18994252b29b",
+  "citations": 16
+ },
+ {
+  "query": "q03",
+  "title": "LEMON: Alternative Sampling for More Faithful Explanation Through Local Surrogate Models",
+  "year": 2023,
+  "venue": "Lecture notes in computer science",
+  "doi": "10.1007/978-3-031-30047-9_7",
+  "url": "https://doi.org/10.1007/978-3-031-30047-9_7",
+  "citations": 11
+ },
+ {
+  "query": "q03",
+  "title": "Faithful and Efficient Explanations for Neural Networks via Neural Tangent Kernel Surrogate Models",
+  "year": 2024,
+  "venue": "International Conference on Learning Representations",
+  "doi": "10.48550/arxiv.2305.14585",
+  "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/7319b7561ffe5e2f6419acd4a2f52d6b-Abstract-Conference.html",
+  "citations": 10
+ },
+ {
+  "query": "q03",
+  "title": "Harnessing LLMs Explanations to Boost Surrogate Models in Tabular Data Classification",
+  "year": 2026,
+  "venue": "Lecture notes in computer science",
+  "doi": "10.1007/978-981-95-4158-4_5",
+  "url": "https://doi.org/10.1007/978-981-95-4158-4_5",
+  "citations": 3
+ },
+ {
+  "query": "q03",
+  "title": "Spoken Language Identification in Unseen Target Domain Using Centroid Similarity Loss With Adaptive Gradient Blending",
+  "year": 2024,
+  "venue": "IEEE Access",
+  "doi": "10.1109/access.2024.3422380",
+  "url": "https://doi.org/10.1109/access.2024.3422380",
+  "citations": 2
+ },
+ {
+  "query": "q03",
+  "title": "Query-Free Adversarial Transfer via Undertrained Surrogates",
+  "year": 2020,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2007.00806",
+  "url": "http://arxiv.org/abs/2007.00806",
+  "citations": 1
+ },
+ {
+  "query": "q03",
+  "title": "Skill Transferability and the Stability of Transition Pathways - A Learning-Based Explanation for Patterns of Diffusion",
+  "year": 2019,
+  "venue": null,
+  "doi": "10.2139/ssrn.3411431",
+  "url": "https://doi.org/10.2139/ssrn.3411431",
+  "citations": 1
+ },
+ {
+  "query": "q03",
+  "title": "How far can a surrogate travel? Mapping cross-climate transferability of building energy surrogates considering limited data budget",
+  "year": 2026,
+  "venue": "Energy Reports",
+  "doi": "10.1016/j.egyr.2026.109934",
+  "url": "https://doi.org/10.1016/j.egyr.2026.109934",
+  "citations": 0
+ },
+ {
+  "query": "q03",
+  "title": "Surrogate-Based Transferability of Crash Modification Factors",
+  "year": 2023,
+  "venue": null,
+  "doi": "10.2139/ssrn.4386805",
+  "url": "https://doi.org/10.2139/ssrn.4386805",
+  "citations": 0
+ },
+ {
+  "query": "q03",
+  "title": "From Predicted Ki to Surrogate IC50: Similarity-Guided Empirical Calibration of Drug–Target Affinity Predictions",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.64898/2026.09.04.749433",
+  "url": "https://doi.org/10.64898/2026.09.04.749433",
+  "citations": 0
+ },
+ {
+  "query": "q03",
+  "title": "Figure 5: The surrogate gradient method.",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.7717/peerj-cs.3460/fig-5",
+  "url": "https://doi.org/10.7717/peerj-cs.3460/fig-5",
+  "citations": 0
+ },
+ {
+  "query": "q03",
+  "title": "Dual Generalization Attack: Enhancing Adversarial Transferability through Surrogate Model and Input Feature Generalization",
+  "year": 2025,
+  "venue": null,
+  "doi": "10.36227/techrxiv.174058890.00970765/v1",
+  "url": "https://doi.org/10.36227/techrxiv.174058890.00970765/v1",
+  "citations": 0
+ },
+ {
+  "query": "q03",
+  "title": "Provable surrogate gradient-based optimization for unsupervised learning",
+  "year": 2020,
+  "venue": null,
+  "doi": "10.31274/etd-20200624-102",
+  "url": "https://doi.org/10.31274/etd-20200624-102",
+  "citations": 0
+ },
+ {
+  "query": "q03",
+  "title": "Human-centered Interactions with Text Classifiers : Fusing Concept-based Knowledge with Local Surrogate Explanation Models",
+  "year": 2023,
+  "venue": null,
+  "doi": "10.20378/irb-89771",
+  "url": "https://doi.org/10.20378/irb-89771",
+  "citations": 0
+ },
+ {
+  "query": "q03",
+  "title": "Testing the Transferability of Perturbational Similarity Maps Across Species, Cell Systems, and Assay Modalities",
+  "year": 2026,
+  "venue": "Neuroinformatics",
+  "doi": "10.1007/s12021-026-09821-1",
+  "url": "https://doi.org/10.1007/s12021-026-09821-1",
+  "citations": 0
+ },
+ {
+  "query": "q03",
+  "title": "Enhancing Performance and Transferability in Dormitory Optimization Using Deep Reinforcement Learning with Embedded Surrogate Model",
+  "year": 2024,
+  "venue": null,
+  "doi": "10.2139/ssrn.5038871",
+  "url": "https://doi.org/10.2139/ssrn.5038871",
+  "citations": 0
+ },
+ {
+  "query": "q03",
+  "title": "Surrogate-assisted Scenario-generation Method for Simulation-based Stochastic Programming Problems_supp1-3551716.mp4",
+  "year": 2025,
+  "venue": null,
+  "doi": "10.1109/tase.2025.3551716/mm1",
+  "url": "https://doi.org/10.1109/tase.2025.3551716/mm1",
+  "citations": 0
+ },
+ {
+  "query": "q04",
+  "title": "Improving the Adversarial Robustness and Interpretability of Deep Neural Networks by Regularizing Their Input Gradients",
+  "year": 2018,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "10.1609/aaai.v32i1.11504",
+  "url": "https://doi.org/10.1609/aaai.v32i1.11504",
+  "citations": 334
+ },
+ {
+  "query": "q04",
+  "title": "Co-Mixup: Saliency Guided Joint Mixup with Supermodular Diversity",
+  "year": 2021,
+  "venue": "International Conference on Learning Representations",
+  "doi": "10.48550/arxiv.2102.03065",
+  "url": "https://openreview.net/forum?id=gvxJzw8kW4b",
+  "citations": 238
+ },
+ {
+  "query": "q04",
+  "title": "SSMix: Saliency-Based Span Mixup for Text Classification",
+  "year": 2021,
+  "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+  "doi": "10.18653/v1/2021.findings-acl.285",
+  "url": "https://doi.org/10.18653/v1/2021.findings-acl.285",
+  "citations": 96
+ },
+ {
+  "query": "q04",
+  "title": "Graph Transplant: Node Saliency-Guided Graph Mixup with Local Structure Preservation",
+  "year": 2022,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "10.1609/aaai.v36i7.20767",
+  "url": "https://doi.org/10.1609/aaai.v36i7.20767",
+  "citations": 76
+ },
+ {
+  "query": "q04",
+  "title": "When and How Mixup Improves Calibration",
+  "year": 2022,
+  "venue": "International Conference on Machine Learning",
+  "doi": "10.48550/arxiv.2102.06289",
+  "url": "https://proceedings.mlr.press/v162/zhang22f.html",
+  "citations": 76
+ },
+ {
+  "query": "q04",
+  "title": "SageMix: Saliency-Guided Mixup for Point Clouds",
+  "year": 2022,
+  "venue": "neural information processing systems",
+  "doi": "10.52202/068431-1713",
+  "url": "https://doi.org/10.52202/068431-1713",
+  "citations": 47
+ },
+ {
+  "query": "q04",
+  "title": "Saliency Grafting: Innocuous Attribution-Guided Mixup with Calibrated Label Mixing",
+  "year": 2022,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "10.1609/aaai.v36i7.20766",
+  "url": "https://doi.org/10.1609/aaai.v36i7.20766",
+  "citations": 31
+ },
+ {
+  "query": "q04",
+  "title": "Noisy Feature Mixup",
+  "year": 2021,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2110.02180",
+  "url": "http://arxiv.org/abs/2110.02180",
+  "citations": 31
+ },
+ {
+  "query": "q04",
+  "title": "DropMix: A Textual Data Augmentation Combining Dropout with Mixup",
+  "year": 2022,
+  "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+  "doi": "10.18653/v1/2022.emnlp-main.57",
+  "url": "https://doi.org/10.18653/v1/2022.emnlp-main.57",
+  "citations": 23
+ },
+ {
+  "query": "q04",
+  "title": "GuidedMixup: An Efficient Mixup Strategy Guided by Saliency Maps",
+  "year": 2023,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "10.1609/aaai.v37i1.25191",
+  "url": "https://doi.org/10.1609/aaai.v37i1.25191",
+  "citations": 20
+ },
+ {
+  "query": "q04",
+  "title": "A Local Mixup to Prevent Manifold Intrusion",
+  "year": 2022,
+  "venue": "European Signal Processing Conference (EUSIPCO)",
+  "doi": "10.23919/eusipco55093.2022.9909890",
+  "url": "https://doi.org/10.23919/eusipco55093.2022.9909890",
+  "citations": 19
+ },
+ {
+  "query": "q04",
+  "title": "Opti-Cam: Optimizing Saliency Maps for Interpretability",
+  "year": 2023,
+  "venue": null,
+  "doi": "10.2139/ssrn.4476687",
+  "url": "https://doi.org/10.2139/ssrn.4476687",
+  "citations": 12
+ },
+ {
+  "query": "q04",
+  "title": "Boosting Factorization Machines via Saliency-Guided Mixup",
+  "year": 2024,
+  "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "doi": "10.1109/tpami.2024.3354910",
+  "url": "https://doi.org/10.1109/tpami.2024.3354910",
+  "citations": 9
+ },
+ {
+  "query": "q04",
+  "title": "Input Bias in Rectified Gradients and Modified Saliency Maps",
+  "year": 2021,
+  "venue": "2021 IEEE International Conference on Big Data and Smart Computing (BigComp)",
+  "doi": "10.1109/bigcomp51126.2021.00036",
+  "url": "https://doi.org/10.1109/bigcomp51126.2021.00036",
+  "citations": 4
+ },
+ {
+  "query": "q04",
+  "title": "Human-in-the-Loop Mixup",
+  "year": 2023,
+  "venue": "Uncertainty in Artificial Intelligence",
+  "doi": "10.48550/arxiv.2211.01202",
+  "url": "https://proceedings.mlr.press/v216/collins23a.html",
+  "citations": 3
+ },
+ {
+  "query": "q04",
+  "title": "Local Mixup: Interpolation of closest input signals to prevent manifold intrusion",
+  "year": 2024,
+  "venue": "Signal Processing",
+  "doi": "10.1016/j.sigpro.2024.109395",
+  "url": "https://doi.org/10.1016/j.sigpro.2024.109395",
+  "citations": 3
+ },
+ {
+  "query": "q04",
+  "title": "Mixup Mask Adaptation: Bridging the gap between input saliency and representations via attention mechanism in feature mixup",
+  "year": 2024,
+  "venue": "Image and Vision Computing",
+  "doi": "10.1016/j.imavis.2024.105013",
+  "url": "https://doi.org/10.1016/j.imavis.2024.105013",
+  "citations": 3
+ },
+ {
+  "query": "q04",
+  "title": "Estimating Input Coefficients for Regional Input–Output Tables Using Deep Learning with Mixup",
+  "year": 2024,
+  "venue": "Computational Economics",
+  "doi": "10.1007/s10614-024-10641-1",
+  "url": "https://doi.org/10.1007/s10614-024-10641-1",
+  "citations": 3
+ },
+ {
+  "query": "q04",
+  "title": "On the Equivalence of Graph Convolution and Mixup",
+  "year": 2024,
+  "venue": "Transactions on machine learning research",
+  "doi": "10.48550/arxiv.2310.00183",
+  "url": "https://openreview.net/forum?id=koC6zyaj73",
+  "citations": 2
+ },
+ {
+  "query": "q04",
+  "title": "$$S^{2}$$-FracMix: Label-Preserving Self-saliency Mixup Augmentation",
+  "year": 2026,
+  "venue": "Lecture notes in computer science",
+  "doi": "10.1007/978-3-032-37132-4_4",
+  "url": "https://doi.org/10.1007/978-3-032-37132-4_4",
+  "citations": 1
+ },
+ {
+  "query": "q04",
+  "title": "UnionMixup and max-min-saliency mixup for mixed-type defect recognition of wafer bin maps",
+  "year": 2024,
+  "venue": "IEICE Electronics Express",
+  "doi": "10.1587/elex.21.20240054",
+  "url": "https://doi.org/10.1587/elex.21.20240054",
+  "citations": 1
+ },
+ {
+  "query": "q04",
+  "title": "HiLite: Hilbert Curve-Based Saliency Maps for SVM Interpretability",
+  "year": 2025,
+  "venue": "Proceedings of the 1st Global Challenges and Solutions of AI Techniques for Sustainable Development",
+  "doi": "10.5220/0014851900004938",
+  "url": "https://doi.org/10.5220/0014851900004938",
+  "citations": 0
+ },
+ {
+  "query": "q04",
+  "title": "Supplemental Information 1: Interpretability of SGCL-DPI <i>via</i> Integrated Gradients.",
+  "year": 2025,
+  "venue": null,
+  "doi": "10.7717/peerj-cs.3247/supp-1",
+  "url": "https://doi.org/10.7717/peerj-cs.3247/supp-1",
+  "citations": 0
+ },
+ {
+  "query": "q04",
+  "title": "Model-Agnostic and Efficient Mixup Augmentation Guided by Saliency Maps_supp1-3568274.pdf",
+  "year": 2025,
+  "venue": null,
+  "doi": "10.1109/tpami.2025.3568274/mm1",
+  "url": "https://doi.org/10.1109/tpami.2025.3568274/mm1",
+  "citations": 0
+ },
+ {
+  "query": "q04",
+  "title": "Figure 13: Input, mask, segmentation, attention, and saliency interpretations.",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.7717/peerj-cs.3971/fig-13",
+  "url": "https://doi.org/10.7717/peerj-cs.3971/fig-13",
+  "citations": 0
+ },
+ {
+  "query": "q04",
+  "title": "Figure 7: The input lesion images (left) and mean saliency maps (right).",
+  "year": 2021,
+  "venue": null,
+  "doi": "10.7717/peerj-cs.805/fig-7",
+  "url": "https://doi.org/10.7717/peerj-cs.805/fig-7",
+  "citations": 0
+ },
+ {
+  "query": "q05",
+  "title": "Comparing Vision Transformers and Convolutional Neural Networks for Image Classification: A Literature Review",
+  "year": 2023,
+  "venue": "Applied Sciences",
+  "doi": "10.3390/app13095521",
+  "url": "https://doi.org/10.3390/app13095521",
+  "citations": 788
+ },
+ {
+  "query": "q05",
+  "title": "Comparison of Vision Transformers and Convolutional Neural Networks in Medical Image Analysis: A Systematic Review",
+  "year": 2024,
+  "venue": "Journal of Medical Systems",
+  "doi": "10.1007/s10916-024-02105-8",
+  "url": "https://doi.org/10.1007/s10916-024-02105-8",
+  "citations": 565
+ },
+ {
+  "query": "q05",
+  "title": "On the Robustness of Vision Transformers to Adversarial Examples",
+  "year": 2021,
+  "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+  "doi": "10.1109/iccv48922.2021.00774",
+  "url": "https://doi.org/10.1109/iccv48922.2021.00774",
+  "citations": 311
+ },
+ {
+  "query": "q05",
+  "title": "On the Adversarial Robustness of Vision Transformers",
+  "year": 2022,
+  "venue": "Transactions on machine learning research",
+  "doi": "10.48550/arxiv.2103.15670",
+  "url": "https://openreview.net/forum?id=lE7K4n1Esk",
+  "citations": 286
+ },
+ {
+  "query": "q05",
+  "title": "Towards Transferable Adversarial Attacks on Vision Transformers",
+  "year": 2022,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "10.1609/aaai.v36i3.20169",
+  "url": "https://doi.org/10.1609/aaai.v36i3.20169",
+  "citations": 193
+ },
+ {
+  "query": "q05",
+  "title": "Deepfake detection using convolutional vision transformers and convolutional neural networks",
+  "year": 2024,
+  "venue": "Neural Computing and Applications",
+  "doi": "10.1007/s00521-024-10181-7",
+  "url": "https://doi.org/10.1007/s00521-024-10181-7",
+  "citations": 189
+ },
+ {
+  "query": "q05",
+  "title": "Transferable Adversarial Attacks on Vision Transformers with Token Gradient Regularization",
+  "year": 2023,
+  "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+  "doi": "10.1109/cvpr52729.2023.01575",
+  "url": "https://doi.org/10.1109/cvpr52729.2023.01575",
+  "citations": 146
+ },
+ {
+  "query": "q05",
+  "title": "Exploring the synergies of hybrid convolutional neural network and Vision Transformer architectures for computer vision: A survey",
+  "year": 2025,
+  "venue": "Engineering Applications of Artificial Intelligence",
+  "doi": "10.1016/j.engappai.2025.110057",
+  "url": "https://doi.org/10.1016/j.engappai.2025.110057",
+  "citations": 144
+ },
+ {
+  "query": "q05",
+  "title": "On Improving Adversarial Transferability of Vision Transformers",
+  "year": 2022,
+  "venue": "International Conference on Learning Representations",
+  "doi": "10.48550/arxiv.2106.04169",
+  "url": "https://openreview.net/forum?id=D6nH3719vZy",
+  "citations": 119
+ },
+ {
+  "query": "q05",
+  "title": "Comprehensive comparison between vision transformers and convolutional neural networks for face recognition tasks",
+  "year": 2024,
+  "venue": "Scientific Reports",
+  "doi": "10.1038/s41598-024-72254-w",
+  "url": "https://doi.org/10.1038/s41598-024-72254-w",
+  "citations": 74
+ },
+ {
+  "query": "q05",
+  "title": "Transferable Adversarial Attack for Both Vision Transformers and Convolutional Networks via Momentum Integrated Gradients",
+  "year": 2023,
+  "venue": "2023 IEEE/CVF International Conference on Computer Vision (ICCV)",
+  "doi": "10.1109/iccv51070.2023.00427",
+  "url": "https://doi.org/10.1109/iccv51070.2023.00427",
+  "citations": 48
+ },
+ {
+  "query": "q05",
+  "title": "Improving the Adversarial Transferability of Vision Transformers with Virtual Dense Connection",
+  "year": 2024,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "10.1609/aaai.v38i7.28541",
+  "url": "https://doi.org/10.1609/aaai.v38i7.28541",
+  "citations": 32
+ },
+ {
+  "query": "q05",
+  "title": "Adversarial Token Attacks on Vision Transformers",
+  "year": 2021,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2110.04337",
+  "url": "http://arxiv.org/abs/2110.04337",
+  "citations": 29
+ },
+ {
+  "query": "q05",
+  "title": "Understanding and improving adversarial transferability of vision transformers and convolutional neural networks",
+  "year": 2023,
+  "venue": "Information Sciences",
+  "doi": "10.1016/j.ins.2023.119474",
+  "url": "https://doi.org/10.1016/j.ins.2023.119474",
+  "citations": 16
+ },
+ {
+  "query": "q05",
+  "title": "TESSER: Transfer-Enhancing Adversarial Attacks from Vision Transformers via Spectral and Semantic Regularization",
+  "year": 2025,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2505.19613",
+  "url": "http://arxiv.org/abs/2505.19613",
+  "citations": 7
+ },
+ {
+  "query": "q05",
+  "title": "Boosting Adversarial Transferability of Vision Transformers",
+  "year": 2025,
+  "venue": "IEEE Transactions on Dependable and Secure Computing",
+  "doi": "10.1109/tdsc.2025.3605453",
+  "url": "https://doi.org/10.1109/tdsc.2025.3605453",
+  "citations": 4
+ },
+ {
+  "query": "q05",
+  "title": "ViT-EnsembleAttack: Augmenting Ensemble Models for Stronger Adversarial Transferability in Vision Transformers",
+  "year": 2025,
+  "venue": "2025 IEEE/CVF International Conference on Computer Vision (ICCV)",
+  "doi": "10.1109/iccv51701.2025.00194",
+  "url": "https://doi.org/10.1109/iccv51701.2025.00194",
+  "citations": 2
+ },
+ {
+  "query": "q05",
+  "title": "Enhancing the transferability of adversarial examples on vision transformers",
+  "year": 2024,
+  "venue": "Journal of Electronic Imaging",
+  "doi": "10.1117/1.jei.33.2.023039",
+  "url": "https://doi.org/10.1117/1.jei.33.2.023039",
+  "citations": 1
+ },
+ {
+  "query": "q05",
+  "title": "Adversarial Attack Transferability and Defenses for Vision Transformers",
+  "year": 2026,
+  "venue": "2026 IEEE Southwest Symposium on Image Analysis and Interpretation (SSIAI)",
+  "doi": "10.1109/ssiai68148.2026.11553734",
+  "url": "https://doi.org/10.1109/ssiai68148.2026.11553734",
+  "citations": 0
+ },
+ {
+  "query": "q05",
+  "title": "Leaf Classification Using Convolutional Neural Networks and Vision Transformers",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.63227/652.299.122",
+  "url": "https://doi.org/10.63227/652.299.122",
+  "citations": 0
+ },
+ {
+  "query": "q05",
+  "title": "CONVOLUTIONAL NEURAL NETWORKS Vs VISION TRANSFORMERS: EVOLVING PARADIGM IN COMPUTER VISION",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.55277/researchhub.ygfk0l3f",
+  "url": "https://doi.org/10.55277/researchhub.ygfk0l3f",
+  "citations": 0
+ },
+ {
+  "query": "q05",
+  "title": "Improving Adversarial Transferability on Vision Transformers via Dual-Flow Adversarial Attack",
+  "year": 2026,
+  "venue": "IEEE Access",
+  "doi": "10.1109/access.2025.3649234",
+  "url": "https://doi.org/10.1109/access.2025.3649234",
+  "citations": 0
+ },
+ {
+  "query": "q05",
+  "title": "Enhancing the Adversarial Transferability of Vision Transformers Through Perturbation Invariance",
+  "year": 2022,
+  "venue": "2022 19th International Computer Conference on Wavelet Active Media Technology and Information Processing (ICCWAMTIP)",
+  "doi": "10.1109/iccwamtip56608.2022.10016482",
+  "url": "https://doi.org/10.1109/iccwamtip56608.2022.10016482",
+  "citations": 0
+ },
+ {
+  "query": "q05",
+  "title": "RPID: Boosting Transferability of Adversarial Attacks on Vision Transformers",
+  "year": 2024,
+  "venue": "2024 IEEE International Conference on Systems, Man, and Cybernetics (SMC)",
+  "doi": "10.1109/smc54092.2024.10831175",
+  "url": "https://doi.org/10.1109/smc54092.2024.10831175",
+  "citations": 0
+ },
+ {
+  "query": "q05",
+  "title": "ABC-Pruning of Convolutional Neural Networks and Vision Transformers",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.2139/ssrn.6538786",
+  "url": "https://doi.org/10.2139/ssrn.6538786",
+  "citations": 0
+ },
+ {
+  "query": "q05",
+  "title": "On the Transferability of Adversarial Attacks from Convolutional Neural Networks to Variants of ChatGPT4",
+  "year": 2025,
+  "venue": "2025 55th Annual IEEE/IFIP International Conference on Dependable Systems and Networks Workshops (DSN-W)",
+  "doi": "10.1109/dsn-w65791.2025.00072",
+  "url": "https://doi.org/10.1109/dsn-w65791.2025.00072",
+  "citations": 0
+ },
+ {
+  "query": "q05",
+  "title": "Convolutional Neural Networks and Vision Transformers for Plankton Classification",
+  "year": 2024,
+  "venue": null,
+  "doi": "10.2139/ssrn.5024977",
+  "url": "https://doi.org/10.2139/ssrn.5024977",
+  "citations": 0
+ },
+ {
+  "query": "q06",
+  "title": "Diffusion Models for Imperceptible and Transferable Adversarial Attack",
+  "year": 2024,
+  "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "doi": "10.1109/tpami.2024.3480519",
+  "url": "https://doi.org/10.1109/tpami.2024.3480519",
+  "citations": 232
+ },
+ {
+  "query": "q06",
+  "title": "Adversarial attack vulnerability of medical image analysis systems: Unexplored factors",
+  "year": 2021,
+  "venue": "Medical Image Analysis",
+  "doi": "10.1016/j.media.2021.102141",
+  "url": "https://doi.org/10.1016/j.media.2021.102141",
+  "citations": 170
+ },
+ {
+  "query": "q06",
+  "title": "An Adaptive Model Ensemble Adversarial Attack for Boosting Adversarial Transferability",
+  "year": 2023,
+  "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+  "doi": "10.1109/iccv51070.2023.00414",
+  "url": "https://doi.org/10.1109/iccv51070.2023.00414",
+  "citations": 157
+ },
+ {
+  "query": "q06",
+  "title": "Boosting Adversarial Transferability by Achieving Flat Local Maxima",
+  "year": 2023,
+  "venue": "neural information processing systems",
+  "doi": "10.52202/075280-3073",
+  "url": "https://doi.org/10.52202/075280-3073",
+  "citations": 131
+ },
+ {
+  "query": "q06",
+  "title": "Training Meta-Surrogate Model for Transferable Adversarial Attack",
+  "year": 2023,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "10.1609/aaai.v37i8.26139",
+  "url": "https://doi.org/10.1609/aaai.v37i8.26139",
+  "citations": 38
+ },
+ {
+  "query": "q06",
+  "title": "Boosting the Adversarial Transferability of Surrogate Models with Dark Knowledge",
+  "year": 2023,
+  "venue": "IEEE International Conference on Tools with Artificial Intelligence (ICTAI)",
+  "doi": "10.1109/ictai59109.2023.00098",
+  "url": "https://doi.org/10.1109/ictai59109.2023.00098",
+  "citations": 23
+ },
+ {
+  "query": "q06",
+  "title": "LRS: Enhancing Adversarial Transferability through Lipschitz Regularized Surrogate",
+  "year": 2024,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "10.1609/aaai.v38i6.28430",
+  "url": "https://doi.org/10.1609/aaai.v38i6.28430",
+  "citations": 20
+ },
+ {
+  "query": "q06",
+  "title": "One Surrogate to Fool Them All: Universal, Transferable, and Targeted Adversarial Attacks with CLIP",
+  "year": 2025,
+  "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+  "doi": "10.1145/3719027.3744859",
+  "url": "https://doi.org/10.1145/3719027.3744859",
+  "citations": 18
+ },
+ {
+  "query": "q06",
+  "title": "Feature-aware transferable adversarial attacks against image classification",
+  "year": 2024,
+  "venue": "Applied Soft Computing",
+  "doi": "10.1016/j.asoc.2024.111729",
+  "url": "https://doi.org/10.1016/j.asoc.2024.111729",
+  "citations": 17
+ },
+ {
+  "query": "q06",
+  "title": "Generating Adversarial Examples with Better Transferability via Masking Unimportant Parameters of Surrogate Model",
+  "year": 2023,
+  "venue": "International Joint Conference on Neural Networks (IJCNN)",
+  "doi": "10.1109/ijcnn54540.2023.10191679",
+  "url": "https://doi.org/10.1109/ijcnn54540.2023.10191679",
+  "citations": 10
+ },
+ {
+  "query": "q06",
+  "title": "Strengthening transferability of adversarial examples by adaptive inertia and amplitude spectrum dropout",
+  "year": 2023,
+  "venue": "Neural Networks",
+  "doi": "10.1016/j.neunet.2023.06.031",
+  "url": "https://doi.org/10.1016/j.neunet.2023.06.031",
+  "citations": 9
+ },
+ {
+  "query": "q06",
+  "title": "Adversarial Pixel Restoration as a Pretext Task for Transferable Perturbations",
+  "year": 2022,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2207.08803",
+  "url": "http://arxiv.org/abs/2207.08803",
+  "citations": 9
+ },
+ {
+  "query": "q06",
+  "title": "Model Transferability from ImageNet to Lithography Hotspot Detection",
+  "year": 2021,
+  "venue": "Journal of Electronic Testing",
+  "doi": "10.1007/s10836-021-05925-5",
+  "url": "https://doi.org/10.1007/s10836-021-05925-5",
+  "citations": 9
+ },
+ {
+  "query": "q06",
+  "title": "The transferability of transfer learning model based on ImageNet for medical image classification tasks",
+  "year": 2023,
+  "venue": "Applied and Computational Engineering",
+  "doi": "10.54254/2755-2721/18/20230980",
+  "url": "https://doi.org/10.54254/2755-2721/18/20230980",
+  "citations": 6
+ },
+ {
+  "query": "q06",
+  "title": "Study of Transferability of ImageNet-Based Pretrained Model to Brain Tumor MRI Dataset",
+  "year": 2022,
+  "venue": "2022 International Conference on Machine Learning and Intelligent Systems Engineering (MLISE)",
+  "doi": "10.1109/mlise57402.2022.00025",
+  "url": "https://doi.org/10.1109/mlise57402.2022.00025",
+  "citations": 5
+ },
+ {
+  "query": "q06",
+  "title": "DCGAN based Pre-trained model for Image Reconstruction using ImageNet",
+  "year": 2021,
+  "venue": "2021 Seventh International conference on Bio Signals, Images, and Instrumentation (ICBSII)",
+  "doi": "10.1109/icbsii51839.2021.9445128",
+  "url": "https://doi.org/10.1109/icbsii51839.2021.9445128",
+  "citations": 5
+ },
+ {
+  "query": "q06",
+  "title": "Feature Smoothing for Generating Transferable Adversarial Examples",
+  "year": 2026,
+  "venue": "IEEE Transactions on Emerging Topics in Computational Intelligence",
+  "doi": "10.1109/tetci.2026.3690052",
+  "url": "https://doi.org/10.1109/tetci.2026.3690052",
+  "citations": 0
+ },
+ {
+  "query": "q06",
+  "title": "Toward Interpreting and Boosting Adversarial Transferability via Transferability Error Minimization",
+  "year": 2026,
+  "venue": "IEEE Transactions on Information Forensics and Security",
+  "doi": "10.1109/tifs.2026.3751572",
+  "url": "https://doi.org/10.1109/tifs.2026.3751572",
+  "citations": 0
+ },
+ {
+  "query": "q06",
+  "title": "Inception V3 Trained on ImageNet Competition Data",
+  "year": 2017,
+  "venue": "Wolfram Research Data Repository",
+  "doi": "10.24097/wolfram.50858.data",
+  "url": "https://doi.org/10.24097/wolfram.50858.data",
+  "citations": 0
+ },
+ {
+  "query": "q06",
+  "title": "The investigation of transferability related to the ImageNet-based transfer learning model in galaxy classification",
+  "year": 2023,
+  "venue": "Applied and Computational Engineering",
+  "doi": "10.54254/2755-2721/18/20230977",
+  "url": "https://doi.org/10.54254/2755-2721/18/20230977",
+  "citations": 0
+ },
+ {
+  "query": "q06",
+  "title": "Inception V1 Trained on ImageNet Competition Data",
+  "year": 2017,
+  "venue": "Wolfram Research Data Repository",
+  "doi": "10.24097/wolfram.91207.data",
+  "url": "https://doi.org/10.24097/wolfram.91207.data",
+  "citations": 0
+ },
+ {
+  "query": "q06",
+  "title": "Table 4: Performance comparison of FGSM and PGD adversarially trained framework (Trained on BCCC-Darknet-2025 and tested on the synthetic dataset).",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.7717/peerj-cs.3809/table-4",
+  "url": "https://doi.org/10.7717/peerj-cs.3809/table-4",
+  "citations": 0
+ },
+ {
+  "query": "q06",
+  "title": "VGG-16 Trained on ImageNet Competition Data",
+  "year": 2017,
+  "venue": "Wolfram Research Data Repository",
+  "doi": "10.24097/wolfram.23777.data",
+  "url": "https://doi.org/10.24097/wolfram.23777.data",
+  "citations": 0
+ },
+ {
+  "query": "q06",
+  "title": "SqueezeNet V1.1 Trained on ImageNet Competition Data",
+  "year": 2017,
+  "venue": "Wolfram Research Data Repository",
+  "doi": "10.24097/wolfram.75486.data",
+  "url": "https://doi.org/10.24097/wolfram.75486.data",
+  "citations": 0
+ },
+ {
+  "query": "q06",
+  "title": "Figure 3: Using transfer learning to adapt CNNs trained on ImageNet to visually recognize code snippets.",
+  "year": 2021,
+  "venue": null,
+  "doi": "10.7717/peerjcs.631/fig-3",
+  "url": "https://doi.org/10.7717/peerjcs.631/fig-3",
+  "citations": 0
+ },
+ {
+  "query": "q06",
+  "title": "Table 3: Comparison of adversarially trained framework performance on FGSM and PGD attacks (Trained on augmented CIC-Darknet and tested on BCCC-Darknet-2025).",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.7717/peerj-cs.3809/table-3",
+  "url": "https://doi.org/10.7717/peerj-cs.3809/table-3",
+  "citations": 0
+ },
+ {
+  "query": "q06",
+  "title": "The investigation of transferability utilizing the ImageNet weight-based pretrained model for medical image classification: A case study on kidney CT images",
+  "year": 2023,
+  "venue": "Applied and Computational Engineering",
+  "doi": "10.54254/2755-2721/22/20231167",
+  "url": "https://doi.org/10.54254/2755-2721/22/20231167",
+  "citations": 0
+ },
+ {
+  "query": "q07",
+  "title": "Intriguing Properties of Vision Transformers",
+  "year": 2021,
+  "venue": "Monash University Research Portal (Monash University)",
+  "doi": "10.48550/arxiv.2105.10497",
+  "url": "https://www.scopus.com/pages/publications/85132048098",
+  "citations": 924
+ },
+ {
+  "query": "q07",
+  "title": "Vision Transformers Are Robust Learners",
+  "year": 2022,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "10.1609/aaai.v36i2.20103",
+  "url": "https://doi.org/10.1609/aaai.v36i2.20103",
+  "citations": 370
+ },
+ {
+  "query": "q07",
+  "title": "Improving Vision Transformers by Revisiting High-Frequency Components",
+  "year": 2022,
+  "venue": "Lecture notes in computer science",
+  "doi": "10.1007/978-3-031-20053-3_1",
+  "url": "https://doi.org/10.1007/978-3-031-20053-3_1",
+  "citations": 184
+ },
+ {
+  "query": "q07",
+  "title": "Adversarial Robustness Comparison of Vision Transformer and MLP-Mixer to CNNs",
+  "year": 2021,
+  "venue": "British Machine Vision Conference (BMVC)",
+  "doi": "10.5244/c.35.68",
+  "url": "https://doi.org/10.5244/c.35.68",
+  "citations": 109
+ },
+ {
+  "query": "q07",
+  "title": "Reveal of Vision Transformers Robustness against Adversarial Attacks",
+  "year": 2021,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2106.03734",
+  "url": "https://arxiv.org/abs/2106.03734",
+  "citations": 77
+ },
+ {
+  "query": "q07",
+  "title": "Attacking Transformers with Feature Diversity Adversarial Perturbation",
+  "year": 2024,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "10.1609/aaai.v38i3.27947",
+  "url": "https://doi.org/10.1609/aaai.v38i3.27947",
+  "citations": 16
+ },
+ {
+  "query": "q07",
+  "title": "Improving Adversarial Transferability on Vision Transformers via Forward Propagation Refinement",
+  "year": 2025,
+  "venue": "2025 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "doi": "10.1109/cvpr52734.2025.02334",
+  "url": "https://doi.org/10.1109/cvpr52734.2025.02334",
+  "citations": 14
+ },
+ {
+  "query": "q07",
+  "title": "Enhancing Transferable Adversarial Attacks on Vision Transformers through Gradient Normalization Scaling and High-Frequency Adaptation",
+  "year": 2024,
+  "venue": "International Conference on Learning Representations",
+  "doi": null,
+  "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/e25198b6a75f74277ee3a2bd4165d9ef-Abstract-Conference.html",
+  "citations": 5
+ },
+ {
+  "query": "q07",
+  "title": "A Feature Map Adversarial Attack Against Vision Transformers",
+  "year": 2024,
+  "venue": "International Journal of Advanced Computer Science and Applications",
+  "doi": "10.14569/ijacsa.2024.0151097",
+  "url": "http://dx.doi.org/10.14569/ijacsa.2024.0151097",
+  "citations": 4
+ },
+ {
+  "query": "q07",
+  "title": "Downstream Transfer Attack: Adversarial Attacks on Downstream Models with Pre-trained Vision Transformers",
+  "year": 2024,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2408.01705",
+  "url": "http://arxiv.org/abs/2408.01705",
+  "citations": 4
+ },
+ {
+  "query": "q07",
+  "title": "Boosting Adversarial Transferability via Commonality-Oriented Gradient Optimization",
+  "year": 2026,
+  "venue": "Lecture notes in computer science",
+  "doi": "10.1007/978-981-95-5693-9_5",
+  "url": "https://doi.org/10.1007/978-981-95-5693-9_5",
+  "citations": 1
+ },
+ {
+  "query": "q07",
+  "title": "Internal-External Gradient Refinement for Transferable Adversarial Attacks on Vision Transformers",
+  "year": 2026,
+  "venue": "Lecture notes in computer science",
+  "doi": "10.1007/978-981-92-7201-3_31",
+  "url": "https://doi.org/10.1007/978-981-92-7201-3_31",
+  "citations": 0
+ },
+ {
+  "query": "q07",
+  "title": "A Mechanistic Analysis of Adversarial Fine-tuning of Vision Transformers",
+  "year": 2026,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2606.07593",
+  "url": "https://arxiv.org/abs/2606.07593",
+  "citations": 0
+ },
+ {
+  "query": "q07",
+  "title": "Review for \"Physically-Induced Atmospheric Adversarial Perturbations: Enhancing Transferability and Robustness in Remote Sensing Image Classification\"",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.1109/tgrs.2026.3744104/v2/review1",
+  "url": "https://doi.org/10.1109/tgrs.2026.3744104/v2/review1",
+  "citations": 0
+ },
+ {
+  "query": "q07",
+  "title": "Enhancing Visual Adversarial Transferability Via Affine Transformation of Intermediate-Level Perturbations",
+  "year": 2024,
+  "venue": null,
+  "doi": "10.2139/ssrn.4954123",
+  "url": "https://doi.org/10.2139/ssrn.4954123",
+  "citations": 0
+ },
+ {
+  "query": "q07",
+  "title": "Decision letter for \"Physically-Induced Atmospheric Adversarial Perturbations: Enhancing Transferability and Robustness in Remote Sensing Image Classification\"",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.1109/tgrs.2026.3744104/v1/decision1",
+  "url": "https://doi.org/10.1109/tgrs.2026.3744104/v1/decision1",
+  "citations": 0
+ },
+ {
+  "query": "q07",
+  "title": "Boosting Adversarial Transferability by Exploiting Semantic Information in Low-Frequency Components",
+  "year": 2026,
+  "venue": "2026 2nd International Conference on Image, Signal Processing and Machine Learning (ISPML)",
+  "doi": "10.1109/ispml71546.2026.11782563",
+  "url": "https://doi.org/10.1109/ispml71546.2026.11782563",
+  "citations": 0
+ },
+ {
+  "query": "q08",
+  "title": "Vision Transformers Need Registers",
+  "year": 2024,
+  "venue": "International Conference on Learning Representations",
+  "doi": "10.48550/arxiv.2309.16588",
+  "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/0b408293619f725fd30162af057e531a-Abstract-Conference.html",
+  "citations": 1435
+ },
+ {
+  "query": "q08",
+  "title": "Scaling Vision Transformers to 22 Billion Parameters",
+  "year": 2023,
+  "venue": "International Conference on Machine Learning",
+  "doi": "10.48550/arxiv.2302.05442",
+  "url": "https://proceedings.mlr.press/v202/dehghani23a.html",
+  "citations": 1090
+ },
+ {
+  "query": "q08",
+  "title": "Understanding The Robustness in Vision Transformers",
+  "year": 2022,
+  "venue": "International Conference on Machine Learning",
+  "doi": "10.48550/arxiv.2204.12451",
+  "url": "https://proceedings.mlr.press/v162/zhou22m.html",
+  "citations": 265
+ },
+ {
+  "query": "q08",
+  "title": "Efficient pneumonia detection using Vision Transformers on chest X-rays",
+  "year": 2024,
+  "venue": "Scientific Reports",
+  "doi": "10.1038/s41598-024-52703-2",
+  "url": "https://doi.org/10.1038/s41598-024-52703-2",
+  "citations": 225
+ },
+ {
+  "query": "q08",
+  "title": "Robust Principles: Architectural Design Principles for Adversarially Robust CNNs",
+  "year": 2023,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2308.16258",
+  "url": "http://arxiv.org/abs/2308.16258",
+  "citations": 90
+ },
+ {
+  "query": "q08",
+  "title": "LeGrad: An Explainability Method for Vision Transformers via Feature Formation Sensitivity",
+  "year": 2025,
+  "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+  "doi": "10.1109/iccv51701.2025.01891",
+  "url": "https://doi.org/10.1109/iccv51701.2025.01891",
+  "citations": 76
+ },
+ {
+  "query": "q08",
+  "title": "Peripheral Vision Transformer",
+  "year": 2022,
+  "venue": "neural information processing systems",
+  "doi": "10.52202/068431-2326",
+  "url": "https://doi.org/10.52202/068431-2326",
+  "citations": 57
+ },
+ {
+  "query": "q08",
+  "title": "Vision Transformers Versus Convolutional Neural Networks: Comparing Robustness by Exploiting Varying Local Features",
+  "year": 2025,
+  "venue": "IEEE Access",
+  "doi": "10.1109/access.2025.3559794",
+  "url": "https://doi.org/10.1109/access.2025.3559794",
+  "citations": 8
+ },
+ {
+  "query": "q08",
+  "title": "SAFER: Sharpness Aware Layer-Selective Finetuning for Enhanced Robustness in Vision Transformers",
+  "year": 2025,
+  "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+  "doi": "10.1109/iccv51701.2025.00381",
+  "url": "https://doi.org/10.1109/iccv51701.2025.00381",
+  "citations": 7
+ },
+ {
+  "query": "q08",
+  "title": "Comparative Study of CNN and Vision Transformers on Indonesian Tradisional Cakes Classification",
+  "year": 2025,
+  "venue": "International Journal of Advances in Artificial Intelligence and Machine Learning",
+  "doi": "10.58723/ijaaiml.v2i2.405",
+  "url": "https://doi.org/10.58723/ijaaiml.v2i2.405",
+  "citations": 5
+ },
+ {
+  "query": "q08",
+  "title": "Benchmarking Vision Transformers and CNNs for Thermal Photovoltaic Fault Detection with Explainable AI Validation",
+  "year": 2025,
+  "venue": null,
+  "doi": "10.2139/ssrn.5430928",
+  "url": "https://doi.org/10.2139/ssrn.5430928",
+  "citations": 4
+ },
+ {
+  "query": "q08",
+  "title": "Muon in Vision Transformers: Optimizer-Recipe Interactions and Gradient Spectra",
+  "year": 2026,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2605.24770",
+  "url": "https://arxiv.org/abs/2605.24770",
+  "citations": 3
+ },
+ {
+  "query": "q08",
+  "title": "Distilling Efficient Vision Transformers from Cnns for Semantic Segmentation",
+  "year": 2024,
+  "venue": null,
+  "doi": "10.2139/ssrn.4782766",
+  "url": "https://doi.org/10.2139/ssrn.4782766",
+  "citations": 3
+ },
+ {
+  "query": "q08",
+  "title": "Does Explainability Transfer? A Controlled Benchmark of Attribution Methods on Vision Transformers and CNNs",
+  "year": 2026,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2608.02396",
+  "url": "https://arxiv.org/abs/2608.02396",
+  "citations": 2
+ },
+ {
+  "query": "q08",
+  "title": "Adversarial threats to vision transformers: evaluating robustness beyond CNNs",
+  "year": 2026,
+  "venue": "Neural Computing and Applications",
+  "doi": "10.1007/s00521-025-11734-0",
+  "url": "https://doi.org/10.1007/s00521-025-11734-0",
+  "citations": 2
+ },
+ {
+  "query": "q08",
+  "title": "Improving Robustness of Vision Transformers via Data-Augmented Virtual Adversarial Training",
+  "year": 2022,
+  "venue": "2022 IEEE International Conference on Big Data (Big Data)",
+  "doi": "10.1109/bigdata55660.2022.10020473",
+  "url": "https://doi.org/10.1109/bigdata55660.2022.10020473",
+  "citations": 2
+ },
+ {
+  "query": "q08",
+  "title": "Integrating CNNs and Vision Transformers for Enhanced Pneumonia Detection in Radiographic Images",
+  "year": 2026,
+  "venue": "Computing, Communication and Intelligence",
+  "doi": "10.1201/9781003768654-52",
+  "url": "https://doi.org/10.1201/9781003768654-52",
+  "citations": 1
+ },
+ {
+  "query": "q08",
+  "title": "Benchmarking CNNs, Vision Transformers, and Foundation Models for Explainable Brain Tumor MRI Classification: Calibration, Decision Analysis, and External Validation",
+  "year": 2026,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2611.11793",
+  "url": "https://arxiv.org/abs/2611.11793",
+  "citations": 0
+ },
+ {
+  "query": "q08",
+  "title": "A Hybrid CNN-Vision Transformer Framework for Multi-Class Plant Disease Identification from Leaf Images",
+  "year": 2026,
+  "venue": "Journal of Machine Learning Innovations and Artificial Intelligence Horizons",
+  "doi": "10.70903/jmliaih.2026.1209",
+  "url": "https://doi.org/10.70903/jmliaih.2026.1209",
+  "citations": 0
+ },
+ {
+  "query": "q08",
+  "title": "Geometry, Not Statistics: SaluNet for Normalization-Free CNNs and Transformers",
+  "year": 2026,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2606.02927",
+  "url": "https://arxiv.org/abs/2606.02927",
+  "citations": 0
+ },
+ {
+  "query": "q08",
+  "title": "Feature Evolution and Migration during Vision Transformer Training",
+  "year": 2026,
+  "venue": "ACM International Conference on Information and Knowledge Management (CIKM)",
+  "doi": "10.1145/3799682.3841045",
+  "url": "https://doi.org/10.1145/3799682.3841045",
+  "citations": 0
+ },
+ {
+  "query": "q08",
+  "title": "Why Do Vision Transformers Have Better Adversarial Robustness than Cnns?",
+  "year": 2023,
+  "venue": null,
+  "doi": "10.2139/ssrn.4396485",
+  "url": "https://doi.org/10.2139/ssrn.4396485",
+  "citations": 0
+ },
+ {
+  "query": "q08",
+  "title": "End-to-End Agentic AI Framework for Cross-dataset Medical Image Classification using CNNs, Vision Transformers, Explainable AI, Robustness Analysis, and LLM-driven Clinical Reporting",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.2139/ssrn.7521938",
+  "url": "https://doi.org/10.2139/ssrn.7521938",
+  "citations": 0
+ },
+ {
+  "query": "q08",
+  "title": "Robustness, vulnerability, and deployment readiness of CNNs, vision transformers, and vision–language models for plant disease diagnosis",
+  "year": 2026,
+  "venue": "Smart Agricultural Technology",
+  "doi": "10.1016/j.atech.2026.102434",
+  "url": "https://doi.org/10.1016/j.atech.2026.102434",
+  "citations": 0
+ },
+ {
+  "query": "q08",
+  "title": "From Ground to Air Noise Robustness in Vision Transformers and CNNs for Event-Based Vehicle Classification with Potential UAV Applications.",
+  "year": 2025,
+  "venue": "AIAA AVIATION FORUM AND ASCEND 2025",
+  "doi": "10.2514/6.2025-3261",
+  "url": "https://doi.org/10.2514/6.2025-3261",
+  "citations": 0
+ },
+ {
+  "query": "q08",
+  "title": "Explainable Flood Mapping from Sentinel-1 Imagery using CNNs and Vision Transformers",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.5194/ems2026-297",
+  "url": "https://doi.org/10.5194/ems2026-297",
+  "citations": 0
+ },
+ {
+  "query": "q08",
+  "title": "Enhanced Pneumonia Detection: A Hybrid Deep Learning Model Combining Vision Transformers and CNNs",
+  "year": 2024,
+  "venue": "Nanotechnology Perceptions",
+  "doi": "10.62441/nano-ntp.v20is11.18",
+  "url": "https://doi.org/10.62441/nano-ntp.v20is11.18",
+  "citations": 0
+ },
+ {
+  "query": "q08",
+  "title": "Artificial Intelligence in Road Health Monitoring: Combining Vision Transformers and Cnns for Effective Maintenance Strategies",
+  "year": 2025,
+  "venue": null,
+  "doi": "10.2139/ssrn.5249460",
+  "url": "https://doi.org/10.2139/ssrn.5249460",
+  "citations": 0
+ },
+ {
+  "query": "q09",
+  "title": "Square Attack: A Query-Efficient Black-Box Adversarial Attack via Random Search",
+  "year": 2020,
+  "venue": "Lecture notes in computer science",
+  "doi": "10.1007/978-3-030-58592-1_29",
+  "url": "https://doi.org/10.1007/978-3-030-58592-1_29",
+  "citations": 1522
+ },
+ {
+  "query": "q09",
+  "title": "Why Do Adversarial Attacks Transfer? Explaining Transferability of Evasion and Poisoning Attacks",
+  "year": 2018,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.1809.02861",
+  "url": "http://arxiv.org/abs/1809.02861",
+  "citations": 471
+ },
+ {
+  "query": "q09",
+  "title": "Gradient-based Adversarial Attacks against Text Transformers",
+  "year": 2021,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2104.13733",
+  "url": "http://arxiv.org/abs/2104.13733",
+  "citations": 157
+ },
+ {
+  "query": "q09",
+  "title": "Certified Robustness to Text Adversarial Attacks by Randomized [MASK]",
+  "year": 2023,
+  "venue": "Computational Linguistics",
+  "doi": "10.1162/coli_a_00476",
+  "url": "https://doi.org/10.1162/coli_a_00476",
+  "citations": 127
+ },
+ {
+  "query": "q09",
+  "title": "Attacking Binarized Neural Networks",
+  "year": 2017,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.1711.00449",
+  "url": "http://arxiv.org/abs/1711.00449",
+  "citations": 108
+ },
+ {
+  "query": "q09",
+  "title": "SAND-mask: An Enhanced Gradient Masking Strategy for the Discovery of Invariances in Domain Generalization",
+  "year": 2021,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2106.02266",
+  "url": "http://arxiv.org/abs/2106.02266",
+  "citations": 81
+ },
+ {
+  "query": "q09",
+  "title": "Gradient Masking of Label Smoothing in Adversarial Robustness",
+  "year": 2020,
+  "venue": "IEEE Access",
+  "doi": "10.1109/access.2020.3048120",
+  "url": "https://doi.org/10.1109/access.2020.3048120",
+  "citations": 39
+ },
+ {
+  "query": "q09",
+  "title": "LTD: Low Temperature Distillation for Gradient Masking-free Adversarial Training",
+  "year": 2026,
+  "venue": "ACM Transactions on Cyber-Physical Systems",
+  "doi": "10.1145/3778246",
+  "url": "https://doi.org/10.1145/3778246",
+  "citations": 19
+ },
+ {
+  "query": "q09",
+  "title": "Robustness and Transferability of Universal Attacks on Compressed Models",
+  "year": 2020,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2012.06024",
+  "url": "http://arxiv.org/abs/2012.06024",
+  "citations": 14
+ },
+ {
+  "query": "q09",
+  "title": "A Gift from Label Smoothing: Robust Training with Adaptive Label Smoothing via Auxiliary Classifier under Label Noise",
+  "year": 2023,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "10.1609/aaai.v37i7.26004",
+  "url": "https://doi.org/10.1609/aaai.v37i7.26004",
+  "citations": 11
+ },
+ {
+  "query": "q09",
+  "title": "Label-Only Model Inversion Attacks via Knowledge Transfer",
+  "year": 2023,
+  "venue": "Advances in Neural Information Processing Systems 36",
+  "doi": "10.52202/075280-3015",
+  "url": "https://doi.org/10.52202/075280-3015",
+  "citations": 10
+ },
+ {
+  "query": "q09",
+  "title": "Self-distillation with beta label smoothing-based cross-subject transfer learning for P300 classification",
+  "year": 2025,
+  "venue": "Pattern Recognition",
+  "doi": "10.1016/j.patcog.2024.111114",
+  "url": "https://doi.org/10.1016/j.patcog.2024.111114",
+  "citations": 10
+ },
+ {
+  "query": "q09",
+  "title": "MUTEN: Mutant-Based Ensembles for Boosting Gradient-Based Adversarial Attack",
+  "year": 2023,
+  "venue": "IEEE/ACM International Conference on Automated Software Engineering (ASE)",
+  "doi": "10.1109/ase56229.2023.00042",
+  "url": "https://doi.org/10.1109/ase56229.2023.00042",
+  "citations": 6
+ },
+ {
+  "query": "q09",
+  "title": "GRM: Utility-Aware Jailbreak Attacks on Audio LLMs via Gradient-Ratio Masking",
+  "year": 2026,
+  "venue": "ACM International Conference on Multimedia (ACM MM)",
+  "doi": "10.1145/3767308.3835479",
+  "url": "https://doi.org/10.1145/3767308.3835479",
+  "citations": 2
+ },
+ {
+  "query": "q09",
+  "title": "Comprehensive Comparisons of Gradient-Based Multi-Label Adversarial Attacks",
+  "year": 2023,
+  "venue": null,
+  "doi": "10.2139/ssrn.4355121",
+  "url": "https://doi.org/10.2139/ssrn.4355121",
+  "citations": 2
+ },
+ {
+  "query": "q09",
+  "title": "Knowledge Distillation ≈ Label Smoothing: Fact or Fallacy? Label Smoothing: Fact or Fallacy?",
+  "year": 2023,
+  "venue": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+  "doi": "10.18653/v1/2023.emnlp-main.271",
+  "url": "https://doi.org/10.18653/v1/2023.emnlp-main.271",
+  "citations": 2
+ },
+ {
+  "query": "q09",
+  "title": "Union label smoothing adversarial training: Recognize small perturbation attacks and reject larger perturbation attacks balanced",
+  "year": 2023,
+  "venue": "Future Generation Computer Systems",
+  "doi": "10.1016/j.future.2023.06.026",
+  "url": "https://doi.org/10.1016/j.future.2023.06.026",
+  "citations": 1
+ },
+ {
+  "query": "q09",
+  "title": "Mask-Guided Hybrid Triggers for Robust Clean-Label Backdoor Attacks",
+  "year": 2026,
+  "venue": "International Joint Conference on Artificial Intelligence",
+  "doi": "10.24963/ijcai.2026/80",
+  "url": "https://doi.org/10.24963/ijcai.2026/80",
+  "citations": 0
+ },
+ {
+  "query": "q09",
+  "title": "Aegis: Generative Gradient Masking for Privacy-Preserving Medical Federated Learning",
+  "year": 2026,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2609.38339",
+  "url": "https://arxiv.org/abs/2609.38339",
+  "citations": 0
+ },
+ {
+  "query": "q09",
+  "title": "A Systematic Evaluation of Data Poisoning Severity Under Label Flipping and Gradient Manipulation Based Attacks",
+  "year": 2026,
+  "venue": "SoutheastCon 2026",
+  "doi": "10.1109/southeastcon63549.2026.11476200",
+  "url": "https://doi.org/10.1109/southeastcon63549.2026.11476200",
+  "citations": 0
+ },
+ {
+  "query": "q09",
+  "title": "Label smoothing decoupling and gradient suppression for person re-identification",
+  "year": 2024,
+  "venue": "International Conference on Image, Signal Processing, and Pattern Recognition (ISPP 2024)",
+  "doi": "10.1117/12.3033582",
+  "url": "https://doi.org/10.1117/12.3033582",
+  "citations": 0
+ },
+ {
+  "query": "q09",
+  "title": "Supplemental Information 1: Code of discriminative-aware label smoothing.",
+  "year": 2024,
+  "venue": null,
+  "doi": "10.7717/peerj-cs.2005/supp-1",
+  "url": "https://doi.org/10.7717/peerj-cs.2005/supp-1",
+  "citations": 0
+ },
+ {
+  "query": "q09",
+  "title": "Label-Guided Masking and Imputation Network for Incomplete Multi-View Multi-Label Classification_supp1-3707408.pdf",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.1109/tcsvt.2026.3707408/mm1",
+  "url": "https://doi.org/10.1109/tcsvt.2026.3707408/mm1",
+  "citations": 0
+ },
+ {
+  "query": "q09",
+  "title": "Theory for Gradient Smoothing Methods",
+  "year": 2024,
+  "venue": "Frontier Research in Computation and Mechanics of Materials and Biology",
+  "doi": "10.1142/9789811280016_0002",
+  "url": "https://doi.org/10.1142/9789811280016_0002",
+  "citations": 0
+ },
+ {
+  "query": "q09",
+  "title": "Characterization of Masking Schemes Against Side-Channel Attacks in the Presence of Glitches",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.70675/6dddcaa3za5d1z49b0zb410z15780f80f236",
+  "url": "https://doi.org/10.70675/6dddcaa3za5d1z49b0zb410z15780f80f236",
+  "citations": 0
+ },
+ {
+  "query": "q10",
+  "title": "The Space of Transferable Adversarial Examples",
+  "year": 2017,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.1704.03453",
+  "url": "http://arxiv.org/abs/1704.03453",
+  "citations": 663
+ },
+ {
+  "query": "q10",
+  "title": "Do Adversarially Robust ImageNet Models Transfer Better?",
+  "year": 2020,
+  "venue": "neural information processing systems",
+  "doi": "10.48550/arxiv.2007.08489",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/24357dd085d2c4b1a88a7e0692e60294-Abstract.html",
+  "citations": 526
+ },
+ {
+  "query": "q10",
+  "title": "AutoDAN: Interpretable Gradient-Based Adversarial Attacks on Large Language Models",
+  "year": 2023,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2310.15140",
+  "url": "http://arxiv.org/abs/2310.15140",
+  "citations": 391
+ },
+ {
+  "query": "q10",
+  "title": "Stochastic Variance Reduced Ensemble Adversarial Attack for Boosting the Adversarial Transferability",
+  "year": 2022,
+  "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+  "doi": "10.1109/cvpr52688.2022.01456",
+  "url": "https://doi.org/10.1109/cvpr52688.2022.01456",
+  "citations": 232
+ },
+ {
+  "query": "q10",
+  "title": "Rethinking Model Ensemble in Transfer-based Adversarial Attacks",
+  "year": 2024,
+  "venue": "International Conference on Learning Representations",
+  "doi": "10.48550/arxiv.2303.09105",
+  "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/53fe824f289060ce705ed7c01dae59d2-Abstract-Conference.html",
+  "citations": 143
+ },
+ {
+  "query": "q10",
+  "title": "Meta Gradient Adversarial Attack",
+  "year": 2021,
+  "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+  "doi": "10.1109/iccv48922.2021.00765",
+  "url": "https://doi.org/10.1109/iccv48922.2021.00765",
+  "citations": 130
+ },
+ {
+  "query": "q10",
+  "title": "Boosting Adversarial Transferability via Gradient Relevance Attack",
+  "year": 2023,
+  "venue": "2023 IEEE/CVF International Conference on Computer Vision (ICCV)",
+  "doi": "10.1109/iccv51070.2023.00437",
+  "url": "https://doi.org/10.1109/iccv51070.2023.00437",
+  "citations": 78
+ },
+ {
+  "query": "q10",
+  "title": "Why Does Little Robustness Help? A Further Step Towards Understanding Adversarial Transferability",
+  "year": 2024,
+  "venue": "IEEE Symposium on Security and Privacy (S&P)",
+  "doi": "10.1109/sp54263.2024.00010",
+  "url": "https://doi.org/10.1109/sp54263.2024.00010",
+  "citations": 58
+ },
+ {
+  "query": "q10",
+  "title": "GE-AdvGAN: Improving the transferability of adversarial samples by gradient editing-based adversarial generative model",
+  "year": 2024,
+  "venue": "Proceedings of the 2024 SIAM International Conference on Data Mining (SDM)",
+  "doi": "10.1137/1.9781611978032.81",
+  "url": "https://doi.org/10.1137/1.9781611978032.81",
+  "citations": 25
+ },
+ {
+  "query": "q10",
+  "title": "Improving Adversarial Transferability with Gradient Refining",
+  "year": 2021,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2105.04834",
+  "url": "http://arxiv.org/abs/2105.04834",
+  "citations": 13
+ },
+ {
+  "query": "q10",
+  "title": "Spatial-frequency gradient fusion based model augmentation for high transferability adversarial attack",
+  "year": 2024,
+  "venue": "Knowledge-Based Systems",
+  "doi": "10.1016/j.knosys.2024.112241",
+  "url": "https://doi.org/10.1016/j.knosys.2024.112241",
+  "citations": 9
+ },
+ {
+  "query": "q10",
+  "title": "Estimating adversarial transferability from feature-importance similarity in explainable intrusion detection systems",
+  "year": 2026,
+  "venue": "International Journal of Information Security",
+  "doi": "10.1007/s10207-026-01333-y",
+  "url": "https://doi.org/10.1007/s10207-026-01333-y",
+  "citations": 1
+ },
+ {
+  "query": "q10",
+  "title": "Similarity-guided Model-selection of Adversarial attack Methods Based on Transferability",
+  "year": 2025,
+  "venue": "2025 4th International Symposium on Computer Applications and Information Technology (ISCAIT)",
+  "doi": "10.1109/iscait64916.2025.11010493",
+  "url": "https://doi.org/10.1109/iscait64916.2025.11010493",
+  "citations": 0
+ },
+ {
+  "query": "q10",
+  "title": "HOGAA: Hybrid Origin-Guided Gradient-Based Adversarial Attack for Transferability and Perceptual Stability",
+  "year": 2026,
+  "venue": "IEEE Access",
+  "doi": "10.1109/access.2026.3756288",
+  "url": "https://doi.org/10.1109/access.2026.3756288",
+  "citations": 0
+ },
+ {
+  "query": "q11",
+  "title": "CutMix: Regularization Strategy to Train Strong Classifiers With Localizable Features",
+  "year": 2019,
+  "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+  "doi": "10.1109/iccv.2019.00612",
+  "url": "https://doi.org/10.1109/iccv.2019.00612",
+  "citations": 7974
+ },
+ {
+  "query": "q11",
+  "title": "Structure Invariant Transformation for better Adversarial Transferability",
+  "year": 2023,
+  "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+  "doi": "10.1109/iccv51070.2023.00425",
+  "url": "https://doi.org/10.1109/iccv51070.2023.00425",
+  "citations": 196
+ },
+ {
+  "query": "q11",
+  "title": "Strong Data Augmentation Sanitizes Poisoning and Backdoor Attacks Without an Accuracy Tradeoff",
+  "year": 2021,
+  "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+  "doi": "10.1109/icassp39728.2021.9414862",
+  "url": "https://doi.org/10.1109/icassp39728.2021.9414862",
+  "citations": 163
+ },
+ {
+  "query": "q11",
+  "title": "RAIN: RegulArization on Input and Network for Black-Box Domain Adaptation",
+  "year": 2023,
+  "venue": "International Joint Conference on Artificial Intelligence",
+  "doi": "10.24963/ijcai.2023/458",
+  "url": "https://doi.org/10.24963/ijcai.2023/458",
+  "citations": 85
+ },
+ {
+  "query": "q11",
+  "title": "SA-Attack: Improving Adversarial Transferability of Vision-Language Pre-training Models via Self-Augmentation",
+  "year": 2023,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2312.04913",
+  "url": "http://arxiv.org/abs/2312.04913",
+  "citations": 60
+ },
+ {
+  "query": "q11",
+  "title": "Towards Good Practices in Evaluating Transfer Adversarial Attacks",
+  "year": 2022,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2211.09565",
+  "url": "http://arxiv.org/abs/2211.09565",
+  "citations": 22
+ },
+ {
+  "query": "q11",
+  "title": "Admix: Enhancing the Transferability of Adversarial Attacks",
+  "year": 2021,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2102.00436",
+  "url": "http://arxiv.org/abs/2102.00436",
+  "citations": 18
+ },
+ {
+  "query": "q11",
+  "title": "Towards Evaluating Transfer-based Attacks Systematically, Practically, and Fairly",
+  "year": 2023,
+  "venue": "neural information processing systems",
+  "doi": "10.52202/075280-1807",
+  "url": "https://doi.org/10.52202/075280-1807",
+  "citations": 12
+ },
+ {
+  "query": "q11",
+  "title": "Similarity of Neural Architectures Using Adversarial Attack Transferability",
+  "year": 2024,
+  "venue": "Lecture notes in computer science",
+  "doi": "10.1007/978-3-031-73113-6_7",
+  "url": "https://doi.org/10.1007/978-3-031-73113-6_7",
+  "citations": 9
+ },
+ {
+  "query": "q11",
+  "title": "Exploring Public Data Vulnerabilities in Semi-Supervised Learning Models through Gray-box Adversarial Attack",
+  "year": 2024,
+  "venue": "Electronics",
+  "doi": "10.3390/electronics13050940",
+  "url": "https://doi.org/10.3390/electronics13050940",
+  "citations": 6
+ },
+ {
+  "query": "q11",
+  "title": "BridgePure: Limited Protection Leakage Can Break Black-Box Data Protection",
+  "year": 2025,
+  "venue": "neural information processing systems",
+  "doi": "10.52202/085713-0950",
+  "url": "https://doi.org/10.52202/085713-0950",
+  "citations": 4
+ },
+ {
+  "query": "q11",
+  "title": "Query-Efficient Target-Agnostic Black-Box Attack",
+  "year": 2022,
+  "venue": "2022 IEEE International Conference on Data Mining (ICDM)",
+  "doi": "10.1109/icdm54844.2022.00047",
+  "url": "https://doi.org/10.1109/icdm54844.2022.00047",
+  "citations": 3
+ },
+ {
+  "query": "q11",
+  "title": "RobustBlack: Challenging Black-Box Adversarial Attacks on State-of-the-Art Defenses",
+  "year": 2026,
+  "venue": "IEEE Conference on Secure and Trustworthy Machine Learning (SaTML)",
+  "doi": "10.1109/satml68715.2026.00046",
+  "url": "https://doi.org/10.1109/satml68715.2026.00046",
+  "citations": 2
+ },
+ {
+  "query": "q11",
+  "title": "Region-Level Black-Box Defense Against Stealthy Embedding-Space Backdoors in CLIP",
+  "year": 2026,
+  "venue": "Lecture notes in computer science",
+  "doi": "10.1007/978-981-92-1947-6_20",
+  "url": "https://doi.org/10.1007/978-981-92-1947-6_20",
+  "citations": 1
+ },
+ {
+  "query": "q11",
+  "title": "Target Attack GAN: Black Box Target Attack in Specific Emitter Identification",
+  "year": 2024,
+  "venue": "2024 11th International Conference on Wireless Communication and Sensor Networks (icWCSN)",
+  "doi": "10.1145/3657529.3657542",
+  "url": "https://doi.org/10.1145/3657529.3657542",
+  "citations": 1
+ },
+ {
+  "query": "q11",
+  "title": "Adversarial Knowledge Transfer for Black-Box Model Inversion Attack",
+  "year": 2025,
+  "venue": "ICASSP 2025 - 2025 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+  "doi": "10.1109/icassp49660.2025.10889882",
+  "url": "https://doi.org/10.1109/icassp49660.2025.10889882",
+  "citations": 1
+ },
+ {
+  "query": "q11",
+  "title": "Black Box Attack on Speech Commands Classification Model",
+  "year": 2021,
+  "venue": "2021 IEEE International Midwest Symposium on Circuits and Systems (MWSCAS)",
+  "doi": "10.1109/mwscas47672.2021.9531787",
+  "url": "https://doi.org/10.1109/mwscas47672.2021.9531787",
+  "citations": 1
+ },
+ {
+  "query": "q11",
+  "title": "Introduction:: Transfer thinking in translation studies: Playing with the black box of cultural transfer",
+  "year": 2020,
+  "venue": "Transfer Thinking in Translation Studies",
+  "doi": "10.2307/jj.39445239.3",
+  "url": "https://doi.org/10.2307/jj.39445239.3",
+  "citations": 1
+ },
+ {
+  "query": "q11",
+  "title": "RaPA: Enhancing Transferable Targeted Attacks via Random Parameter Pruning",
+  "year": 2025,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.2504.18594",
+  "url": "http://arxiv.org/abs/2504.18594",
+  "citations": 0
+ },
+ {
+  "query": "q11",
+  "title": "Figure 1: Derivative-free black-box attack framework.",
+  "year": 2021,
+  "venue": null,
+  "doi": "10.7717/peerj-cs.693/fig-1",
+  "url": "https://doi.org/10.7717/peerj-cs.693/fig-1",
+  "citations": 0
+ },
+ {
+  "query": "q11",
+  "title": "Towards Transferable Black-Box Attack via Minimizing Maximum Model Discrepancy_supp1-3735944.pdf",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.1109/tpami.2026.3735944/mm1",
+  "url": "https://doi.org/10.1109/tpami.2026.3735944/mm1",
+  "citations": 0
+ },
+ {
+  "query": "q11",
+  "title": "PPOM-Attack: A Substitute Model-free Perturbation Prediction and Optimization Method for Black-box Adversarial Attack against Face Recognition_supp1-3666853.pdf",
+  "year": 2026,
+  "venue": null,
+  "doi": "10.1109/tifs.2026.3666853/mm1",
+  "url": "https://doi.org/10.1109/tifs.2026.3666853/mm1",
+  "citations": 0
+ },
+ {
+  "query": "q11",
+  "title": "Table 6: Comparison of traditional impersonation attack success rates under white-box and black-box settings.",
+  "year": 2025,
+  "venue": null,
+  "doi": "10.7717/peerjcs.2904/table-6",
+  "url": "https://doi.org/10.7717/peerjcs.2904/table-6",
+  "citations": 0
+ },
+ {
+  "query": "q11",
+  "title": "Table 7: Comparison of dual-identity impersonation attack success rates under white-box and black-box settings.",
+  "year": 2025,
+  "venue": null,
+  "doi": "10.7717/peerjcs.2904/table-7",
+  "url": "https://doi.org/10.7717/peerjcs.2904/table-7",
+  "citations": 0
+ },
+ {
+  "query": "q11",
+  "title": "ZQBA: Zero Query Black-Box Adversarial Attack",
+  "year": 2026,
+  "venue": "Proceedings of the 18th International Conference on Agents and Artificial Intelligence",
+  "doi": "10.5220/0014237300004052",
+  "url": "https://doi.org/10.5220/0014237300004052",
+  "citations": 0
+ },
+ {
+  "query": "q11",
+  "title": "Mushroom Species Image Classification Using EfficientNetB4 with MixUp and CutMix Augmentation",
+  "year": 2026,
+  "venue": "Devotion : Journal of Research and Community Service",
+  "doi": "10.59188/devotion.v7i10.25789",
+  "url": "https://doi.org/10.59188/devotion.v7i10.25789",
+  "citations": 0
+ },
+ {
+  "query": "q11",
+  "title": "Apple Leaf Disease Recognition via MobileNet and Data Augmentation: MixUp and CutMix",
+  "year": 2025,
+  "venue": "2025 IEEE 7th International Conference on Sustainable Technologies For Industry 5.0 (STI)",
+  "doi": "10.1109/sti69347.2025.11367601",
+  "url": "https://doi.org/10.1109/sti69347.2025.11367601",
+  "citations": 0
+ },
+ {
+  "query": "q11",
+  "title": "Sequential Architecture-Agnostic Black-Box Attack Design and Analysis",
+  "year": 2023,
+  "venue": null,
+  "doi": "10.2139/ssrn.4339656",
+  "url": "https://doi.org/10.2139/ssrn.4339656",
+  "citations": 0
+ },
+ {
+  "query": "q12",
+  "title": "Boosting Adversarial Attacks with Momentum",
+  "year": 2018,
+  "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+  "doi": "10.1109/cvpr.2018.00957",
+  "url": "https://doi.org/10.1109/cvpr.2018.00957",
+  "citations": 4325
+ },
+ {
+  "query": "q12",
+  "title": "A Survey on Transferability of Adversarial Examples across Deep Neural Networks",
+  "year": 2024,
+  "venue": "Oxford University Research Archive (ORA) (University of Oxford)",
+  "doi": "10.48550/arxiv.2310.17626",
+  "url": "https://ora.ox.ac.uk/objects/uuid:44baf078-e03e-4c2f-8c2e-cf54541a8d9d/files/rsj139378n",
+  "citations": 97
+ },
+ {
+  "query": "q12",
+  "title": "Learning to Transform Dynamically for Better Adversarial Transferability",
+  "year": 2024,
+  "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+  "doi": "10.1109/cvpr52733.2024.02291",
+  "url": "https://doi.org/10.1109/cvpr52733.2024.02291",
+  "citations": 61
+ },
+ {
+  "query": "q12",
+  "title": "Demystifying the Transferability of Adversarial Attacks in Computer Networks",
+  "year": 2022,
+  "venue": "IEEE Transactions on Network and Service Management",
+  "doi": "10.1109/tnsm.2022.3164354",
+  "url": "https://doi.org/10.1109/tnsm.2022.3164354",
+  "citations": 55
+ },
+ {
+  "query": "q12",
+  "title": "Attacking deep networks with surrogate-based adversarial black-box methods is easy",
+  "year": 2022,
+  "venue": "International Conference on Learning Representations",
+  "doi": "10.48550/arxiv.2203.08725",
+  "url": "https://openreview.net/forum?id=Zf4ZdI4OQPV",
+  "citations": 43
+ },
+ {
+  "query": "q12",
+  "title": "Black-box adversarial transferability: An empirical study in cybersecurity perspective",
+  "year": 2024,
+  "venue": "Computers & Security",
+  "doi": "10.1016/j.cose.2024.103853",
+  "url": "https://doi.org/10.1016/j.cose.2024.103853",
+  "citations": 38
+ },
+ {
+  "query": "q12",
+  "title": "Enhancing Adversarial Transferability with Adversarial Weight Tuning",
+  "year": 2025,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "10.1609/aaai.v39i2.32203",
+  "url": "https://doi.org/10.1609/aaai.v39i2.32203",
+  "citations": 25
+ },
+ {
+  "query": "q12",
+  "title": "SegTrans: Transferable Adversarial Examples for Segmentation Models",
+  "year": 2026,
+  "venue": "IEEE Transactions on Multimedia",
+  "doi": "10.1109/tmm.2026.3668652",
+  "url": "https://doi.org/10.1109/tmm.2026.3668652",
+  "citations": 24
+ },
+ {
+  "query": "q12",
+  "title": "Transferability Bound Theory: Exploring Relationship between Adversarial Transferability and Flatness",
+  "year": 2024,
+  "venue": "neural information processing systems",
+  "doi": "10.52202/079017-1325",
+  "url": "https://doi.org/10.52202/079017-1325",
+  "citations": 23
+ },
+ {
+  "query": "q12",
+  "title": "Breaking Transferability of Adversarial Samples with Randomness",
+  "year": 2018,
+  "venue": "arXiv",
+  "doi": "10.48550/arxiv.1805.04613",
+  "url": "http://arxiv.org/abs/1805.04613",
+  "citations": 14
+ },
+ {
+  "query": "q12",
+  "title": "Detecting Adversarial Examples Using Surrogate Models",
+  "year": 2023,
+  "venue": "Machine Learning and Knowledge Extraction",
+  "doi": "10.3390/make5040087",
+  "url": "https://doi.org/10.3390/make5040087",
+  "citations": 8
+ },
+ {
+  "query": "q12",
+  "title": "Ranking the Transferability of Adversarial Examples",
+  "year": 2024,
+  "venue": "ACM Transactions on Intelligent Systems and Technology",
+  "doi": "10.1145/3670409",
+  "url": "https://doi.org/10.1145/3670409",
+  "citations": 5
+ },
+ {
+  "query": "q12",
+  "title": "Enhancing Adversarial Transferability via Adaptive Adversarial Distillation and Sharpness-Aware Surrogate Model Retraining",
+  "year": 2026,
+  "venue": "2026 3rd International Conference on Algorithms, Software Engineering and Network Security (ASENS)",
+  "doi": "10.1109/asens69964.2026.11605339",
+  "url": "https://doi.org/10.1109/asens69964.2026.11605339",
+  "citations": 0
+ },
+ {
+  "query": "q12",
+  "title": "Investigating the Impact of Feature Selection on Adversarial Transferability in Intrusion Detection System",
+  "year": 2024,
+  "venue": null,
+  "doi": "10.2139/ssrn.4927580",
+  "url": "https://doi.org/10.2139/ssrn.4927580",
+  "citations": 0
+ },
+ {
+  "query": "q12",
+  "title": "Review for \"Boosting Adversarial Transferability by Batchwise Amplitude Spectrum Normalization\"",
+  "year": 2025,
+  "venue": null,
+  "doi": "10.1109/tgrs.2025.3535697/v2/review1",
+  "url": "https://doi.org/10.1109/tgrs.2025.3535697/v2/review1",
+  "citations": 0
+ },
+ {
+  "query": "q12",
+  "title": "Boosting the Transferability of Adversarial Captchas",
+  "year": 2023,
+  "venue": null,
+  "doi": "10.2139/ssrn.4616392",
+  "url": "https://doi.org/10.2139/ssrn.4616392",
+  "citations": 0
+ },
+ {
+  "query": "q12",
+  "title": "Evaluating Transferability of Adversarial Attacks Across Machine Learning Models",
+  "year": 2025,
+  "venue": null,
+  "doi": "10.36227/techrxiv.175373917.78419469/v1",
+  "url": "https://doi.org/10.36227/techrxiv.175373917.78419469/v1",
+  "citations": 0
+ },
+ {
+  "query": "q12",
+  "title": "Decision letter for \"Boosting Adversarial Transferability by Batchwise Amplitude Spectrum Normalization\"",
+  "year": 2025,
+  "venue": null,
+  "doi": "10.1109/tgrs.2025.3535697/v2/decision1",
+  "url": "https://doi.org/10.1109/tgrs.2025.3535697/v2/decision1",
+  "citations": 0
+ }
+]

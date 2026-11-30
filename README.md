@@ -67,6 +67,7 @@ the ImageNet validation trains nothing.
 ├── data/                    mirror of the small results (CSV/JSON, 4.8 MB); see below
 ├── report/                  LaTeX sources and PDFs of the progress reports, figures and tables
 ├── audit/                   audit script and its last report
+├── literature/              literature search with hyperresearch (queries, script, results) and the verified review
 └── docs/                    design log, extension plan and the original one-page proposal (Portuguese)
 ```
 

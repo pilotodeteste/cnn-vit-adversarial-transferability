@@ -1,0 +1,12 @@
+mixup gradient alignment adversarial transferability
+data augmentation of the target model adversarial transferability
+gradient similarity surrogate target transferability explanation
+mixup input gradients saliency interpretability
+adversarial transferability between vision transformers and convolutional networks
+adversarially trained surrogate model transferability ImageNet
+low frequency adversarial perturbations transferability vision transformers
+training recipe explains robustness vision transformers versus CNNs
+label smoothing gradient masking transfer attacks
+model smoothness gradient similarity adversarial transferability
+mixup cutmix target model black-box transfer attack
+predicting adversarial transferability surrogate selection
