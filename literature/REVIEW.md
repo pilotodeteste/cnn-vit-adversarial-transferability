@@ -50,6 +50,8 @@ alvo é treinado com MixUp) já foi publicado e achar as referências que o arti
 
 ## Referências a incorporar
 
+*Em 30/11/2026, Mao et al. e LGV saíram do relatório final para enxugar a bibliografia (seção 25 do log de decisões).*
+
 | Trabalho | O que mostra | Uso no artigo |
 |---|---|---|
 | Hwang et al., *Similarity of Neural Architectures using Adversarial Attack Transferability*, ECCV 2024 ([arXiv](https://arxiv.org/abs/2210.11407)) | Em 69 modelos ImageNet, a arquitetura base é o fator que mais pesa na similaridade medida pela transferência; técnicas de treino também pesam, mas menos (Sec. 4.2) | Apoia a família do substituto como terceiro fator |

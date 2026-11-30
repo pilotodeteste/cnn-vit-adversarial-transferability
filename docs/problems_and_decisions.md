@@ -834,3 +834,15 @@ de ImageNet publicada. Conferimos nos dados os pontos que mudam o texto e aplica
   - Declaração de uso de IA nos agradecimentos.
   - Referências no padrão IEEE em inglês.
 
+## 25. Bibliografia enxuta (30/11/2026)
+De 41 para 36 referências. Saíram as cinco que só sustentavam frases laterais:
+- Yin et al. 2019: robustez a corrupções, não transferência.
+- TESSER: preprint rejeitado na ICLR 2026.
+- LGV.
+- Mao et al. 2022: repetia o ponto de Fan et al.
+- O post de blog da receita tv2 do torchvision: o texto agora só nomeia a receita.
+
+O trabalho relacionado sobre frequência passou a citar Chen et al. (2023), que de fato usa a diferença de viés de
+frequência entre CNNs e ViTs para gerar ataques. Para a versão IJCNN (6 páginas com referências), o alvo é cerca de 28
+referências.
+
