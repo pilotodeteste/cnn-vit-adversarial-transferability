@@ -14,6 +14,7 @@ Checks
   6. numbers      key numbers cited in the reports (drafts 1-4) are recomputed from data/ and found in the LaTeX sources
 """
 import argparse
+import glob
 import json
 import os
 import re
@@ -303,13 +304,31 @@ def audit_numbers():
     d5 = {"replication MAE (p.p.)", "replication MAE without ResNet-50", "H1 median R2_1",
           "control: ResNet-50 conditional ASR eps 4", "control: ResNet-50+tf conditional ASR eps 4",
           "control: ViT+tf conditional ASR eps 4", "joint H1 median R2_1 (33 surrogates)",
-          "factorial: MixUp GS on ResNet-50+MixUp", "factorial: AdamW-only conditional ASR eps 4",
-          "factorial: +MixUp conditional ASR eps 4", "factorial: +RandAugment conditional ASR eps 4",
           "R2: median out-of-sample R2 of LFR", "I1: median R2_1 over 15 cells", "I2: GS of plain ResNet-50 on R101-tv",
           "I2: GS of MixUp ResNet-50 on R101-tv", "I3: median Spearman of LFR", "I4: standard ResNet-50 mean ASR eps 8",
           "I4: AT eps 0.5 mean ASR eps 8", "I4: AT eps 3 mean ASR eps 8",
           "post hoc: LFR Spearman within groups (median)", "post hoc: I2 permutation p-value"}
     cases += [("draft5", label, val) for doc, label, val in list(cases) if label in d5]
+    # notebook 20 (R3, R4): the Draft 5 factorial paragraph uses the 3-seed means and the ViT corners
+    import factorial_checks as FC
+    dfc = FC.load(os.path.join(DATA, "results"))
+    vit = {c: FC.corner_stats(dfc, FC.target_id("vit", c, T.TARGET_SEED)) for c in FC.CORNERS}
+    _, r4tab, _ = FC.r4_report(dfc)
+    r4 = r4tab.groupby("corner")[["GS_MixUp", "r(GS,ASR)_eps8", "ASR_cond_eps4"]].mean()
+    gpu_h = sum(json.load(open(f))["gpu_hours"] for f in glob.glob(os.path.join(DATA, "runs", "*", "DONE.json")))
+    cases += [
+        ("draft5", "R3: r(GS, ASR) on the ViT without MixUp", _pt(vit["none"]["r(GS,ASR)_eps8"], 2)),
+        ("draft5", "R3: r(GS, ASR) on the ViT with MixUp only", _pt(vit["mixup"]["r(GS,ASR)_eps8"], 2)),
+        ("draft5", "R3: MixUp GS on the ViT with MixUp only", _pt(vit["mixup"]["GS_MixUp"], 3)),
+        ("draft5", "R3: ViT with MixUp only conditional ASR eps 4", _pt(vit["mixup"]["ASR_cond_eps4"], 1)),
+        ("draft5", "R4: MixUp GS on ResNet-50+MixUp (3-seed mean)", _pt(r4.loc["mixup", "GS_MixUp"], 3)),
+        ("draft5", "R4: r(GS, ASR) on ResNet-50+MixUp (3-seed mean)", _pt(r4.loc["mixup", "r(GS,ASR)_eps8"], 2)),
+        ("draft5", "R4: AdamW-only conditional ASR eps 4 (3-seed mean)", _pt(r4.loc["none", "ASR_cond_eps4"], 1)),
+        ("draft5", "R4: +MixUp conditional ASR eps 4 (3-seed mean)", _pt(r4.loc["mixup", "ASR_cond_eps4"], 1)),
+        ("draft5", "R4: +RandAugment conditional ASR eps 4 (3-seed mean)", _pt(r4.loc["randaug", "ASR_cond_eps4"], 1)),
+        ("draft5", "R4: both conditional ASR eps 4 (3-seed mean)", _pt(r4.loc["both", "ASR_cond_eps4"], 1)),
+        ("draft5", "training cost of the 69 models (GPU-h)", _pt(gpu_h, 1)),
+    ]
     tex = {k: v.replace("{,}", ",").replace("$", "").replace("−", "-") for k, v in tex.items()}
     for doc, label, val in cases:
         check("numbers", f"{doc}: {label} = {val}", val in tex[doc], "" if val in tex[doc] else f"not found in {doc}.tex")
