@@ -22,10 +22,15 @@ alvo é treinado com MixUp) já foi publicado e achar as referências que o arti
 2. **Nenhum estudo sistemático do efeito foi encontrado.** Nas citações de Demontis et al., as buscas por "mixup" e
    "cutmix" voltam vazias; nas de Zhang et al., nada trata do lado do alvo. A contribuição defensável é mostrar que o
    efeito é sistemático, isolar a causa (fatorial) e replicá-lo entre famílias e em ImageNet, não "descobrir" o fenômeno.
-3. **Não verificado:** Chen et al., "Understanding and improving adversarial transferability of vision transformers and
-   convolutional neural networks", *Information Sciences*, 2023 ([DOI](https://doi.org/10.1016/j.ins.2023.119474)).
-   Acesso fechado e sem resumo nas bases; pela baixa citação (12) o risco parece pequeno, mas **ler via Periódicos CAPES
-   antes da submissão**.
+3. **Chen et al., "Understanding and improving adversarial transferability of vision transformers and convolutional
+   neural networks", *Information Sciences*, 2023** ([DOI](https://doi.org/10.1016/j.ins.2023.119474)): acesso fechado e
+   sem resumo nas bases. Avaliado pelo código dos autores
+   ([GitHub](https://github.com/chenxiaoyupetter/inductive-biase-attack), 29/11/2026): é um **método de ataque** a partir
+   de substitutos ViT pré-treinados (ViT-B, PiT, CaiT, Visformer) contra CNNs, incluindo CNNs com treino adversarial, que
+   combina decomposição em wavelets da perturbação, manipulação do gradiente da atenção (na linha do PNA) e uma
+   "interaction loss". Não trata da receita do alvo, de MixUp, da GS nem do modelo de dois fatores. **Sem sobreposição com o
+   achado central**; citar, se houver espaço, entre os ataques que usam frequência para transferir a partir de ViTs.
+   Leitura baseada no código, não no texto do artigo.
 
 ## Referências a incorporar
 
