@@ -551,8 +551,8 @@ Limitações declaradas: um modelo por receita (sem seeds); as receitas diferem 
 Custo previsto (A100): ~4–6 h, sem treino. Saídas em `results/in_*.csv` e `results/in_relatorio.txt`.
 
 ## 16. Resultados do Draft 4 (notebook 18 rodado em 23/11/2026, A100)
-Checagem de carregamento: os 29 modelos ficaram de 1,07 p.p. abaixo (Inception-v3, ampliado de 224 para 299) a 1,1 p.p.
-acima do top-1 publicado; nenhum falhou. Saídas em `data/results/in_*.csv` e `in_relatorio.txt`; números do texto em
+Checagem de carregamento: os 29 modelos ficaram de 1,07 p.p. abaixo (Inception-v3, ampliado de 224 para 299) a 1,38 p.p.
+acima do top-1 publicado (r50-at0.5; corrigido em 30/11, antes dizia 1,1); nenhum falhou. Saídas em `data/results/in_*.csv` e `in_relatorio.txt`; números do texto em
 `report/figures/draft4/numeros_draft4.txt`.
 
 - **I1: INCONCLUSIVA.** Mediana de R²₁ nas 15 células = 0,750 (exatamente no limiar), mínimo 0,330. Alvos CNN: 0,62–0,90
@@ -601,6 +601,9 @@ transfere mais nas duas escalas; a LFR só descreve o mecanismo. Novos: título,
 nas duas escalas, tabela com as 11 regras e vereditos, ameaças à validade e seção de código e dados. Saíram para caber em
 8 páginas: H2 em detalhe, GS por banda, intervalos por ataque e o espectro (o resultado da LFR fica no texto e na Fig. 6).
 A auditoria confere 21 números do Draft 5 contra os mesmos valores recalculados.
+*Atualizado depois (ver seções 19–23):* o relatório final tem 8 páginas, 13 regras e 11 figuras, e a auditoria confere
+28 números do Draft 5. A frase abaixo sobre a "Tab. VIII" e a "exceção" está **corrigida na seção 20**: são as Tabs. 7–8
+da versão estendida, e os autores não comentam o caso.
 
 **Revisão do Draft 5 (28/11/2026): aulas do professor, artigo base e novidade.**
 - Aulas ("8. Storytelling Papers"): resumo de 200–300 palavras (agora 231), introdução em funil de 4–5 parágrafos,
@@ -621,7 +624,7 @@ A auditoria confere 21 números do Draft 5 contra os mesmos valores recalculados
 Motivo: a revisão de novidade mostrou que o artigo base já registra o caso MixUp→GS num único par; a contribuição
 defensável é mostrar que o efeito é sistemático e causal. Duas fraquezas: o fatorial usou um só alvo (ResNet-50) e uma
 seed por canto. Notebook `20_factorial_vit_and_seeds.ipynb`, código em `src/factorial_checks.py`, modelos com prefixo
-`d6-` (fora das tabelas e da auditoria). Nada é atacado de novo: avaliam-se os 144 conjuntos PGD já salvos dos 24
+`d6-` (fora das tabelas da reprodução; a auditoria passou a conferir os números do nb20 no Draft 5, seção 23). Nada é atacado de novo: avaliam-se os 144 conjuntos PGD já salvos dos 24
 substitutos; a GS usa as mesmas 1.000 imagens de `run_ms_gs`.
 
 **Treino** (200 épocas, AdamW lr 5e-4, wd 0,05, `--tf32`, como os alvos do fatorial): ViT-S/4 só com MixUp (p 0,5) e só
@@ -640,7 +643,7 @@ com RandAugment (seed 40); ResNet-50 nos 4 cantos (nada, MixUp, RandAugment, os 
 - Plano B, se der errado: R3 INCONCLUSIVO ou R4 FRÁGIL → o artigo afirma o efeito só para alvos ResNet-50 e passa a
   enfatizar a família do substituto e a robustez leve; a decisão de venue é revista com o professor.
 
-## 19. Resultados do fortalecimento (notebook 20 rodado de 27 a 30/11/2026)
+## 19. Resultados do fortalecimento (notebook 20 rodado de 28 a 30/11/2026)
 Relatório: `results/d6_relatorio.txt`; dados: `asr_cifar10_test_passo2_d6.csv`, `gs_cifar10_test_d6.csv`; figura:
 `report/figures/draft5/d6_fig1_fatorial_duas_familias` (`factorial_checks.figure()`, CPU).
 
@@ -733,3 +736,49 @@ Decisões (`colab/src/figuras_final.py`, notebook 21; os `figuras_draft*.py` con
     escada.
   - Replicação e vereditos em tabelas.
   - Tirar autores e links do GitHub/HF na submissão.
+
+## 22. Título (30/11/2026)
+Um agente comparou 124 títulos: as 41 referências, 25 artigos da IJCNN de 2021 a 2026 e 57 de venues fortes. Na IJCNN,
+só 3 de 25 títulos dizem o resultado e nenhum é uma pergunta. A busca no Crossref e no arXiv não encontrou título igual
+nem parecido. Escolhido pelo usuário:
+- EN (IJCNN): **When Gradient Similarity Fails: Transfer Attacks Against MixUp-Trained CNNs and Vision Transformers**.
+- PT (relatório): **Quando a similaridade de gradientes falha: ataques por transferência contra CNNs e *Vision
+  Transformers* treinados com MixUp**.
+
+O título diz que a GS falha. Ele não afirma que o MixUp protege o alvo, o que o resultado no ViT contradiria (lá a ASR
+sobe um pouco). Também evita "causal", porque a evidência causal vem só do CIFAR-10. Ressalva: nos alvos A1h de ImageNet
+a falha é parcial (r de 0,56 a 0,64).
+
+## 23. Revisão final antes da entrega (30/11/2026)
+Quatro agentes revisaram tudo em paralelo, só lendo e recalculando na CPU a partir dos CSVs: código e notebooks, dados,
+números do relatório, documentação e entregáveis. Os relatórios ficaram fora do repositório.
+- **Sem erro nos dados, no código ou nos resultados:**
+  - os 24 CSVs estão completos e sem duplicatas;
+  - os 205 hashes do manifesto conferem;
+  - R3/R4, o relatório de ImageNet, o post hoc e os vereditos do Draft 2 se reproduzem iguais;
+  - as 20 figuras finais saem idênticas;
+  - as regras do código seguem os limiares documentados;
+  - os patches são correções de bug;
+  - não há segredos.
+- **Pré-registro do nb20 conferido** nos `LOCK.json` do Drive: as regras foram commitadas em 28/11 às 01:33 e o primeiro
+  treino (ViT só MixUp) começou às 01:39. O "27/11" da seção 19 era erro de digitação, porque o Drive mostra as datas no
+  fuso dos EUA.
+- **Correções no relatório:**
+  - Métrica: os níveis de ASR do CIFAR-10 são condicionais; as regressões, as correlações e ImageNet usam a ASR do código
+    oficial.
+  - A frase "treino adversarial leve é a melhor escolha nas duas escalas" era falsa no CIFAR-10 (SAM&IR 61,8% contra
+    AT 31,9% no ViT+tf).
+  - 69 modelos = 46 + 22 + 1 ablação.
+  - A escada usa o melhor dos dois modelos de AT leve.
+  - Faixas de ε=4 sem citar a Fig. 3 (que é ε=8).
+  - 0,84 no Swin, Q² CNN→transformer de −0,03 e "1,7 a 1,9 vez" no lugar de "quase o dobro".
+  - "Pesa mais em escala" passou a "decisiva no Swin-T".
+  - 79,3 GPU-h "quase todos numa A100".
+- **Versão limpa:** o vermelho fixo da Fig. 1 e da Tab. I passou a obedecer `\ifmarcarnovo`. A versão limpa é
+  `report/relatorio_final.tex`, que define `\versaolimpa` e inclui o `draft5.tex`.
+- **Código:**
+  - eixo da Fig. 11b como "ASR cond.";
+  - a figura antiga `d6_fig1` (com fontes Type 3) foi removida, e o fatorial agora é desenhado só pelo notebook 21;
+  - o notebook 17 gera também `runs_file_listing.json` e deve rodar por último.
+- **Pendências do usuário:** rodar o nb17 (manifesto e listagem com os 69 modelos, envio ao HF) e dar acesso ao
+  professor no GitHub e no HF.

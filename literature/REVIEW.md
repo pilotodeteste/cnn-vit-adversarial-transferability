@@ -35,7 +35,7 @@ alvo é treinado com MixUp) já foi publicado e achar as referências que o arti
    (wavelets no código). Avaliado ViT→ViT, ViT→CNN e contra CNNs com treino adversarial, em ImageNet. Não trata da receita
    do alvo, de MixUp, da GS nem do modelo de dois fatores: **sem sobreposição com o achado central**. A preferência dos ViTs
    por baixa frequência é evidência independente a favor do nosso mecanismo (LFR alta transfere melhor para transformers);
-   **citado no Draft 5** junto de Shao et al. e Yin et al. A seção de resultados não foi lida (acesso fechado).
+   **citado no Draft 5** junto de Shao et al. (Yin et al. saiu dessa frase na revisão de 30/11). A seção de resultados não foi lida (acesso fechado).
 
 ## Outros precedentes verificados em 30/11/2026 (auditoria das referências)
 
