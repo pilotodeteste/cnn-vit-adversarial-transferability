@@ -1,0 +1,24 @@
+{
+ "name": "d6-target-resnet50_tf-s42",
+ "dataset": "cifar10",
+ "arch": "resnet50_tf",
+ "seed": 42,
+ "args": [
+  "--tf32",
+  "--optim",
+  "adamw",
+  "--lr",
+  "5e-4",
+  "--weight-decay",
+  "0.05",
+  "--randaug",
+  "--mixup",
+  "--mixup-prob",
+  "0.5"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "gpu_hours": 1.312877705693245,
+ "final_test_acc": 0.9666,
+ "wall_this_session_h": 1.3747045582532882
+}

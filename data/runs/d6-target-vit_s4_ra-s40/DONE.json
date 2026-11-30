@@ -1,0 +1,21 @@
+{
+ "name": "d6-target-vit_s4_ra-s40",
+ "dataset": "cifar10",
+ "arch": "vit_s4_ra",
+ "seed": 40,
+ "args": [
+  "--tf32",
+  "--optim",
+  "adamw",
+  "--lr",
+  "5e-4",
+  "--weight-decay",
+  "0.05",
+  "--randaug"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA L4",
+ "gpu_hours": 2.5602169723643198,
+ "final_test_acc": 0.9073,
+ "wall_this_session_h": 2.6159911591476863
+}

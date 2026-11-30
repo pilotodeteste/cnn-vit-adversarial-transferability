@@ -1,0 +1,30 @@
+R3 (MixUp x RandAugment factorial on a ViT-S/4 target): MIXUP CAUSES
+ corner     target  GS_MixUp  GS_ST  MixUp_top_GS  r(GS,ASR)_eps8  anomaly  ASR_cond_eps4
+   none vit_s4_cnn     0.011  0.021         False           0.950    False         10.576
+  mixup  vit_s4_mu     0.062  0.013          True           0.062     True         14.761
+randaug  vit_s4_ra     0.016  0.029         False           0.907    False         10.916
+   both  vit_s4_tf     0.064  0.014          True           0.127     True         13.326
+
+R4 (ResNet-50 factorial, seeds 40/41/42): ROBUST | per seed: 40 MIXUP CAUSES, 41 MIXUP CAUSES, 42 MIXUP CAUSES (3 seeds with data)
+ seed  corner  GS_MixUp  GS_ST  MixUp_top_GS  r(GS,ASR)_eps8  anomaly  ASR_cond_eps4
+   40    none     0.026  0.086         False           0.677    False         63.434
+   40   mixup     0.207  0.029          True          -0.437     True         52.313
+   40 randaug     0.028  0.072         False           0.683    False         49.523
+   40    both     0.146  0.024          True          -0.586     True         37.717
+   41    none     0.027  0.092         False           0.678    False         64.446
+   41   mixup     0.203  0.028          True          -0.381     True         50.501
+   41 randaug     0.027  0.070         False           0.706    False         50.732
+   41    both     0.144  0.025          True          -0.583     True         38.435
+   42    none     0.024  0.086         False           0.687    False         64.602
+   42   mixup     0.203  0.029          True          -0.410     True         51.141
+   42 randaug     0.029  0.072         False           0.690    False         50.502
+   42    both     0.147  0.025          True          -0.590     True         38.390
+
+Mean and std over seeds per corner:
+        GS_MixUp         GS_ST        r(GS,ASR)_eps8        ASR_cond_eps4       
+            mean    std   mean    std           mean    std          mean    std
+corner                                                                          
+none       0.026  0.001  0.088  0.003          0.681  0.005        64.160  0.634
+mixup      0.204  0.002  0.029  0.001         -0.409  0.028        51.319  0.919
+randaug    0.028  0.001  0.071  0.001          0.693  0.012        50.252  0.642
+both       0.145  0.001  0.025  0.001         -0.586  0.004        38.181  0.402

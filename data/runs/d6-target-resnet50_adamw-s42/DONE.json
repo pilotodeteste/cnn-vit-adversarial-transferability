@@ -1,0 +1,20 @@
+{
+ "name": "d6-target-resnet50_adamw-s42",
+ "dataset": "cifar10",
+ "arch": "resnet50_adamw",
+ "seed": 42,
+ "args": [
+  "--tf32",
+  "--optim",
+  "adamw",
+  "--lr",
+  "5e-4",
+  "--weight-decay",
+  "0.05"
+ ],
+ "epochs": 200,
+ "gpu": "NVIDIA A100-SXM4-40GB",
+ "gpu_hours": 1.281447122693062,
+ "final_test_acc": 0.9501,
+ "wall_this_session_h": 1.343495154314571
+}

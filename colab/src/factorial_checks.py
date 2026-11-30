@@ -182,3 +182,56 @@ def report(save=True):
     if save:
         open(T.dfile("results", "d6_relatorio.txt"), "w").write(txt + "\n")
     return txt
+
+
+# ----------------------------------------------------------------------------- figure (CPU, reads the CSVs only)
+CORNER_LABEL = {"none": "nada", "mixup": "só MixUp", "randaug": "só RandAugment", "both": "MixUp + RandAugment"}
+CORNER_SHORT = {"none": "nada", "mixup": "MixUp", "randaug": "RandAug.", "both": "ambos"}
+CORNER_COLOR = {"none": "#777777", "mixup": "#E69F00", "randaug": "#0072B2", "both": "#D55E00"}
+
+
+def _gs_by_recipe(d, tid):
+    g = d["gs"][(d["gs"].target == tid) & d["gs"].surrogate.isin(d["subs"])]
+    return g.set_index("surrogate").gs_mean.groupby(T.recipe_of).mean()
+
+
+def figure(out=None):
+    """d6_fig1_fatorial_duas_familias: mean GS per surrogate recipe in the four corners of the MixUp x RandAugment
+    factorial, on the ResNet-50 target (mean and std over seeds 40-42) and on the ViT-S/4 target (seed 40), plus
+    r(GS, ASR) at eps 8 per corner against the 0.3 threshold of the anomaly rule."""
+    import figuras_draft as F
+    out = out or T.ddir("figuras", "draft5")
+    d = load()
+    plt = F._plt()
+    fig, axs = plt.subplots(1, 3, figsize=(F.DCOL * 0.9, 2.55), gridspec_kw={"width_ratios": [1.3, 1.3, 0.75]})
+    recs, w = F.REC_ORDER, 0.2
+    x = np.arange(len(recs))
+    for ax, fam, seeds, title in ((axs[0], "r50", (T.TARGET_SEED, *NEW_SEEDS), "alvo ResNet-50 (3 sementes)"),
+                                  (axs[1], "vit", (T.TARGET_SEED,), "alvo ViT-S/4 (1 semente)")):
+        for k, c in enumerate(CORNERS):
+            g = pd.concat([_gs_by_recipe(d, target_id(fam, c, s)) for s in seeds], axis=1).reindex(recs)
+            ax.bar(x + (k - 1.5) * w, g.mean(axis=1), w * 0.95, color=CORNER_COLOR[c],
+                   yerr=g.std(axis=1, ddof=1) if len(seeds) > 1 else None, error_kw={"lw": 0.5, "capsize": 0.8},
+                   label=CORNER_LABEL[c])
+        ax.set(xticks=x, title=title)
+        ax.set_xticklabels([F.REC_LABEL[r] for r in recs], rotation=40, ha="right")
+    axs[0].set_ylabel("GS média com o alvo")
+    for j, (fam, seeds, mk) in enumerate((("r50", (T.TARGET_SEED, *NEW_SEEDS), "o"), ("vit", (T.TARGET_SEED,), "s"))):
+        for k, c in enumerate(CORNERS):
+            r = [corner_stats(d, target_id(fam, c, s))["r(GS,ASR)_eps8"] for s in seeds]
+            axs[2].errorbar(k + (j - 0.5) * 0.25, np.mean(r), yerr=np.std(r, ddof=1) if len(r) > 1 else None,
+                            fmt=mk, ms=3.5, color=CORNER_COLOR[c], mfc=CORNER_COLOR[c] if fam == "r50" else "white",
+                            lw=0.6, capsize=1.5)
+    axs[2].axhline(0.3, color="k", ls=":", lw=0.7)
+    axs[2].text(1.5, 0.33, "limiar da regra (0,3)", fontsize=5.5, ha="center", va="bottom")
+    axs[2].axhline(0, color="#bbbbbb", lw=0.5)
+    axs[2].set(xticks=range(4), ylim=(-0.8, 1.05), ylabel="r(GS, ASR), ε = 8", title="a GS explica a ASR?")
+    axs[2].set_xticklabels([CORNER_SHORT[c] for c in CORNERS], rotation=40, ha="right")
+    axs[2].plot([], [], "ko", ms=3.5, label="ResNet-50")
+    axs[2].plot([], [], "ks", ms=3.5, mfc="white", label="ViT-S/4")
+    axs[2].legend(frameon=False, fontsize=5.5, loc="lower left")
+    h, l = axs[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", bbox_to_anchor=(0.4, 0.0), ncol=4, frameon=False, fontsize=6,
+               title="receita do alvo (canto do fatorial)", title_fontsize=6)
+    fig.subplots_adjust(bottom=0.34, top=0.9, wspace=0.38)
+    F._save(fig, out, "d6_fig1_fatorial_duas_familias")
