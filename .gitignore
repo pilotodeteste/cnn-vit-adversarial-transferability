@@ -15,8 +15,14 @@ __pycache__/
 *.pth
 *.ckpt
 *.tar.gz
+*.safetensors
+*.parquet
+*.npy
+*.npz
+!data/results/qualitativo.npz
 advs/
 cache/
+imagenet_tmp/
 
 # LaTeX build outputs (the report PDFs are committed on purpose)
 *.aux
@@ -28,6 +34,10 @@ cache/
 *.out
 *.synctex.gz
 *.toc
+*.xdv
+*.nav
+*.snm
+*.vrb
 
 # Secrets
 .env
