@@ -1637,12 +1637,13 @@ Two weaknesses are attacked here, with rules fixed **before** training (`factori
 |---|---|---|
 | **A. Training** | 2 ViT-S/4 targets, then 8 ResNet-50 targets (4 corners × seeds 41, 42), 200 epochs each, in priority order | ~12–14 GPU-h (~150 units) |
 | **B. Evaluation** | ASR of the 24 surrogates' **saved** PGD sets on the new targets (no new attack) and gradient similarity | ~15 min |
-| **C. Report** | rules R3 and R4 → `results/d6_relatorio.txt` | CPU |
+| **C. Report** | rules R3 and R4 → `results/d6_relatorio.txt`; figure → `figuras/draft5/` | CPU |
 
 The queue is in priority order: the two ViT targets answer R3; then seed 41; then seed 42. If units run out, stop after
 the ViT targets and seed 41 and report R4 as incomplete. **Runtime → A100**, *Run all*; if the session drops, *Run all*
 again (training resumes from the checkpoint). Disconnect at the end of each session."""),
     *bootstrap(),
+    writefile("figuras_draft.py"),
     writefile("factorial_checks.py"),
     code("""
 import importlib, pandas as pd, factorial_checks as FC
@@ -1667,6 +1668,43 @@ if STAGES["evaluation"]:
     code("""
 if STAGES["report"]:
     print(FC.report())
+    FC.figure()      # d6_fig1_fatorial_duas_familias (Draft 5, Fig. 7)
+print("Done. Runtime -> Disconnect and delete runtime.")
+"""),
+]
+
+# =====================================================================================================
+# 21: figuras finais (relatorio final em portugues e versao IJCNN em ingles), no padrao IEEE. CPU.
+NOTEBOOKS["21_final_figures.ipynb"] = [
+    md("""
+# 21 · Final figures (course report in Portuguese, IJCNN version in English)
+Redraws the report figures in the IEEE style (`figuras_final.py`): drawn at the final column width (3.5 in or 7.16 in),
+8/7 pt Times-like text, TrueType fonts (IEEE PDF eXpress rejects Type 3), colour plus marker shape, uncertainty as point +
+interval. Reads only `results/`; nothing is trained or attacked. Output: `TAS_ROOT/figuras/final/pt/` (decimal comma) and
+`TAS_ROOT/figuras/final/en/` (decimal point). **Runtime → CPU**, *Run all* (~3 min), disconnect."""),
+    code("""
+TAS_ROOT = "/content/drive/MyDrive/CIn-DL/adv-transfer"
+from google.colab import drive
+drive.mount("/content/drive")
+import os, sys
+os.environ["TAS_ROOT"] = TAS_ROOT
+os.makedirs("/content/tas_src", exist_ok=True)
+"""),
+    writefile("tas_colab.py"),
+    writefile("paper_cifar10_asr.csv"),
+    writefile("figuras_draft.py"),
+    writefile("draft2_analises.py"),
+    writefile("figuras_draft2.py"),
+    writefile("imagenet_scale.py"),
+    writefile("factorial_checks.py"),
+    writefile("figuras_final.py"),
+    code("""
+sys.path.insert(0, "/content/tas_src")
+import subprocess
+out = os.path.join(TAS_ROOT, "figuras", "final")
+for lang in ("pt", "en"):
+    subprocess.run([sys.executable, "/content/tas_src/figuras_final.py", out], check=True,
+                   env=dict(os.environ, FIG_LANG=lang), cwd="/content/tas_src")
 print("Done. Runtime -> Disconnect and delete runtime.")
 """),
 ]
