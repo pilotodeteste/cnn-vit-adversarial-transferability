@@ -6,7 +6,6 @@ arquiteturas e extrair camadas/filtros/parametros direto do codigo que treinou) 
 Todo numero vem dos CSV/JSON do Drive (via figuras_draft); o texto so formata. Arquiteturas: as tabelas de camadas sao
 extraidas dos proprios modelos (hooks num lote 1x3x32x32), nao digitadas.
 """
-import json
 import os
 import re
 

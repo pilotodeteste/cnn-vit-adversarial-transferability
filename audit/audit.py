@@ -22,7 +22,6 @@ import subprocess
 import sys
 import tempfile
 
-import numpy as np
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -331,7 +330,9 @@ def audit_numbers():
     ]
     tex = {k: v.replace("{,}", ",").replace("$", "").replace("−", "-") for k, v in tex.items()}
     for doc, label, val in cases:
-        check("numbers", f"{doc}: {label} = {val}", val in tex[doc], "" if val in tex[doc] else f"not found in {doc}.tex")
+        # the number must appear as a whole number: "64,2" must not match inside "164,2" or "64,25"
+        found = re.search(r"(?<![\d,])" + re.escape(val) + r"(?![\d])", tex[doc]) is not None
+        check("numbers", f"{doc}: {label} = {val}", found, "" if found else f"not found in {doc}.tex")
 
 
 def write_report(path):

@@ -5,7 +5,6 @@ Saida em <TAS_ROOT>/figuras/: figN_*.pdf e .png (300 dpi), t1..t4_*.tex (tabelas
 numeros_draft1.txt (todos os numeros citados no texto). As analises de robustez da H1 (secao 'robustez') sao POST HOC:
 nao substituem a regra pre-registrada, so mostram se o veredito se sustenta com n efetivo pequeno.
 """
-import json
 import os
 
 import numpy as np

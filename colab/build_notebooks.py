@@ -58,15 +58,24 @@ import importlib, tas_colab as T
 importlib.reload(T)
 T.setup_repo()      # clona no commit fixado e aplica as correcoes (falha alto se algo nao casar)
 T.setup_cifar()     # CIFAR-10 em /content/data, com cache do .tar.gz no Drive
+T.registrar_ambiente()  # versoes de torch/timm/CUDA desta sessao -> results/ambiente.jsonl
 """ + ("T.setup_pathmnist() # PathMNIST 28->32 px em /content/data/pathmnist32.npz\n" if pathmnist else "") + """print("GPU:", T.gpu_name(), "| resultados em", T.ROOT)
 """),
     ]
 
 
-def nb(cells):
-    return {"cells": cells, "metadata": {"accelerator": "GPU", "colab": {"provenance": []},
-            "kernelspec": {"display_name": "Python 3", "name": "python3"},
-            "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 0}
+# notebooks que so leem resultados: abrem num ambiente de CPU (os demais pedem GPU)
+CPU_NOTEBOOKS = {"07_painel_acompanhamento.ipynb", "08_resumo_final_texto.ipynb", "11_figuras_draft1.ipynb",
+                 "12_draft1_notebook_completo.ipynb", "14_draft2_figuras_e_numeros.ipynb", "16_draft3_figuras.ipynb",
+                 "17_artifacts_manifest_and_hf_upload.ipynb", "19_draft4_figuras.ipynb", "21_final_figures.ipynb"}
+
+
+def nb(cells, gpu=True):
+    meta = {"colab": {"provenance": []}, "kernelspec": {"display_name": "Python 3", "name": "python3"},
+            "language_info": {"name": "python"}}
+    if gpu:
+        meta = {"accelerator": "GPU", **meta}
+    return {"cells": cells, "metadata": meta, "nbformat": 4, "nbformat_minor": 0}
 
 
 NOTEBOOKS = {}
@@ -1505,7 +1514,16 @@ Help?", IEEE S&P 2024, on CIFAR-10, extended to CNN and ViT surrogates and targe
 | `MANIFEST.sha256` | SHA-256 of every file (`sha256sum -c MANIFEST.sha256`) |
 
 Model names: `<recipe>-s<seed>` (ResNet-18 surrogates), `f2-*` (Phase 2: ViT-S/4 and AdamW ResNet-18 surrogates),
-`d3-*` (Draft 3 recipes), `target-<arch>-s40` (targets). Loading: `load_model` in `colab/src/tas_colab.py`.
+`d3-*` (Draft 3 recipes), `d6-*` (ViT corners and seeds 41/42 of the MixUp x RandAugment factorial), `abl-*`
+(ablation), `target-<arch>-s40` (targets). Loading: `load_model` in `colab/src/tas_colab.py`. The `.pkl` files are
+PyTorch pickles loaded with `torch.load(..., weights_only=False)`: load only files whose SHA-256 matches the manifest.
+
+`results/in_*.csv` hold aggregate numbers of the ImageNet validation (17 pre-trained surrogates x 12 targets on 5,000
+validation images). No ImageNet image is included. `results/qualitativo.npz` contains 6 CIFAR-10 test images
+(Krizhevsky, 2009) used for the saliency figure; they keep the CIFAR-10 terms. The MIT license covers the code-derived
+artifacts (weights, logs, results, figures).
+
+Please cite Zhang et al. (IEEE S&P 2024) for the method being reproduced.
 '''
     open(os.path.join(stage, "README.md"), "w").write(card)
     if hasattr(api, "upload_large_folder"):   # resumable (huggingface_hub 0.25+); missing in some releases
@@ -1622,11 +1640,13 @@ os.makedirs("/content/tas_src", exist_ok=True)
     writefile("draft2_analises.py"),
     writefile("imagenet_scale.py"),
     writefile("figuras_draft4.py"),
+    writefile("posthoc_draft4.py"),
     code("""
 sys.path.insert(0, "/content/tas_src")
-import importlib, tas_colab as T, figuras_draft as F, imagenet_scale as IN, figuras_draft4 as G
-for m in (T, F, IN, G): importlib.reload(m)
+import importlib, tas_colab as T, figuras_draft as F, imagenet_scale as IN, figuras_draft4 as G, posthoc_draft4 as PH
+for m in (T, F, IN, G, PH): importlib.reload(m)
 d = G.gerar_tudo()
+print(PH.gerar(T.ddir("figuras", "draft4")))   # analises post hoc (LFR nos grupos, bootstrap de I1, permutacao de I2)
 print("Pronto. Ambiente de execucao -> Desconectar e excluir o ambiente de execucao.")
 """),
 ]
@@ -1720,5 +1740,5 @@ print("Done. Runtime -> Disconnect and delete runtime.")
 if __name__ == "__main__":
     for fname, cells in NOTEBOOKS.items():
         with open(os.path.join(HERE, fname), "w", encoding="utf-8") as f:
-            json.dump(nb(cells), f, ensure_ascii=False, indent=1)
+            json.dump(nb(cells, gpu=fname not in CPU_NOTEBOOKS), f, ensure_ascii=False, indent=1)
         print("gerado", fname, f"({len(cells)} celulas)")

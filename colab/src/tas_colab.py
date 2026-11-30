@@ -315,6 +315,29 @@ def setup_pathmnist():
     return out
 
 
+def registrar_ambiente():
+    """Acrescenta as versoes do ambiente desta sessao (Python, torch, timm, CUDA, GPU) a results/ambiente.jsonl, para que
+    os pesos salvos possam ser carregados depois com as mesmas bibliotecas."""
+    import importlib.metadata as md
+    import platform
+    vers = {}
+    for pkg in ("torch", "torchvision", "timm", "numpy", "scipy", "pandas", "torchattacks"):
+        try:
+            vers[pkg] = md.version(pkg)
+        except md.PackageNotFoundError:
+            vers[pkg] = None
+    try:
+        import torch
+        cuda = torch.version.cuda
+    except ImportError:
+        cuda = None
+    rec = {"t": time.strftime("%Y-%m-%d %H:%M:%S"), "python": platform.python_version(), "cuda": cuda,
+           "gpu": gpu_name() if cuda else "cpu", **vers}
+    with open(dfile("results", "ambiente.jsonl"), "a") as f:
+        f.write(json.dumps(rec) + "\n")
+    return rec
+
+
 def gpu_name():
     import torch
     return torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu"
@@ -412,7 +435,9 @@ def train_run(arch, recipe_args, name, seed, who, epochs=200, extra=(), ckpt_eve
     done = {"name": name, "dataset": dataset, "arch": arch, "seed": seed, "args": recipe_args, "epochs": epochs,
             "gpu": times["gpu"], "gpu_hours": sum(e["total_s"] for e in times["epochs"]) / 3600,
             "final_test_acc": times["epochs"][-1]["test_acc"], "wall_this_session_h": (time.time() - t0) / 3600}
-    json.dump(done, open(os.path.join(ckpt_dir, "DONE.json"), "w"), indent=1)
+    tmp = os.path.join(ckpt_dir, "DONE.json.tmp")   # escrita atomica: DONE.json marca o treino como concluido
+    json.dump(done, open(tmp, "w"), indent=1)
+    os.replace(tmp, os.path.join(ckpt_dir, "DONE.json"))
     ck = os.path.join(ckpt_dir, "ckpt-last.pt")
     if os.path.exists(ck):
         os.remove(ck)  # libera ~2x o tamanho do modelo no Drive

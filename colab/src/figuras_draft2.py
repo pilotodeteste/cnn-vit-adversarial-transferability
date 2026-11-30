@@ -503,7 +503,7 @@ def gerar_tudo(out=None):
         a["grupo"] = a.surrogate.map(_grupo)
         L.append(f"--- eps {e} ---")
         L.append(a.pivot_table(index="grupo", columns="target", values="asr_cond").reindex(columns=ALVOS).round(1).to_string())
-    M = fig_matriz(d, out)
+    fig_matriz(d, out)
 
     sec("6. Inversao dos fatores com IC 95% (bootstrap por receita, 24 substitutos CNN)")
     boot = bootstrap_fatores(d, d["pgd"], d["subs24"], ALVOS)

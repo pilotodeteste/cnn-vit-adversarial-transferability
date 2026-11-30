@@ -8,7 +8,6 @@ d4_fig3_dois_fatores_lfr: R2 do modelo de dois fatores por alvo (I1) e, no Swin-
 import os
 
 import numpy as np
-import pandas as pd
 
 import figuras_draft as F
 import imagenet_scale as IN
