@@ -434,33 +434,29 @@ def fig_saliencia(D, out, imgs=(0, 1, 2)):
 
 
 def fig_perturbacoes(D, out):
-    """Perturbacoes PGD (eps 8) de quatro substitutos nas seis imagens, em dois blocos de tres; abaixo de cada uma, os
+    """Perturbacoes PGD (eps 8) de quatro substitutos nas seis imagens, uma imagem por linha; abaixo de cada uma, os
     alvos enganados (R = ResNet-50, V = ViT+tf, S = Swin+tf; x = enganado)."""
     plt = _plt()
     q, meta = D["d2"]["quali"]
     P, alvos, eps = meta["perturbacoes"], meta["alvos"], meta["eps"]
-    n = len(q["x"])
-    half = (n + 1) // 2
-    ncol = 2 * (len(P) + 1)
-    fig, axs = plt.subplots(half, ncol, figsize=(DCOL, DCOL / ncol * half * 1.12 + 0.2), layout="constrained")
-    fig.get_layout_engine().set(w_pad=0.005, h_pad=0.005, wspace=0.015, hspace=0.04)
+    n, ncol = len(q["x"]), len(P) + 1
+    fig, axs = plt.subplots(n, ncol, figsize=(COL, COL / ncol * n * 1.2 + 0.15), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.005, h_pad=0.005, wspace=0.02, hspace=0.03)
     sig = {a: a[0] for a in alvos}
     for k in range(n):
-        i, off = k % half, (k // half) * (len(P) + 1)
-        axs[i, off].imshow(q["x"][k])
+        axs[k, 0].imshow(q["x"][k])
         for j in range(len(P)):
-            ax = axs[i, off + j + 1]
+            ax = axs[k, j + 1]
             ax.imshow(np.clip(0.5 + q["pert"][j, k] / (2.0 * eps), 0, 1))
             fooled = [q["pred"][j, t, k] != q["y"][k] for t in range(len(alvos))]
             ax.set_xlabel(" ".join(sig[a] + ("×" if f else "·") for a, f in zip(alvos, fooled)), fontsize=6.5,
                           labelpad=1)
-    for off in (0, len(P) + 1):
-        for j, lab in enumerate([tr("imagem", "image"), *P]):
-            axs[0, off + j].set_title(lab, fontsize=7)
+    for j, lab in enumerate([tr("imagem", "image"), *P]):
+        axs[0, j].set_title(lab, fontsize=7)
     for ax in axs.ravel():
         ax.set_xticks([]); ax.set_yticks([])
-        for s in ax.spines.values():
-            s.set_visible(False)
+        for s_ in ax.spines.values():
+            s_.set_visible(False)
     _save(fig, out, "final_perturbacoes")
 
 
