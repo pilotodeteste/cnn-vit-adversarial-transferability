@@ -183,48 +183,48 @@ def fig_matriz(D, out, eps=8):
 
 
 def fig_um_fator(D, out):
-    """R2 de um fator (suavidade x GS) com IC 95% por alvo em eps 4 e 8, e nos tres ataques (eps 8)."""
+    """Uma mensagem: nos transformers "tf" a suavidade explica a ASR e a GS nao. (a) R2 de um fator com IC 95% por alvo
+    em eps 4 (o padrao se repete em eps 8); (b) o mesmo nos tres ataques, eps 8."""
     plt = _plt()
     boot, d = D["boot"], D["d2"]
-    fig, axs = plt.subplots(1, 3, figsize=(DCOL, 2.25), gridspec_kw={"width_ratios": [1, 1, 0.55]})
+    fig, axs = plt.subplots(1, 2, figsize=(DCOL, 2.2), gridspec_kw={"width_ratios": [2.4, 1]})
     alvos = [t for t in G.ALVOS if t in set(boot.alvo)]
     x = np.arange(len(alvos))
     lab_t = {**G.LAB, "resnet50_tf": "R50+tf", "densenet121": "DenseNet", "inceptionv3": "Inc-v3"}
-    for ax, e, letter in ((axs[0], 4, "a"), (axs[1], 8, "b")):
-        b = boot[boot.eps == e].set_index("alvo").reindex(alvos)
-        for k, (col, lab, c, mk) in enumerate((("suav", tr("só suavidade (−log MS)", "smoothness only (−log MS)"),
-                                                 C_SMOOTH, "o"),
-                                                ("gs", tr("só similaridade de gradientes (GS)",
-                                                          "gradient similarity (GS) only"), C_GS, "s"))):
-            y = b[f"R2_{col}"]
-            ax.errorbar(x + (k - 0.5) * 0.28, y, yerr=[(y - b[f"R2_{col}_lo"]).clip(lower=0),
-                                                        (b[f"R2_{col}_hi"] - y).clip(lower=0)],
-                        fmt=mk, color=c, ms=3.5, elinewidth=0.8, label=lab)
-        ax.axvspan(len(G.CNN_T) + 1.5, len(alvos) - 0.5, color="0.94", lw=0, zorder=0)
-        ax.set(xticks=x, ylim=(-0.02, 1.02), xlim=(-0.6, len(alvos) - 0.4))
-        ax.set_xticklabels([lab_t[t] for t in alvos], rotation=40, ha="right", rotation_mode="anchor")
-        ax.set_title(f"ε = {e}/255")
-        _panel(ax, letter)
-    axs[0].set_ylabel(tr("$R^2$ de um fator (24 substitutos)", "single-factor $R^2$ (24 surrogates)"))
-    axs[1].set_yticklabels([])
-    # (c) os tres ataques, eps 8: media do R2 de um fator nos alvos CNN e nos transformers "tf"
+    ax = axs[0]
+    b = boot[boot.eps == 4].set_index("alvo").reindex(alvos)
+    for k, (col, lab, c, mk) in enumerate((("suav", tr("só suavidade (−log MS)", "smoothness only (−log MS)"), C_SMOOTH, "o"),
+                                           ("gs", tr("só similaridade de gradientes (GS)", "gradient similarity (GS) only"),
+                                            C_GS, "s"))):
+        y = b[f"R2_{col}"]
+        ax.errorbar(x + (k - 0.5) * 0.26, y, yerr=[(y - b[f"R2_{col}_lo"]).clip(lower=0),
+                                                    (b[f"R2_{col}_hi"] - y).clip(lower=0)],
+                    fmt=mk, color=c, ms=4, elinewidth=0.8, label=lab)
+    sep = len(G.CNN_T) + 1.5
+    ax.axvspan(sep, len(alvos) - 0.5, color="0.93", lw=0, zorder=0)
+    ax.text((sep + len(alvos) - 0.5) / 2, 1.01, tr("alvos transformer", "transformer targets"), ha="center",
+            va="bottom", fontsize=7, color="0.35", transform=ax.get_xaxis_transform())
+    ax.set(xticks=x, ylim=(-0.02, 1.02), xlim=(-0.6, len(alvos) - 0.4),
+           ylabel=tr("$R^2$ de um fator (24 substitutos)", "single-factor $R^2$ (24 surrogates)"))
+    ax.set_xticklabels([lab_t[t] for t in alvos], rotation=30, ha="right", rotation_mode="anchor")
+    ax.set_title(tr("qual fator explica a ASR? (ε = 4/255)", "which factor explains ASR? (ε = 4/255)"), pad=14)
+    _panel(ax, "a")
     _, r2a = G.ataques_resumo(d)
-    grupos = [("CNN", G.CNN_T), (tr("ViT/Swin+tf", "ViT/Swin+tf"), G.TF_T)]
+    grupos = [(tr("alvos CNN", "CNN targets"), G.CNN_T), (tr("ViT/Swin+tf", "ViT/Swin+tf"), G.TF_T)]
     amk = {"pgd": "o", "mifgsm": "s", "difgsm": "^"}
     for j, (gl, ts) in enumerate(grupos):
         for k, atk in enumerate(("pgd", "mifgsm", "difgsm")):
             r = r2a[(r2a.ataque == atk) & r2a.alvo.isin(ts)]
-            xs = j + (k - 1) * 0.12
-            axs[2].plot(xs - 0.05, r.R2_suav.mean(), amk[atk], color=C_SMOOTH, ms=3.5)
-            axs[2].plot(xs + 0.05, r.R2_gs.mean(), amk[atk], color=C_GS, ms=3.5)
+            xs = j + (k - 1) * 0.13
+            axs[1].plot(xs - 0.05, r.R2_suav.mean(), amk[atk], color=C_SMOOTH, ms=4)
+            axs[1].plot(xs + 0.05, r.R2_gs.mean(), amk[atk], color=C_GS, ms=4)
     for atk in ("pgd", "mifgsm", "difgsm"):
-        axs[2].plot([], [], amk[atk], color="0.3", ms=3.5, label=G.ATK_LABEL[atk])
-    axs[2].set(xticks=[0, 1], xlim=(-0.5, 1.5), ylim=(-0.02, 1.02))
-    axs[2].set_xticklabels([g for g, _ in grupos])
-    axs[2].set_yticklabels([])
-    axs[2].legend(loc="center right", fontsize=6.5, handletextpad=0.2)
-    axs[2].set_title(tr("3 ataques, ε = 8/255", "3 attacks, ε = 8/255"))
-    _panel(axs[2], "c")
+        axs[1].plot([], [], amk[atk], color="0.3", ms=4, label=G.ATK_LABEL[atk])
+    axs[1].set(xticks=[0, 1], xlim=(-0.5, 1.5), ylim=(-0.02, 1.02))
+    axs[1].set_xticklabels([g for g, _ in grupos])
+    axs[1].legend(loc="center right", fontsize=6.5, handletextpad=0.2, title=tr("ataque", "attack"), title_fontsize=6.5)
+    axs[1].set_title(tr("depende do ataque? (ε = 8/255)", "does it depend on the attack? (ε = 8/255)"), pad=14)
+    _panel(axs[1], "b")
     h, l = axs[0].get_legend_handles_labels()
     _legend_top(fig, h, l, 2)
     _save(fig, out, "final_um_fator")
@@ -252,6 +252,10 @@ def fig_fatorial(D, out):
             else:
                 ax.plot(x, m, color=C_GRAY, marker=".", ms=3, lw=0.7, zorder=2,
                         label=tr("outras 7 receitas", "other 7 recipes") if rec == "ST" else None)
+        mx = np.array([g[c].loc["MU_p0.9"].mean() for c in corners])
+        if fam == "r50":
+            ax.annotate(tr("substituto MixUp", "MixUp surrogate"), xy=(1, mx[1]), xytext=(1.25, mx[1]), fontsize=6.5,
+                        color=C_MIX, va="center", ha="left", fontweight="bold")
         ax.axvspan(0.5, 1.5, color="0.94", lw=0, zorder=0)
         ax.axvspan(2.5, 3.5, color="0.94", lw=0, zorder=0)
         ax.set(xticks=x, xlim=(-0.4, 3.4), title=title)
@@ -265,13 +269,16 @@ def fig_fatorial(D, out):
                         label="ResNet-50" if fam == "r50" else "ViT-S/4")
     axs[2].axvspan(0.5, 1.5, color="0.94", lw=0, zorder=0)
     axs[2].axvspan(2.5, 3.5, color="0.94", lw=0, zorder=0)
+    axs[2].axhspan(-0.8, 0.3, color="#D55E00", alpha=0.07, lw=0, zorder=0)
+    axs[2].text(1.5, -0.74, tr("a GS não explica (r < 0,3)", "GS does not explain (r < 0.3)"), ha="center", va="bottom",
+                fontsize=6.5, color="#A04000")
     axs[2].axhline(0.3, color="k", ls="--", lw=0.6)
     axs[2].axhline(0, color="0.75", lw=0.5)
     axs[2].text(3.35, 0.33, tr("limiar 0,3", "threshold 0.3"), ha="right", va="bottom", fontsize=6.5)
     axs[2].set(xticks=x, xlim=(-0.4, 3.4), ylim=(-0.8, 1.05), ylabel=tr("r(GS, ASR), ε = 8", "r(GS, ASR), ε = 8"),
                title=tr("a GS explica a ASR?", "does GS explain ASR?"))
     axs[2].set_xticklabels([clab[c] for c in corners])
-    axs[2].legend(loc="lower left", fontsize=6.5)
+    axs[2].legend(loc="upper center", fontsize=6.5, bbox_to_anchor=(0.37, 0.98))
     _panel(axs[2], "c")
     h, l = axs[0].get_legend_handles_labels()
     h.append(__import__("matplotlib.patches", fromlist=["Patch"]).Patch(color="0.94"))
@@ -328,12 +335,12 @@ def fig_mixup_imagenet(D, out):
         b = np.polyfit(g.values, y.values, 1)
         xs = np.linspace(g.min(), g.max(), 20)
         axs[1].plot(xs, np.polyval(b, xs), color="0.35", ls=ls, lw=0.8)
-        axs[1].text(0.98, 0.13 if filled else 0.04,
-                    f"{IN_TGT[t]} ({tr('contínua', 'solid') if filled else tr('tracejada', 'dashed')}): "
-                    f"r = {num(np.corrcoef(g, y)[0, 1])}", transform=axs[1].transAxes, ha="right", va="bottom",
-                    fontsize=6.5)
-    axs[1].set(xlabel=tr("GS com o alvo (cheio: R101 tv; vazado: R101 tv2)", "GS with the target (filled: R101 tv; open: R101 tv2)"),
-               ylabel=tr("ASR (%), ε = 8", "ASR (%), ε = 8"))
+        axs[1].plot([], [], "o", color="0.3", mfc="0.3" if filled else "white", ls=ls, lw=0.8, ms=4,
+                    label=(tr("alvo R101 tv (sem MixUp)", "R101 tv target (no MixUp)") if filled else
+                           tr("alvo R101 tv2 (com MixUp)", "R101 tv2 target (MixUp)"))
+                    + f": r = {num(np.corrcoef(g, y)[0, 1])}")
+    axs[1].legend(loc="lower right", fontsize=6.5, handlelength=2.2)
+    axs[1].set(xlabel=tr("GS com o alvo", "GS with the target"), ylabel=tr("ASR (%), ε = 8", "ASR (%), ε = 8"))
     _panel(axs[1], "b")
     h, l = axs[0].get_legend_handles_labels()
     h.append(__import__("matplotlib.patches", fromlist=["Patch"]).Patch(color="0.94"))
@@ -351,18 +358,22 @@ def fig_dois_fatores_imagenet(D, out, eps=8):
     _, r1 = IN.i1_report(d)
     fig, axs = plt.subplots(1, 3, figsize=(DCOL, 2.2), gridspec_kw={"width_ratios": [1.2, 1, 1]})
     tg = list(IN.I1_TARGETS)
-    blues = {4: "#9ecae1", 8: "#4292c6", 16: "#08519c"}
-    for j, e in enumerate((4, 8, 16)):
-        r = r1[r1.eps == e].set_index("target").reindex(tg)
-        xx = np.arange(len(tg)) + (j - 1) * 0.22
-        axs[0].vlines(xx, r.R2_1, r.R2_family, color="0.6", lw=0.7)
-        axs[0].plot(xx, r.R2_1, "o", color=blues[e], ms=3.8, label=f"ε = {e}")
-        axs[0].plot(xx, r.R2_family, "_", color="k", ms=5, mew=1.0, label=tr("+ família", "+ family") if e == 4 else None)
+    xx = np.arange(len(tg))
+    piv1 = r1.pivot_table(index="target", columns="eps", values="R2_1").reindex(tg)
+    pivf = r1.pivot_table(index="target", columns="eps", values="R2_family").reindex(tg)
+    for k, (pv, lab, c, mk, mfc) in enumerate(((piv1, tr("suavidade + GS", "smoothness + GS"), "0.2", "o", "white"),
+                                               (pivf, tr("+ família do substituto", "+ surrogate family"), "#D55E00",
+                                                "D", "#D55E00"))):
+        xo = xx + (k - 0.5) * 0.22
+        axs[0].vlines(xo, pv.min(axis=1), pv.max(axis=1), color=c, lw=0.8, alpha=0.6)
+        axs[0].plot(xo, pv.median(axis=1), mk, color=c, mfc=mfc, ms=4.2, mew=0.9, label=lab)
     axs[0].axhline(0.75, color="k", ls="--", lw=0.6)
-    axs[0].text(len(tg) - 0.6, 0.73, tr("limiar 0,75", "threshold 0.75"), ha="right", va="top", fontsize=6.5)
-    axs[0].set(xticks=range(len(tg)), ylim=(0, 1.02), ylabel=tr("$R^2_1$ (suavidade + GS)", "$R^2_1$ (smoothness + GS)"))
+    axs[0].text(len(tg) - 0.55, 0.77, tr("limiar 0,75", "threshold 0.75"), ha="right", va="bottom", fontsize=6.5)
+    axs[0].set(xticks=xx, ylim=(0, 1.02), xlim=(-0.5, len(tg) - 0.5),
+               ylabel=tr("$R^2$ (mediana e faixa nos 3 ε)", "$R^2$ (median and range over 3 ε)"))
     axs[0].set_xticklabels([IN_TGT[t] for t in tg], rotation=30, ha="right", rotation_mode="anchor")
-    axs[0].legend(loc="lower left", ncol=2, fontsize=6.5, columnspacing=0.6)
+    axs[0].legend(loc="lower left", fontsize=6.5)
+    axs[0].set_title(tr("os dois fatores bastam?", "are two factors enough?"))
     _panel(axs[0], "a")
     x = IN._cell(d, "swin_t", eps)
     for gname, (lab, c, mk) in IN_GROUP.items():
@@ -375,6 +386,8 @@ def fig_dois_fatores_imagenet(D, out, eps=8):
         ax.text(0.03, 0.97, f"ρ = {num(rho)}", transform=ax.transAxes, ha="left", va="top", fontsize=7)
         ax.set(xlabel=lab)
         _panel(ax, letter)
+    axs[1].set_title(tr("a LFR ordena?", "does LFR rank?"))
+    axs[2].set_title(tr("a suavidade ordena?", "does smoothness rank?"))
     axs[1].set_ylabel(tr(f"ASR no Swin-T (%), ε = {eps}", f"ASR on Swin-T (%), ε = {eps}"))
     h, l = axs[1].get_legend_handles_labels()
     _legend_top(fig, h, l, 5)
