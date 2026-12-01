@@ -26,6 +26,7 @@ imagenet_tmp/
 
 # Course reports and their LaTeX tooling: kept locally, not published
 report/
+docs/proposal/
 tools/build_ijcnn_bib.py
 
 # LaTeX build outputs
