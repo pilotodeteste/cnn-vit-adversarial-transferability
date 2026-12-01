@@ -2,7 +2,7 @@
 
 Pedido do professor: explicar **o que nós fizemos**, sem gastar tempo com o estado da arte ou com o artigo base. Por isso
 o artigo base ocupa só 40 segundos e o resto mostra o nosso trabalho. Tempo total previsto: 6 min 40 s, com 20 s de folga.
-Cada bloco indica o que aparece na tela (figuras de `report/draft5.pdf`) e o que falar.
+Cada bloco indica o que aparece na tela (figuras do relatório final, `relatorio_final.pdf`) e o que falar.
 
 | # | Tempo | Na tela | Fala (resumo) |
 |---|---|---|---|

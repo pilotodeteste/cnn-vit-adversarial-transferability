@@ -11,7 +11,8 @@ Checks
   4. data         expected row counts, unique keys and value ranges of every results file in data/results/
   5. models       every trained model has DONE.json, a final checkpoint and a complete per-epoch log; data/ mirror is
                  byte-identical to Drive (data/MANIFEST.sha256, written by notebook 17)
-  6. numbers      key numbers cited in the reports (drafts 1-4) are recomputed from data/ and found in the LaTeX sources
+  6. numbers      key numbers cited in the reports (drafts 1-5) are recomputed from data/ and found in the LaTeX sources;
+                 the reports are kept out of the public repository, so without report/ the numbers are only recomputed
 """
 import argparse
 import glob
@@ -229,8 +230,9 @@ def audit_numbers():
     import draft2_analises as D
     import draft3_analises as D3
     import figuras_draft as F
-    tex = {k: open(os.path.join(ROOT, "report", f"{k}.tex"), encoding="utf-8").read()
-           for k in ("draft1", "draft2", "draft3", "draft4", "draft5")}
+    rep = os.path.join(ROOT, "report")
+    tex = {k: open(os.path.join(rep, f"{k}.tex"), encoding="utf-8").read()
+           for k in ("draft1", "draft2", "draft3", "draft4", "draft5") if os.path.exists(os.path.join(rep, f"{k}.tex"))}
     d = F.load()
     cmp = F._cmp(d)
     reg = F._regs(d)
@@ -330,6 +332,9 @@ def audit_numbers():
     ]
     tex = {k: v.replace("{,}", ",").replace("$", "").replace("−", "-") for k, v in tex.items()}
     for doc, label, val in cases:
+        if doc not in tex:
+            check("numbers", f"{doc}: {label} = {val}", None, f"{doc}.tex not in this copy (recomputed only)")
+            continue
         # the number must appear as a whole number: "64,2" must not match inside "164,2" or "64,25"
         found = re.search(r"(?<![\d,])" + re.escape(val) + r"(?![\d])", tex[doc]) is not None
         check("numbers", f"{doc}: {label} = {val}", found, "" if found else f"not found in {doc}.tex")

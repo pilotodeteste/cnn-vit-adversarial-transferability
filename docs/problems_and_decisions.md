@@ -3,6 +3,8 @@
 Artigo: Zhang et al., *Why Does Little Robustness Help?*, IEEE S&P 2024 ([arXiv 2307.07873](https://arxiv.org/abs/2307.07873)).
 Código: [CGCL-codes/TransferAttackSurrogates](https://github.com/CGCL-codes/TransferAttackSurrogates), fixado no commit `6fed370` (22/08/2024).
 Auditoria feita em 29/09/2026, lendo o código e o LaTeX do arXiv.
+Os relatórios da disciplina (`report/`) ficam fora do repositório público; os caminhos `report/...` abaixo referem-se à
+cópia local dos autores.
 
 **Legenda.**
 - **B**: bug no código oficial. Todos têm correção em `src/patch_oficial.py`.

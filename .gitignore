@@ -24,7 +24,11 @@ advs/
 cache/
 imagenet_tmp/
 
-# LaTeX build outputs (the report PDFs are committed on purpose)
+# Course reports and their LaTeX tooling: kept locally, not published
+report/
+tools/build_ijcnn_bib.py
+
+# LaTeX build outputs
 *.aux
 *.bbl
 *.blg

@@ -16,7 +16,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 EXCLUDE = ("report/", "docs/proposal/", "literature/", "docs/video_roteiro.md", "colab/src/relatorio_word.py",
-           "colab/12_draft1_notebook_completo.ipynb", "tools/export_anonymous.py")
+           "colab/12_draft1_notebook_completo.ipynb", "tools/export_anonymous.py", "tools/README.md")
 
 # (pattern, replacement); longest first so that full names are replaced before their parts
 REPLACE = [
