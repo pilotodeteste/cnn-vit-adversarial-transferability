@@ -12,7 +12,7 @@ ASR files: one row per (surrogate, ε, mode, target), plus a `WHITE-BOX` row for
 |---|---|
 | `asr_paper` | ASR as computed by the base code (over the whole test set) |
 | `asr_cond` | ASR over the images the target classifies correctly when clean |
-| `asr_def3` | the paper's Definition 3 (both surrogate and target correct when clean, both fooled) |
+| `asr_def3` | the paper's Definition 3 (both surrogate and target correct when clean, both fooled); empty on `WHITE-BOX` rows |
 | `clean_acc`, `gen_s` | target clean accuracy (%) and attack generation time (s) |
 
 | File | Content |
