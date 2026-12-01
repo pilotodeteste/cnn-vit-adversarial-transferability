@@ -36,7 +36,7 @@ Drive.
 1. Copy `colab/*.ipynb` to Colab and set `TAS_ROOT` in the configuration cell to a Drive folder.
 2. Run the notebooks in order. Each GPU notebook clones the base repository at the pinned commit and applies
    `colab/src/patch_oficial.py`, failing loudly if any patch does not match. Training is resumable.
-3. Run notebook 17 last: it writes the SHA-256 manifest and uploads weights and figures to Hugging Face
+3. Run notebook 17 last: it writes the SHA-256 manifest and uploads weights and results to Hugging Face
    (needs a write token). Notebook 18 reads the gated `ILSVRC/imagenet-1k` validation set (needs a read token).
 
 To change code, edit `colab/src/` and run `python colab/build_notebooks.py`; never edit the notebooks directly.
@@ -59,7 +59,7 @@ library versions in `results/ambiente.jsonl`. Analyses run on CPU with `requirem
 | What | Where |
 |---|---|
 | ASR, smoothness, similarity, spectra, per-model training logs | [`data/`](data/README.md) |
-| Weights of the 69 trained models, figures, SHA-256 manifest | Hugging Face dataset [`biboy1/cnn-vit-adversarial-transferability`](https://huggingface.co/datasets/biboy1/cnn-vit-adversarial-transferability) |
+| Weights of the 69 trained models and SHA-256 manifest | Hugging Face dataset [`biboy1/cnn-vit-adversarial-transferability`](https://huggingface.co/datasets/biboy1/cnn-vit-adversarial-transferability) |
 
 ## Auditing
 

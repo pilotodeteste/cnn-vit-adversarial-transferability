@@ -1,8 +1,8 @@
 # Data mirror
 
 Small results of the experiments (CSV/JSON, 5.8 MB), byte-identical to the Google Drive folder used during the runs
-(checked by `audit/audit.py` against `MANIFEST.sha256`). Weights and figures are on the Hugging Face dataset linked in
-the main README.
+(checked by `audit/audit.py` against `MANIFEST.sha256`). Weights are on the Hugging Face dataset linked in the main
+README; figures are not versioned (notebook 21 regenerates them from these files).
 
 ## `data/results/`
 
