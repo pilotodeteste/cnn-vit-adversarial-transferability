@@ -127,23 +127,29 @@ def fig_replicacao(D, out):
     plt = _plt()
     cmp = F._cmp(D["d1"])
     fig, ax = plt.subplots(figsize=(COL, 2.6))
-    ax.fill_between([0, 100], [-5, 95], [5, 105], color="0.9", lw=0, label="±5 p.p." if LANG == "pt" else "±5 pp")
+    band = ax.fill_between([0, 100], [-5, 95], [5, 105], color="0.9", lw=0)
     ax.plot([0, 100], [0, 100], "k-", lw=0.5)
     for at, c, lab in ((False, "#555555", tr("outras receitas", "other recipes")), (True, "#009E73", "AT")):
         for mode, mk in (("untargeted", "o"), ("targeted", "^")):
             s = cmp[((cmp.recipe == "AT_l2_0.03") == at) & (cmp["mode"] == mode)]
             r50 = s.target == "resnet50"
             kw = dict(color=c, ms=3.2, capsize=0, elinewidth=0.5, alpha=0.9)
-            ax.errorbar(s[~r50].asr_mean, s[~r50]["mean"], yerr=s[~r50]["std"], fmt=mk, mec="none",
-                        label=lab if mode == "untargeted" else None, **kw)
+            ax.errorbar(s[~r50].asr_mean, s[~r50]["mean"], yerr=s[~r50]["std"], fmt=mk, mec="none", **kw)
             ax.errorbar(s[r50].asr_mean, s[r50]["mean"], yerr=s[r50]["std"], fmt=mk, mfc="white", mew=0.7, **kw)
-    ax.plot([], [], "o", color="k", mfc="white", mew=0.7, label=tr("alvo ResNet-50", "ResNet-50 target"))
-    ax.plot([], [], "^", color="k", mec="none", label=tr("com alvo", "targeted"))
+    from matplotlib.patches import Patch
+    from matplotlib.lines import Line2D
+    # cor = receita, forma = modo do ataque, vazado = modelo-alvo ResNet-50 (dois sentidos de "alvo" separados)
+    leg = [(band, "±5 p.p." if LANG == "pt" else "±5 pp"),
+           (Line2D([], [], ls="", marker="o", color="k", mec="none", ms=3.2), tr("ataque sem alvo", "untargeted attack")),
+           (Patch(color="#555555"), tr("outras receitas", "other recipes")),
+           (Line2D([], [], ls="", marker="^", color="k", mec="none", ms=3.2), tr("ataque com alvo", "targeted attack")),
+           (Patch(color="#009E73"), "AT"),
+           (Line2D([], [], ls="", marker="o", color="k", mfc="white", mew=0.7, ms=3.2),
+            tr("modelo-alvo ResNet-50", "ResNet-50 target model"))]
     ax.set(xlim=(0, 100), ylim=(0, 100), xlabel=tr("ASR publicada (%)", "Published ASR (%)"),
            ylabel=tr("ASR reproduzida (%)", "Reproduced ASR (%)"))
     ax.set_aspect("equal")
-    h, l = ax.get_legend_handles_labels()
-    _legend_top(fig, h, l, 3)
+    _legend_top(fig, [h for h, _ in leg], [l for _, l in leg], 3)
     _save(fig, out, "final_replicacao")
 
 
@@ -265,7 +271,7 @@ def fig_fatorial(D, out):
     for j, (fam, seeds, mk) in enumerate((("r50", (T.TARGET_SEED, *FC.NEW_SEEDS), "o"), ("vit", (T.TARGET_SEED,), "s"))):
         r = np.array([[FC.corner_stats(d, FC.target_id(fam, c, s))["r(GS,ASR)_eps8"] for s in seeds] for c in corners])
         axs[2].errorbar(x + (j - 0.5) * 0.18, r.mean(1), yerr=r.std(1, ddof=1) if len(seeds) > 1 else None, fmt=mk,
-                        color="k", mfc="k" if fam == "r50" else "white", ms=3.8, elinewidth=0.8,
+                        color="k", mfc="k" if fam == "r50" else "white", ms=4.5, elinewidth=0.8,
                         label="ResNet-50" if fam == "r50" else "ViT-S/4")
     axs[2].axvspan(0.5, 1.5, color="0.94", lw=0, zorder=0)
     axs[2].axvspan(2.5, 3.5, color="0.94", lw=0, zorder=0)
@@ -302,6 +308,9 @@ def _ingroup(s):
     return f"{IN.ALL[s][2]}/{IN.ALL[s][3]}"
 
 
+DODGE = 0.09          # deslocamento horizontal dos dois grupos de substitutos na Fig. 6a
+
+
 def fig_mixup_imagenet(D, out):
     """ImageNet: GS dos ResNet-50 sem e com MixUp nos alvos sem (tv) e com MixUp (tv2, A1h), e ASR x GS nos R101."""
     plt = _plt()
@@ -314,14 +323,15 @@ def fig_mixup_imagenet(D, out):
     for i, t in enumerate(order):
         if not t.endswith("-tv"):
             axs[0].axvspan(i - 0.5, i + 0.5, color="0.94", lw=0, zorder=0)
-        axs[0].plot([i, i], [tab.GS_plain[t], tab.GS_mix[t]], color="0.6", lw=0.8, zorder=1)
+        axs[0].plot([i - DODGE, i + DODGE], [tab.GS_plain[t], tab.GS_mix[t]], color="0.6", lw=0.8, zorder=1)
         axs[0].text(i, max(tab.GS_plain[t], tab.GS_mix[t]) + 0.003, f"r = {num(tab['r(GS,ASR)_eps8_R50'][t])}",
                     ha="center", va="bottom", fontsize=6.5)
-    axs[0].plot(x, tab.GS_plain, "o", color="k", ms=4, zorder=2, label=IN_GROUP["CNN/plain"][0])
-    axs[0].plot(x, tab.GS_mix, "s", color=C_MIX, ms=4, zorder=2, label=IN_GROUP["CNN/mix"][0])
+    axs[0].plot(x - DODGE, tab.GS_plain, "o", color="k", ms=4, zorder=2, label=IN_GROUP["CNN/plain"][0])
+    axs[0].plot(x + DODGE, tab.GS_mix, "s", color=C_MIX, ms=4, zorder=2, label=IN_GROUP["CNN/mix"][0])
     axs[0].axvline(2.5, color="0.5", lw=0.5)
     axs[0].set(xticks=x, ylabel=tr("GS média com o alvo", "mean GS with the target"), ylim=(0, 0.068), xlim=(-0.5, 5.5))
     axs[0].set_xticklabels([IN_TGT[t] for t in order])
+    axs[0].set_title(tr("a vantagem de GS some?", "does the GS advantage vanish?"))
     _panel(axs[0], "a")
     m = d["mg"].set_index("surrogate")
     a8 = d["asr"][d["asr"].eps == 8]
@@ -341,12 +351,25 @@ def fig_mixup_imagenet(D, out):
                     + f": r = {num(np.corrcoef(g, y)[0, 1])}")
     axs[1].legend(loc="lower right", fontsize=6.5, handlelength=2.2)
     axs[1].set(xlabel=tr("GS com o alvo", "GS with the target"), ylabel=tr("ASR (%), ε = 8", "ASR (%), ε = 8"))
+    axs[1].set_title(tr("a GS ainda ordena?", "does GS still rank?"))
     _panel(axs[1], "b")
     h, l = axs[0].get_legend_handles_labels()
     h.append(__import__("matplotlib.patches", fromlist=["Patch"]).Patch(color="0.94"))
     l.append(tr("alvo treinado com MixUp", "target trained with MixUp"))
     _legend_top(fig, h, l, 3)
     _save(fig, out, "final_mixup_imagenet")
+
+
+def _rho_intra_grupo(x, col="lfr"):
+    """Spearman(col, ASR) depois de centrar col e ASR na media de cada grupo de substituto (ResNet-50 sem MixUp, com
+    MixUp, AT e transformers juntos): a mesma conta de posthoc_draft4.lfr_dentro_dos_grupos ("intra (centrado)"),
+    repetida aqui porque o notebook 21 nao embute o posthoc_draft4.py."""
+    from scipy.stats import spearmanr
+    x = x.dropna(subset=[col, "asr_paper"])
+    grp = x.surrogate.map(lambda s: "transformer" if IN.ALL[s][2] == "transformer" else _ingroup(s))
+    c = x[col] - x.groupby(grp)[col].transform("mean")
+    a = x.asr_paper - x.groupby(grp).asr_paper.transform("mean")
+    return spearmanr(c, a).correlation
 
 
 def fig_dois_fatores_imagenet(D, out, eps=8):
@@ -362,8 +385,8 @@ def fig_dois_fatores_imagenet(D, out, eps=8):
     piv1 = r1.pivot_table(index="target", columns="eps", values="R2_1").reindex(tg)
     pivf = r1.pivot_table(index="target", columns="eps", values="R2_family").reindex(tg)
     for k, (pv, lab, c, mk, mfc) in enumerate(((piv1, tr("suavidade + GS", "smoothness + GS"), "0.2", "o", "white"),
-                                               (pivf, tr("+ família do substituto", "+ surrogate family"), "#D55E00",
-                                                "D", "#D55E00"))):
+                                               (pivf, tr("+ família do substituto", "+ surrogate family"), "#CC79A7",
+                                                "P", "#CC79A7"))):
         xo = xx + (k - 0.5) * 0.22
         axs[0].vlines(xo, pv.min(axis=1), pv.max(axis=1), color=c, lw=0.8, alpha=0.6)
         axs[0].plot(xo, pv.median(axis=1), mk, color=c, mfc=mfc, ms=4.2, mew=0.9, label=lab)
@@ -383,7 +406,14 @@ def fig_dois_fatores_imagenet(D, out, eps=8):
     for ax, col, lab, letter in ((axs[1], "lfr", tr("LFR (raio ≤ 28 em 224 px)", "LFR (radius ≤ 28 at 224 px)"), "b"),
                                  (axs[2], "suav", tr("suavidade (−log MS)", "smoothness (−log MS)"), "c")):
         rho = spearmanr(x[col], x.asr_paper).correlation
-        ax.text(0.03, 0.97, f"ρ = {num(rho)}", transform=ax.transAxes, ha="left", va="top", fontsize=7)
+        if col == "lfr":
+            ax.text(0.03, 0.97, tr(f"ρ (todos) = {num(rho)}", f"ρ (all) = {num(rho)}"), transform=ax.transAxes,
+                    ha="left", va="top", fontsize=7)
+            ax.text(0.03, 0.86, tr(f"ρ intra-grupo = {num(_rho_intra_grupo(x))}",
+                                   f"within-group ρ = {num(_rho_intra_grupo(x))}"),
+                    transform=ax.transAxes, ha="left", va="top", fontsize=7)
+        else:
+            ax.text(0.03, 0.97, f"ρ = {num(rho)}", transform=ax.transAxes, ha="left", va="top", fontsize=7)
         ax.set(xlabel=lab)
         _panel(ax, letter)
     axs[1].set_title(tr("a LFR ordena?", "does LFR rank?"))
@@ -405,16 +435,19 @@ def fig_escada(D, out):
     x = np.arange(len(lad))
     for e, c, mk in ((4, "#9ecae1", "o"), (8, "#4292c6", "s"), (16, "#08519c", "^")):
         m = a[a.eps == e].groupby("surrogate").asr_paper.mean().reindex(lad)
-        axs[0].plot(x, m.values, marker=mk, color=c, ms=3.5, label=f"ε = {e}")
+        axs[0].plot(x, m.values, marker=mk, color=c, ms=3.5, label=tr(f"ataque ε = {e}", f"attack ε = {e}"))
     axs[0].set(xticks=x, ylim=(0, 100), ylabel=tr("ASR média, 12 alvos (%)", "mean ASR, 12 targets (%)"))
     axs[0].set_xticklabels(xl)
+    axs[0].set_title(tr("a robustez leve ajuda?", "does mild robustness help?"))
     _panel(axs[0], "a")
     ms = d["mg"].set_index("surrogate").ms_mean.reindex(lad)
     axs[1].plot(x, ms.values, "D-", color="#009E73", ms=3.5)
     axs[1].set(yscale="log", xticks=x, ylabel=tr("MS (menor = mais suave)", "MS (lower = smoother)"))
     axs[1].set_xticklabels(xl)
+    axs[1].set_title(tr("fica mais suave?", "smoother?"))
     _panel(axs[1], "b")
-    fig.supxlabel(tr("ε do treino adversarial L2 do substituto ResNet-50", "L2 adversarial-training ε of the ResNet-50 surrogate"),
+    fig.supxlabel(tr("ε$_{\\mathrm{AT}}$ do treino adversarial L2 do substituto ResNet-50",
+                     "L2 adversarial-training ε$_{\\mathrm{AT}}$ of the ResNet-50 surrogate"),
                   fontsize=8)
     h, l = axs[0].get_legend_handles_labels()
     _legend_top(fig, h, l, 3)
@@ -448,7 +481,7 @@ def fig_saliencia(D, out, imgs=(0, 1, 2)):
 
 def fig_perturbacoes(D, out):
     """Perturbacoes PGD (eps 8) de quatro substitutos nas seis imagens, uma imagem por linha; abaixo de cada uma, os
-    alvos enganados (R = ResNet-50, V = ViT+tf, S = Swin+tf; x = enganado)."""
+    alvos enganados (R = ResNet-50, V = ViT+tf, S = Swin+tf; x = enganado, traco = nao enganado)."""
     plt = _plt()
     q, meta = D["d2"]["quali"]
     P, alvos, eps = meta["perturbacoes"], meta["alvos"], meta["eps"]
@@ -462,7 +495,7 @@ def fig_perturbacoes(D, out):
             ax = axs[k, j + 1]
             ax.imshow(np.clip(0.5 + q["pert"][j, k] / (2.0 * eps), 0, 1))
             fooled = [q["pred"][j, t, k] != q["y"][k] for t in range(len(alvos))]
-            ax.set_xlabel(" ".join(sig[a] + ("×" if f else "·") for a, f in zip(alvos, fooled)), fontsize=6.5,
+            ax.set_xlabel(" ".join(sig[a] + ("×" if f else "–") for a, f in zip(alvos, fooled)), fontsize=6.5,
                           labelpad=1)
     for j, lab in enumerate([tr("imagem", "image"), *P]):
         axs[0, j].set_title(lab, fontsize=7)
